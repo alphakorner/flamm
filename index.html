@@ -1976,6 +1976,30 @@ em,.x-h1 em,.x-h2 em,.w-title em,.grad-text{font-style:normal}
 .cp-showwrap{max-width:none;width:auto;align-self:stretch;margin-left:-16px;margin-right:-16px}
 @media(min-width:1024px){.cp-showwrap{margin-left:-40px;margin-right:-40px}}
 </style>
+<style>
+/* ===== App après connexion : style de la vitrine (verre sombre, pilules, dégradé, points) ===== */
+html:not([data-theme=light]) .app{background:#06050a}
+html:not([data-theme=light]) .screen{background:radial-gradient(70% 38% at 12% 0%,color-mix(in srgb,var(--c1) 22%,transparent),transparent 70%),radial-gradient(60% 34% at 100% 8%,color-mix(in srgb,var(--c2) 16%,transparent),transparent 70%),radial-gradient(80% 40% at 50% 100%,color-mix(in srgb,var(--c1) 12%,transparent),transparent 70%),#06050a}
+html:not([data-theme=light]) .screen::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.35;background-image:radial-gradient(circle,rgba(255,255,255,.2) 1.2px,transparent 1.5px);background-size:1.75rem 1.75rem;-webkit-mask-image:linear-gradient(#000,transparent 75%);mask-image:linear-gradient(#000,transparent 75%)}
+html:not([data-theme=light]) .screen>*{position:relative;z-index:1}
+/* Barre du bas = navbar pilule de la vitrine */
+html:not([data-theme=light]) .tb::before{background:rgba(12,10,18,.62);-webkit-backdrop-filter:blur(1.125rem) saturate(160%);backdrop-filter:blur(1.125rem) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(255,255,255,.12),0 0.625rem 1.875rem rgba(0,0,0,.45)}
+html:not([data-theme=light]) .tb-bubble{background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0.5rem 1.5rem color-mix(in srgb,var(--c1) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.25)}
+html:not([data-theme=light]) .tb-btn{color:rgba(245,245,247,.62)}
+html:not([data-theme=light]) .tb-btn[aria-current=page]{color:#fff}
+/* Cartes en verre sombre */
+html:not([data-theme=light]) .app .card,html:not([data-theme=light]) .app .glass:not(.ibtn),html:not([data-theme=light]) .app .pwa-card,html:not([data-theme=light]) .app .hm-s{background:rgba(14,12,20,.62)!important;-webkit-backdrop-filter:blur(1.125rem) saturate(160%);backdrop-filter:blur(1.125rem) saturate(160%);border:1px solid rgba(255,255,255,.1)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0.9375rem 1.875rem rgba(0,0,0,.35)!important}
+html:not([data-theme=light]) .app .card,html:not([data-theme=light]) .app .glass:not(.ibtn):not(.hd){border-radius:1.5rem}
+/* Boutons et puces en pilule */
+.app .btn{border-radius:62.4375rem}
+html:not([data-theme=light]) .app .btn.primary{background:linear-gradient(135deg,var(--c1),var(--c2))!important;color:#fff!important;box-shadow:0 0.625rem 1.875rem color-mix(in srgb,var(--c1) 40%,transparent)!important}
+html:not([data-theme=light]) .app .btn.ghost,html:not([data-theme=light]) .app .btn.secondary{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important}
+html:not([data-theme=light]) .app .ibtn{border-radius:62.4375rem;background:rgba(14,12,20,.62);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(0.875rem);backdrop-filter:blur(0.875rem)}
+html:not([data-theme=light]) .app .hm-chip,html:not([data-theme=light]) .app .chip{border-radius:62.4375rem}
+html:not([data-theme=light]) .app .hm-chip[aria-pressed=true],html:not([data-theme=light]) .app .hm-chip.on{background:linear-gradient(135deg,var(--c1),var(--c2))!important;color:#fff!important;border-color:transparent!important}
+/* Titres : typo de la vitrine, mot en dégradé */
+.app h1,.app h2{font-family:var(--serif);letter-spacing:-.02em}
+</style>
 <body>
 <noscript><div class="noscript"><div><p class="serif" style="font-size:40px;margin:0">Flamm</p><p>Flamm a besoin de JavaScript pour fonctionner. Activez-le dans votre navigateur puis rechargez la page.</p></div></div></noscript>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">

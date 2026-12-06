@@ -3,7 +3,7 @@
    toujours servir la dernière version, cache en repli hors ligne) ;
    ressources statiques et CDN (polices, Three.js) en « stale-while-revalidate ».
    Aucune requête d'API (Supabase / Worker) n'est mise en cache. */
-const VERSION = "flamm-v1.7.3";
+const VERSION = "flamm-v1.8.0";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 const CDN = ["https://cdn.jsdelivr.net/", "https://fonts.googleapis.com/", "https://fonts.gstatic.com/"];
 
