@@ -1,0 +1,5 @@
+name = "flamm-api"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+# Secrets : wrangler secret put STRIPE_SECRET_KEY (etc.), jamais en clair ici.

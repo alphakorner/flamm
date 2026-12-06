@@ -1,0 +1,8 @@
+.env
+.env.*
+.dev.vars
+node_modules/
+.wrangler/
+*.log
+.DS_Store
+cloudtest.html
