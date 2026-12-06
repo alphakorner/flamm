@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net https://*.supabase.co wss://*.supabase.co https://*.workers.dev; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <style>
 /* ==========================================================================
@@ -1374,6 +1374,300 @@ html.lite .hd-aur{display:none}
 /* Passe 12b : toasts plus opaques (lisibles au-dessus de l'en-tête) */
 :root:not([data-theme=light]) .toast{background:rgba(18,15,26,.94)!important}
 </style>
+<style>
+/* ======================= Vitrine v3 « Strasbourg la nuit » (éditorial) ======================= */
+.site.x{--ink:#07080c;--paper:#f2efe9;--mute:rgba(242,239,233,.6);--hair:rgba(242,239,233,.14);--warm:#ffb46b;--mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;background:var(--ink);color:var(--paper);font-feature-settings:"ss01","cv11"}
+.site.x>*{position:relative;z-index:1}
+.site.x .site-gl,.site.x .x-veil,.site.x .x-grain,.site.x .x-fallback,.site.x .x-prog{position:fixed;z-index:0}
+.site.x .x-prog{z-index:30}
+.x-fallback{left:0;right:0;bottom:0;height:46vh;pointer-events:none;opacity:1;transition:opacity 1s}
+.x-fallback .stras{width:100%;height:100%}
+.site.x.gl-ok .x-fallback{opacity:0}
+.x-veil{inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,8,12,.55) 0%,transparent 22%,transparent 55%,rgba(7,8,12,.85) 100%),rgba(7,8,12,calc(var(--sv,0) * .62))}
+.x-grain{inset:-50%;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:x-grain 1.2s steps(6) infinite}
+@keyframes x-grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.x-prog{top:0;left:0;right:0;height:0.125rem;background:transparent;pointer-events:none}
+.x-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--warm),var(--c2));transform-origin:0 50%;transform:scaleX(0)}
+.x-mono{font-family:var(--mono);font-size:0.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.x-wrap{width:100%;max-width:73.75rem;margin:0 auto;padding:0 1.375rem}
+/* Navigation */
+.x-nav{position:sticky;top:0;z-index:25;display:flex;align-items:center;gap:1.25rem;height:calc(3.75rem + var(--st));padding:var(--st) max(1.125rem,calc((100% - 73.75rem)/2 + 1.375rem)) 0;transition:background .4s,backdrop-filter .4s,box-shadow .4s}
+.x-nav.stuck{background:rgba(7,8,12,.6);-webkit-backdrop-filter:blur(1.25rem) saturate(150%);backdrop-filter:blur(1.25rem) saturate(150%);box-shadow:0 1px 0 var(--hair)}
+.x-logo{display:inline-flex;align-items:center;gap:0.5rem;margin-right:auto;color:var(--paper);text-decoration:none;font-family:var(--serif);font-size:1.5rem;font-style:italic;letter-spacing:-.01em}
+.x-logo .logo-mark{width:1.375rem;height:1.375rem}
+.x-links{display:none;gap:0.25rem}
+.x-links button{background:none;border:0;color:var(--mute);font:500 0.8438rem/1 inherit;padding:0.625rem 0.75rem;border-radius:62.4375rem;transition:color .25s,background .25s}
+.x-links button:hover{color:var(--paper);background:rgba(255,255,255,.06)}
+.x-login{color:var(--paper);text-decoration:none;font-size:0.8438rem;font-weight:500;padding:0.625rem 0.25rem;opacity:.85}
+@media (min-width:900px){.x-links{display:flex}}
+/* Boutons : pilule blanche (pas de dégradé), lien souligné animé */
+.x-pill{position:relative;display:inline-flex;align-items:center;gap:0.625rem;height:3.25rem;padding:0 1.375rem 0 1.5rem;border-radius:62.4375rem;background:var(--paper);color:#0b0b0f;font-weight:600;font-size:0.9375rem;text-decoration:none;letter-spacing:-.005em;overflow:hidden;isolation:isolate;transition:transform .5s var(--spring),box-shadow .4s;box-shadow:0 0.625rem 1.875rem -12px rgba(255,180,107,.45)}
+.x-pill::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,var(--warm),var(--c2));transform:translateY(101%);transition:transform .55s var(--ease)}
+.x-pill:hover{color:#fff;transform:translateY(-1px)}
+.x-pill:hover::before{transform:none}
+.x-pill:active{transform:scale(.97)}
+.x-pill.sm{height:2.5rem;padding:0 1rem;font-size:0.8438rem}
+.x-arr{display:inline-grid;place-items:center;width:1.625rem;height:1.625rem;border-radius:50%;background:#0b0b0f;color:var(--paper);transition:transform .45s var(--spring)}
+.x-pill:hover .x-arr{transform:translateX(0.1875rem) rotate(-45deg)}
+.x-link{display:inline-flex;align-items:center;gap:0.5rem;background:none;border:0;padding:0.375rem 0;color:var(--paper);font:500 0.9375rem/1.2 inherit;text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:100% 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .45s var(--ease)}
+.x-link:hover{background-size:0 1px;background-position:100% 100%}
+.x-link .x-arr{width:auto;height:auto;background:none;color:inherit}
+/* Sections épinglées */
+.x-pin{height:calc(var(--len,2) * 100dvh)}
+.x-stick{position:sticky;top:0;height:100dvh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.x-idx{display:flex;align-items:center;gap:0.75rem;margin:0 0 1.375rem;font-family:var(--mono);font-size:0.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.x-idx span{color:var(--paper)}
+.x-idx::after{content:"";flex:1;max-width:7.5rem;height:1px;background:var(--hair)}
+/* Hero */
+.x-hero .x-stick{justify-content:space-between;padding:calc(4.75rem + var(--st)) max(1.375rem,calc((100% - 73.75rem)/2 + 1.375rem)) calc(1.625rem + var(--sb))}
+.x-hero-top{display:flex;justify-content:space-between;opacity:calc(1 - var(--p,0) * 2)}
+.x-hero-main{transform:translateY(calc(var(--p,0) * -60px));opacity:calc(1 - var(--p,0) * 1.6)}
+.x-kick{display:flex;align-items:center;gap:0.625rem;margin:0 0 1.125rem}
+.x-live{width:0.4375rem;height:0.4375rem;border-radius:50%;background:var(--warm);box-shadow:0 0 0 0 rgba(255,180,107,.6);animation:x-live 2.4s infinite}
+@keyframes x-live{0%{box-shadow:0 0 0 0 rgba(255,180,107,.55)}70%,100%{box-shadow:0 0 0 0.625rem rgba(255,180,107,0)}}
+.x-h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(4rem,19vw,13.125rem);line-height:.86;letter-spacing:-.035em;text-wrap:balance}
+.x-h1 em,.x-h2 em{font-style:italic;color:var(--warm)}
+.x-h1.sm{font-size:clamp(3rem,12vw,8rem)}
+.x-ln{display:block;overflow:hidden;padding-bottom:.06em}
+.x-ln>*{display:inline-block;transform:translateY(105%);transition:transform 1.2s cubic-bezier(.19,1,.22,1)}
+.x-ln:nth-child(2)>*{transition-delay:.12s}
+.site.x.ready .x-ln>*{transform:none}
+.x-hero-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.375rem 2.5rem;margin-top:1.625rem}
+.x-lead{max-width:34ch;margin:0;font-size:1.0625rem;line-height:1.55;color:var(--mute)}
+.x-cta{display:flex;align-items:center;gap:1.375rem}
+.x-scroll{position:absolute;right:max(1.375rem,calc((100% - 73.75rem)/2 + 1.375rem));bottom:calc(1.625rem + var(--sb));display:none;align-items:center;gap:0.625rem}
+.x-scroll i{width:1px;height:2.875rem;background:linear-gradient(var(--paper),transparent);transform-origin:top;animation:x-scroll 2s var(--ease) infinite}
+@keyframes x-scroll{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (min-width:900px){.x-scroll{display:flex}}
+/* Manifeste */
+.x-words{margin:0;font-family:var(--serif);font-size:clamp(2.125rem,7.4vw,5.375rem);line-height:1.04;letter-spacing:-.02em;max-width:22ch}
+.x-words span{color:rgba(242,239,233,.16);transition:color .5s var(--ease)}
+.x-words span.on{color:var(--paper)}
+.x-mani .x-stick{background:radial-gradient(70% 60% at 50% 50%,rgba(7,8,12,.55),transparent)}
+/* Quartiers horizontaux */
+.x-hz .x-stick{justify-content:center;gap:1.625rem}
+.x-h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(2.5rem,8.4vw,6rem);line-height:.95;letter-spacing:-.03em}
+.x-track{display:flex;gap:1rem;padding:0 max(1.375rem,calc((100% - 73.75rem)/2 + 1.375rem));will-change:transform}
+.x-q{flex:none;display:flex;flex-direction:column;width:min(78vw,26.25rem);height:min(52dvh,27.5rem);border-radius:1.375rem;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--hair);-webkit-backdrop-filter:blur(0.875rem);backdrop-filter:blur(0.875rem)}
+.x-q-art{flex:1;min-height:0;position:relative;background:radial-gradient(80% 90% at 70% 100%,color-mix(in srgb,var(--warm) 22%,transparent),transparent 70%),linear-gradient(180deg,#0b0d18,#141020)}
+.x-q-art .stras{position:absolute;inset:auto 0 0;width:100%;height:100%}
+.x-q-tx{padding:1.125rem 1.25rem 1.375rem;display:flex;flex-direction:column;gap:0.5rem}
+.x-q-tx h3{margin:0;font-family:var(--serif);font-weight:400;font-size:2.125rem;letter-spacing:-.02em;line-height:1}
+.x-q-tx p{margin:0;color:var(--mute);font-size:0.9062rem;line-height:1.5}
+.x-q-end{justify-content:flex-end;background:linear-gradient(160deg,color-mix(in srgb,var(--c2) 16%,transparent),rgba(255,255,255,.02))}
+.x-q-end .x-pill{align-self:flex-start;margin-top:0.625rem}
+.x-hz-bar{height:1px;background:var(--hair);max-width:20rem}
+.x-hz-bar i{display:block;height:100%;background:var(--paper);transform-origin:0 50%;transform:scaleX(0)}
+/* Téléphone 3D */
+.x-ph-grid{display:grid;gap:1.625rem;align-items:center;height:100%;align-content:center}
+@media (min-width:900px){.x-ph-grid{grid-template-columns:1fr 1fr;gap:3.75rem}}
+.x-steps{list-style:none;margin:0;padding:0;display:grid;gap:0.25rem}
+.x-steps li{display:grid;grid-template-columns:1.75rem 1fr;column-gap:0.75rem;padding:0.75rem 0;border-top:1px solid var(--hair);opacity:.38;transition:opacity .5s var(--ease)}
+.x-steps li.on{opacity:1}
+.x-steps h3{margin:0;font-family:var(--serif);font-weight:400;font-size:1.875rem;letter-spacing:-.02em;line-height:1.05}
+.x-steps p{grid-column:2;margin:0.375rem 0 0;color:var(--mute);font-size:0.9062rem;line-height:1.5;max-height:0;overflow:hidden;transition:max-height .6s var(--ease)}
+.x-steps li.on p{max-height:6em}
+.x-steps .x-mono{padding-top:0.625rem}
+.x-ph-stage{display:grid;place-items:center;perspective:75rem}
+.x-phone{position:relative;width:min(58vw,18.125rem);aspect-ratio:9/19;border-radius:2.75rem;padding:0.5625rem;background:linear-gradient(145deg,#3a3a44,#121217 40%,#2a2a33);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18),0 3.75rem 6.25rem -40px rgba(0,0,0,.9),0 0 5rem -30px color-mix(in srgb,var(--warm) 60%,transparent);transform-style:preserve-3d;transition:transform .2s linear;will-change:transform}
+.x-phone-in{position:relative;height:100%;border-radius:2.25rem;overflow:hidden;background:#08080c}
+.x-island{position:absolute;top:0.625rem;left:50%;width:30%;height:1.375rem;margin-left:-15%;border-radius:1.25rem;background:#000;z-index:5}
+.x-phone-top{position:absolute;top:2.5rem;left:1rem;z-index:4}
+.x-phone-top .logo{font-size:1.0625rem}
+.x-phone-glare{position:absolute;inset:0;border-radius:2.75rem;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,transparent 30%,transparent 70%,rgba(255,255,255,.05));mix-blend-mode:screen}
+.x-scr{position:absolute;inset:0;padding:4.625rem 0.75rem 1rem;display:flex;flex-direction:column;gap:0.625rem;opacity:0;transform:scale(.96);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.x-scr.on{opacity:1;transform:none}
+.x-scr .sp-card{position:relative;flex:1;border-radius:1.25rem;overflow:hidden}
+.x-scr .sp-card .ph,.x-scr .sp-card svg{position:absolute;inset:0;width:100%;height:100%}
+.x-scr .sp-info{position:absolute;left:0;right:0;bottom:0;padding:2.5rem 0.875rem 0.875rem;background:linear-gradient(transparent,rgba(0,0,0,.8));display:flex;flex-direction:column;gap:0.25rem}
+.x-scr .sp-info b{font-size:1.25rem}.x-scr .sp-info b span{font-weight:400;opacity:.8}
+.x-scr .sp-info small{display:flex;gap:0.25rem;align-items:center;opacity:.75;font-size:0.75rem}
+.x-scr .sp-tags{display:flex;gap:0.3125rem}.x-scr .sp-tags i{font-style:normal;font-size:0.6562rem;padding:0.25rem 0.5rem;border-radius:62.4375rem;background:rgba(255,255,255,.14)}
+.x-scr .sp-acts{display:flex;justify-content:center;gap:0.875rem}
+.x-scr .sp-acts i{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--hair)}
+.x-scr .sp-acts i.lk{background:var(--paper);color:#0b0b0f}
+.x-scr .sp-acts i.st{color:#5ec8ff}
+.x-scr.s2{align-items:center;justify-content:center;text-align:center;gap:0.75rem}
+.x-mt{position:relative;width:11.25rem;height:8.75rem}
+.x-mt>span{position:absolute;top:0;width:6rem;height:8.125rem;border-radius:1rem;overflow:hidden;box-shadow:0 0 0 0.125rem var(--paper),0 1.25rem 2.5rem -14px #000}
+.x-mt>span .ph,.x-mt>span svg{width:100%;height:100%}
+.x-mt-a{left:0.25rem;transform:rotate(-8deg)}.x-mt-b{right:0.25rem;transform:rotate(8deg)}
+.x-scr.on .x-mt-a{animation:x-mta .9s var(--spring) both}.x-scr.on .x-mt-b{animation:x-mtb .9s var(--spring) .08s both}
+@keyframes x-mta{from{transform:translateX(-60px) rotate(-24deg);opacity:0}}@keyframes x-mtb{from{transform:translateX(3.75rem) rotate(24deg);opacity:0}}
+.x-mt-t{font-family:var(--serif);font-style:italic;font-weight:400;font-size:2.375rem;line-height:1}
+.x-scr.s2 small{color:var(--mute);font-size:0.7812rem}
+.x-mt-btn{margin-top:0.375rem;padding:0.6875rem 1.125rem;border-radius:62.4375rem;background:var(--paper);color:#0b0b0f;font-weight:600;font-size:0.8125rem}
+.x-ch{display:flex;flex-direction:column;gap:0.5rem;margin-top:auto}
+.x-bb{max-width:80%;padding:0.625rem 0.8125rem;border-radius:1.125rem;font-size:0.8125rem;line-height:1.35}
+.x-bb.in{align-self:flex-start;background:rgba(255,255,255,.08);border-bottom-left-radius:0.375rem}
+.x-bb.out{align-self:flex-end;background:var(--paper);color:#0b0b0f;border-bottom-right-radius:0.375rem}
+.x-scr.on .x-bb{animation:x-bb .5s var(--ease) both}.x-scr.on .x-bb:nth-child(2){animation-delay:.35s}.x-scr.on .x-bb:nth-child(3){animation-delay:.7s}
+@keyframes x-bb{from{opacity:0;transform:translateY(0.625rem) scale(.96)}}
+.x-typing{display:flex;gap:0.25rem;padding:0.75rem 0.875rem;align-self:flex-start;border-radius:1.125rem;background:rgba(255,255,255,.08)}
+.x-typing i{width:0.375rem;height:0.375rem;border-radius:50%;background:var(--mute);animation:x-dot 1.2s infinite}
+.x-typing i:nth-child(2){animation-delay:.15s}.x-typing i:nth-child(3){animation-delay:.3s}
+@keyframes x-dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+/* Sections classiques */
+.x-sec{padding:7.5rem 0;background:linear-gradient(180deg,transparent,rgba(7,8,12,.7) 12%,rgba(7,8,12,.7) 88%,transparent)}
+.x-sec .x-h2{margin-bottom:2.75rem}
+.rv{opacity:0;transform:translateY(1.625rem);transition:opacity 1s var(--ease),transform 1s cubic-bezier(.19,1,.22,1)}
+.rv.in{opacity:1;transform:none}
+.x-list{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--hair)}
+@media (min-width:900px){.x-list{grid-template-columns:1fr 1fr;column-gap:3rem}}
+.x-list li{position:relative;display:grid;grid-template-columns:2.75rem 1fr;column-gap:0.625rem;padding:1.375rem 0 1.5rem;border-bottom:1px solid var(--hair)}
+.x-list li::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--paper);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s var(--ease)}
+.x-list li:hover::after{transform:none}
+.x-list .x-mono{padding-top:0.4375rem}
+.x-list h3{margin:0;font-size:1.25rem;font-weight:600;letter-spacing:-.015em}
+.x-list p{grid-column:2;margin:0.375rem 0 0;color:var(--mute);font-size:0.9375rem;line-height:1.55}
+.x-list li:nth-child(2){transition-delay:.06s}.x-list li:nth-child(3){transition-delay:.12s}.x-list li:nth-child(4){transition-delay:.18s}
+.x-2col{display:grid;gap:2.5rem}
+@media (min-width:900px){.x-2col{grid-template-columns:5fr 7fr;gap:3.75rem;align-items:start}}
+.x-trust .x-link{margin-top:1.375rem}
+.x-dl{margin:0;display:grid;border-top:1px solid var(--hair)}
+.x-dl>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.375rem 1.25rem;padding:1.25rem 0;border-bottom:1px solid var(--hair)}
+.x-dl dt{font-size:1.125rem;font-weight:600;letter-spacing:-.01em}
+.x-dl dd{margin:0;color:var(--mute);font-size:0.9375rem}
+.x-dl .soon dt::after{content:"Bientôt";margin-left:0.625rem;font-family:var(--mono);font-size:0.625rem;letter-spacing:.1em;text-transform:uppercase;padding:0.1875rem 0.4375rem;border:1px solid var(--hair);border-radius:62.4375rem;color:var(--mute);vertical-align:0.1875rem}
+.x-prices{display:grid;gap:0.75rem}
+@media (min-width:700px){.x-prices{grid-template-columns:repeat(auto-fit,minmax(13.75rem,1fr))}}
+.x-pr{display:flex;flex-direction:column;gap:0.625rem;padding:1.5rem 1.375rem;border-radius:1.375rem;text-decoration:none;color:var(--paper);border:1px solid var(--hair);background:rgba(255,255,255,.025);transition:background .4s,border-color .4s,transform .5s var(--spring)}
+.x-pr:hover{background:rgba(255,255,255,.05);border-color:rgba(242,239,233,.3);transform:translateY(-3px)}
+.x-pr b{font-family:var(--serif);font-weight:400;font-size:3.5rem;letter-spacing:-.03em;line-height:1}
+.x-pr p{margin:0 0 0.375rem;color:var(--mute);font-size:0.9062rem;line-height:1.5;flex:1}
+.x-pr .x-link{align-self:flex-start;font-size:0.875rem}
+.x-pr.feat{border-color:color-mix(in srgb,var(--warm) 50%,transparent);background:linear-gradient(170deg,color-mix(in srgb,var(--warm) 10%,transparent),rgba(255,255,255,.02))}
+.x-note{margin:1.125rem 0 0;color:var(--mute);font-size:0.8125rem}
+.site.x .acc{background:transparent;border:0;border-top:1px solid var(--hair);border-radius:0}
+.site.x .acc-i{border-bottom:1px solid var(--hair)}
+.site.x .acc-b{padding:1.375rem 0;font-size:1.0625rem;font-weight:500}
+.site.x .acc-b .n{font-family:var(--mono);font-size:0.6875rem;color:var(--mute)}
+.site.x .acc-p>div{padding:0 0 0.25rem 2.25rem}
+/* Final + emblème en verre */
+.x-final{position:relative;padding:2.5rem 0 7.5rem;text-align:center;overflow:hidden}
+.x-final .x-wrap{display:flex;flex-direction:column;align-items:center;gap:1.375rem}
+.x-emb{display:block;width:min(70vw,21.25rem);height:min(70vw,21.25rem);margin:0 auto -20px;opacity:0;transition:opacity 1.2s var(--ease)}
+.x-emb.on{opacity:1}
+.x-final .x-lead{text-align:center}
+.x-foot{padding:2.5rem 0 calc(1.875rem + var(--sb));border-top:1px solid var(--hair);background:rgba(7,8,12,.92)}
+.x-foot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.125rem}
+.x-foot nav{display:flex;flex-wrap:wrap;gap:0.375rem 1.125rem}
+.x-foot nav a{color:var(--mute);text-decoration:none;font-size:0.8438rem}
+.x-foot nav a:hover{color:var(--paper)}
+.x-mq{overflow:hidden;margin:2.125rem 0 1.625rem;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.x-mq>div{display:flex;gap:2.75rem;width:max-content;animation:x-mq 40s linear infinite}
+.x-mq span{font-family:var(--serif);font-style:italic;font-size:2.75rem;color:rgba(242,239,233,.22);white-space:nowrap}
+@keyframes x-mq{to{transform:translateX(-50%)}}
+.x-foot .s-credit{color:var(--mute);font-size:0.75rem;margin:0.375rem 0 0}
+/* Silhouette SVG de Strasbourg (repli et rappels) */
+.stras{display:block}
+.stras .hs{fill:#0c0b12}
+.stras .hs .tb{fill:none;stroke:rgba(255,200,150,.12);stroke-width:1.1}
+.stras .ws rect{fill:#ffc477;opacity:.15}
+.stras .ws .w{animation:x-win 7s ease-in-out infinite}
+@keyframes x-win{0%,100%{opacity:.18}40%,70%{opacity:.95}}
+.stras .rose{fill:color-mix(in srgb,var(--c2) 70%,#ffc477);opacity:.85;animation:x-rose 4s ease-in-out infinite}
+@keyframes x-rose{50%{opacity:.5}}
+.stras .tip{fill:#fff;animation:x-rose 2.6s ease-in-out infinite}
+.stras .ill{fill:color-mix(in srgb,var(--c1) 30%,#0a0a12)}
+.stras .stork{fill:#f4f1ea;animation:x-fly 22s linear infinite}
+.stras .stork .st-w{transform-origin:0.375rem 0;animation:x-flap .9s ease-in-out infinite}
+@keyframes x-fly{from{transform:translate(-40px,1.875rem)}to{transform:translate(27.5rem,0.5rem)}}
+@keyframes x-flap{50%{transform:scaleY(-.6)}}
+@media (prefers-reduced-motion:reduce){.x-grain,.stras .w,.stras .stork,.x-mq>div,.x-live,.x-scroll i{animation:none!important}.x-ln>*{transform:none!important}.rv{opacity:1;transform:none}}
+</style>
+<style>
+/* Vitrine v3 — correctifs + silhouette v2 */
+.site.x .x-nav{position:fixed;left:0;right:0;top:0;z-index:25}
+.x-q{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,#12121a,#0c0c12)}
+.x-scr .sp-info small svg,.x-scr .sp-info small .ic{width:0.75rem!important;height:0.75rem!important}
+.x-final{padding-top:5.625rem}
+@media (max-width:899px){
+  .x-ph .x-stick{justify-content:flex-start;padding-top:calc(4.875rem + var(--st))}
+  .x-ph-grid{align-content:start;gap:0.875rem}
+  .x-steps li{padding:0.5625rem 0}.x-steps h3{font-size:1.5rem}
+  .x-phone{width:min(44vw,13.125rem);border-radius:2.125rem;padding:0.4375rem}.x-phone-in{border-radius:1.75rem}
+  .x-scr{padding:3.75rem 0.5625rem 0.75rem}.x-phone-top{top:2rem}
+  .x-hero .x-stick{padding-top:calc(5.375rem + var(--st))}
+}
+.stras .bk{fill:#0e0d16}
+.stras .hs{fill:#08080d}
+.stras .tb{fill:none;stroke:rgba(255,190,130,.16);stroke-width:.7}
+.stras .cd{fill:none;stroke:rgba(255,190,150,.13);stroke-width:.6}
+.stras .pt{fill:rgba(255,170,110,.18)}
+.stras .ws rect{fill:#2a2230}
+.stras .ws rect.w{fill:#ffc477}
+.stras .moon{fill:#f3ead8;opacity:.85;filter:drop-shadow(0 0 0.375rem rgba(255,240,210,.6))}
+.stras .ill{fill:#07070c}
+.stras .refl{opacity:.38}
+.stras .rip{stroke:rgba(255,196,119,.22);stroke-width:.8;stroke-linecap:round;animation:x-rip 5s ease-in-out infinite}
+@keyframes x-rip{50%{transform:translateX(0.375rem);opacity:.5}}
+.stras .rose{fill:color-mix(in srgb,var(--c2) 45%,#ffc477)}
+</style>
+<style>
+/* hauteur d'écran mesurée (fiable sur iOS / Android / navigateurs intégrés) */
+.x-pin{height:calc(var(--len,2) * var(--vh,100dvh))}
+.x-stick{height:var(--vh,100dvh)}
+.x-q-art{background:radial-gradient(90% 60% at 50% 100%,color-mix(in srgb,var(--warm) 18%,transparent),transparent 70%),linear-gradient(180deg,#090a12,#121020 70%,#07070c)}
+.x-q-art .stras{height:100%}
+</style>
+<style>
+/* ======================= Passe « Studio » : app plus sobre, moins « gabarit » =======================
+   Principe : une seule couleur d'accent utilisée avec parcimonie (actions, état actif),
+   surfaces neutres à filet fin, pas de halos colorés derrière chaque bloc,
+   icônes monochromes, contrastes typographiques plutôt que décoratifs. */
+:root:not([data-theme=light]){--bg:#08080b;--card:#111115;--studio-line:rgba(255,255,255,.07)}
+:root:not([data-theme=light]) .aurora-veils{opacity:.16!important;filter:blur(5rem) saturate(100%)!important}
+:root:not([data-theme=light]) .aurora-curtain{display:none}
+:root:not([data-theme=light]) .aurora{background:#08080b!important}
+/* surfaces */
+:root:not([data-theme=light]) :is(.list,.card,.pwa-card,.me-card,.safety-note,.kv-card,.stat,.mt-card,.convo,.notice,.hd,.th-card){background:#111115!important;box-shadow:inset 0 0 0 1px var(--studio-line)!important;border-color:var(--studio-line)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root:not([data-theme=light]) .me-card::before,:root:not([data-theme=light]) .me-card::after,:root:not([data-theme=light]) .me-orbs{display:none!important}
+.hd::before{opacity:.35}
+.hd-k{background:rgba(255,255,255,.025)!important;border-color:var(--studio-line,rgba(0,0,0,.06))!important;box-shadow:none!important}
+.hd-ki{background:transparent!important;color:var(--muted,currentColor)!important;width:auto!important;justify-content:start}
+.hd-k b,.hd-k strong{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+/* icônes de liste : monochromes */
+:root:not([data-theme=light]) .row .ic{background:rgba(255,255,255,.045)!important;color:rgba(255,255,255,.82)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important}
+[data-theme=light] .row .ic{background:rgba(0,0,0,.04)!important;color:rgba(20,16,24,.8)!important;box-shadow:none!important}
+.row .ic svg{stroke-width:1.6}
+/* raccourcis de l'Accueil : neutres */
+:root:not([data-theme=light]) .hm-sc a,:root:not([data-theme=light]) .hm-sc button{background:#111115!important;box-shadow:inset 0 0 0 1px var(--studio-line)!important}
+.hm-sc :is(a,button) .ic,.hm-sc :is(a,button) i{background:transparent!important;box-shadow:none!important;color:currentColor!important}
+/* bouton principal : dégradé du thème conservé, sans halo */
+.btn.primary{box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 0.5rem 1.125rem -12px color-mix(in srgb,var(--c2) 70%,transparent)!important}
+.btn.primary.shine::after,.btn.shine::after{opacity:.35}
+/* boutons d'action Découvrir : le like garde l'accent, les autres sont neutres */
+:root:not([data-theme=light]) .acts .ab:not(.like),:root:not([data-theme=light]) .d-acts button:not(.lk):not(.like){box-shadow:inset 0 0 0 1px var(--studio-line)!important}
+/* étiquettes et puces : plus fines */
+.chip{font-weight:500}
+:root:not([data-theme=light]) .chip:not(.on){background:transparent!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)!important}
+/* barre d'onglets : état actif neutre + point d'accent */
+:root:not([data-theme=light]) .tb::before{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 .5px rgba(255,255,255,.1),0 1.125rem 2.5rem -16px rgba(0,0,0,.85)!important}
+/* titres d'écran : serif plus grand, plus serré */
+.hdr h1,.big-title,.screen-title{letter-spacing:-.025em}
+/* toasts : sans emoji ni lueur */
+.toast{box-shadow:0 1.125rem 2.5rem -18px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.08)!important}
+</style>
+<style>
+/* Porte d'entrée : même univers que la vitrine */
+.w-x{background:#07080c}
+.w-x .gl{z-index:0}
+.w-sky{position:absolute;left:0;right:0;bottom:0;height:52%;z-index:0;pointer-events:none;transition:opacity 1s}
+.w-sky .stras{width:100%;height:100%}
+.w-x.gl-ok .w-sky{opacity:0}
+.w-veil{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,8,12,.5),transparent 30%,rgba(7,8,12,.55) 55%,rgba(7,8,12,.92) 82%)}
+.w-x>*:not(.gl):not(.w-sky):not(.w-veil){position:relative;z-index:1}
+.w-mono{margin:0 0 0.875rem;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:0.6875rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(242,239,233,.6)}
+.w-x .w-title{letter-spacing:-.03em}
+.w-x .w-title em{font-style:italic;color:#ffb46b}
+.w-x .btn.primary{background:#ffb46b!important;color:#140c06!important;box-shadow:0 0.625rem 1.875rem -14px rgba(255,180,107,.5)!important}
+.w-x .w-lead{color:rgba(242,239,233,.66)}
+</style>
+<style>
+.x-h1{font-size:clamp(3.75rem,min(17vw,19vh),12.25rem)}
+.x-h1.sm{font-size:clamp(2.875rem,min(10vw,14vh),8rem)}
+</style>
 <body>
 <noscript><div class="noscript"><div><p class="serif" style="font-size:40px;margin:0">Flamm</p><p>Flamm a besoin de JavaScript pour fonctionner. Activez-le dans votre navigateur puis rechargez la page.</p></div></div></noscript>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -2550,30 +2844,30 @@ function bindGoogle(el) {
 Views.welcome = () => ({
   title: "Connexion",
   html:
-    '<div class="welcome">' +
-      '<div class="aurora" aria-hidden="true"><div class="aurora-veils"><span class="aurora-veil v1"></span><span class="aurora-veil v2"></span><span class="aurora-veil v3"></span><span class="aurora-veil v4"></span></div><div class="aurora-curtain"></div><div class="aurora-grain"></div></div>' +
-      '<canvas class="gl" id="gl" aria-hidden="true"></canvas>' +
+    '<div class="welcome w-x">' +
+      '<div class="w-sky" aria-hidden="true">' + strasSkyline({ seed: 67, h: 160, cls: "x-sky" }) + '</div>' +
+      '<canvas class="gl" id="gl" aria-hidden="true"></canvas><div class="w-veil" aria-hidden="true"></div>' +
       '<div class="w-top"><button class="ibtn w-back" type="button" data-back="/home" aria-label="Retour au site">' + ic("ChevronLeft") + '</button><div class="logo">' + LOGO + 'Flamm</div><span class="tag" style="margin-left:auto;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#fff">18+</span></div>' +
       '<div class="w-body">' +
-        '<span class="w-badge reveal"><span class="w-dot"></span>Bienvenue sur Flamm</span>' +
-        '<h1 class="w-title reveal d1">Avez-vous déjà<br>un <span class="grad-text">compte&nbsp;?</span></h1>' +
+        '<p class="w-mono reveal">Bienvenue · Strasbourg, 48°34′N</p>' +
+        '<h1 class="w-title reveal d1">Avez-vous déjà<br><em>un compte&nbsp;?</em></h1>' +
         '<p class="w-lead reveal d2">Connectez-vous pour retrouver vos matchs, ou créez votre compte en moins d\'une minute. Votre profil n\'est visible qu\'une fois terminé.</p>' +
       '</div>' +
       '<div class="w-cta reveal d3">' +
         googleBtn() +
         '<div class="or"><span>ou</span></div>' +
-        '<a class="btn primary shine block" href="#/signup">' + ic("Spark", "sm") + 'Créer mon compte</a>' +
+        '<a class="btn primary block" href="#/signup">Créer mon compte</a>' +
         '<a class="btn ghost block" href="#/login">J\'ai déjà un compte</a>' +
         (Cloud.enabled() ? "" : '<button class="btn link" type="button" id="demo-go" style="color:rgba(245,245,247,.75)">Explorer la démo avec un profil prérempli</button>') +
         '<p class="w-legal">En continuant, vous acceptez nos <a href="#/legal/cgu">Conditions</a> et notre <a href="#/legal/privacy">Politique de confidentialité</a>. Réservé aux personnes majeures.</p>' +
       '</div>' +
     '</div>',
   mount(el) {
-    Scene3D.mount($("#gl", el));
+    StrasScene.mount($("#gl", el)).then((ok) => { if (ok) { StrasScene.scroll(.06); el.querySelector(".welcome").classList.add("gl-ok"); } });
     bindGoogle(el);
     const d = $("#demo-go", el); if (d) d.addEventListener("click", () => Auth.demoLogin());
     Cookies.maybeShow(el);
-    return () => Scene3D.unmount();
+    return () => StrasScene.unmount();
   }
 });
 
@@ -3931,104 +4225,162 @@ Views.report = ({ id }) => {
 Views.notFound = () => ({ title: "Page introuvable", html: hdr("") + '<div class="scroll">' + emptyState('<div class="empty-art"><span class="serif grad-text" style="font-size:4.5rem">404</span></div>', "Cette page n'existe pas", "Le lien est peut-être incomplet, ou ce contenu n'est plus disponible.", '<a class="btn primary" href="#/accueil" data-replace>Retour à l\'accueil</a>') + '</div>' });
 
 /* ========================= Site vitrine (avant l'authentification) =========================
-   Mise en scène : téléphone en verre avec la vraie interface, cartes flottantes,
-   grilles courtes et percutantes. Aucun chiffre inventé, aucun faux témoignage. */
+   Direction artistique « Strasbourg la nuit » : la ville en 3D sert de décor plein
+   écran, la typographie fait le reste. Mise en page éditoriale (grille, filets, index
+   numérotés, légendes en chasse fixe), peu de couleur : la lumière chaude des fenêtres
+   et une seule teinte d'accent (celle du thème choisi).
+   Défilement scénarisé : sections épinglées, texte révélé mot à mot, quartiers en
+   défilement horizontal, téléphone en 3D CSS, emblème en verre en conclusion.
+   Aucun chiffre inventé, aucun faux témoignage.                                       */
 const SITE_PLACES = ["Petite France", "Krutenau", "Neudorf", "Orangerie", "Place Kléber", "Esplanade", "Robertsau", "Gare", "Cronenbourg", "Quai des Bateliers", "Contades", "Bourse"];
+const SITE_QUARTIERS = [
+  ["Petite France", "Balade au bord de l'Ill, entre les écluses et les maisons des tanneurs.", "48°34′49″N", 11],
+  ["Krutenau", "Un verre en terrasse, puis un concert rue de Zurich.", "48°34′44″N", 23],
+  ["Orangerie", "Une barque sur le lac, et les cigognes pour témoins.", "48°35′32″N", 37],
+  ["Neudorf", "Le marché du samedi matin, un café, et on verra.", "48°34′02″N", 41],
+  ["Place Kléber", "Le rendez-vous classique, sous le grand sapin en décembre.", "48°35′00″N", 53],
+  ["Cathédrale", "Les 332 marches jusqu'à la plateforme, pour la vue.", "48°34′54″N", 67]
+];
+const XARR = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 Views.home = () => {
   const logged = !!Store.get().session;
-  const go = logged ? "#/discover" : "#/auth";
-  const ctaLbl = logged ? "Ouvrir l'app" : "Commencer gratuitement";
+  const go = logged ? "#/accueil" : "#/auth";
+  const ctaLbl = logged ? "Ouvrir l'app" : "Créer mon profil";
   const ppl = Store.get().demo.profiles || [];
   const p0 = ppl[5] || ppl[0], p1 = ppl[0], p2 = ppl[3] || ppl[1];
-  const proofs = [["HeartLine", "100 %", "matchs réciproques"], ["Shield", "18+", "uniquement"], ["Lock", "0", "donnée bancaire stockée"], ["MapPin", "Strasbourg", "& toute l'Alsace"]];
-  const steps = [["User", "Inscription", "Google ou e-mail, 1 min"], ["Image2", "Profil", "Photos, envies, quartier"], ["MessageCircleHeart", "Match", "Réciproque = on discute"]];
+  const prices = Payments.catalog();
   const feat = [
-    ["HeartLine", "Matchs réciproques", "Aucun message sans intérêt partagé."],
-    ["Spark", "Compatibilité", "Vous voyez pourquoi on vous propose un profil."],
-    ["Star", "Super Like", "Démarquez-vous auprès d'un profil."],
-    ["Bolt", "Boost", "Votre profil en avant, au bon moment."],
-    ["Msg", "Brise-glace", "Des questions qui sentent Strasbourg."],
-    ["FilterHorizontal", "Filtres fins", "Âge, distance, objectifs, langues."],
-    ["EyeOff", "Mode invisible", "Visible seulement par qui vous likez."],
-    ["Shield", "Signalement", "Bloquer ou signaler en un geste."],
-    ["Undo", "Retour arrière", "Un swipe trop rapide ? On annule."],
-    ["Lock", "Vie privée", "Distance approximative, export RGPD."]
+    ["Matchs réciproques", "Personne ne peut vous écrire sans que l'intérêt soit partagé."],
+    ["Compatibilité expliquée", "Vous voyez ce que vous avez en commun, pas un score opaque."],
+    ["Profils complets", "Photos, envies, quartier, langues : on sait à qui on parle."],
+    ["Brise-glace locaux", "Des questions qui sentent Strasbourg, pour éviter le « salut ça va »."],
+    ["Mode invisible", "Visible seulement par les personnes que vous likez."],
+    ["Retour arrière", "Un swipe trop rapide ? Il s'annule."]
   ];
-  const safe = [["BadgeCheck", "Signalement & blocage", "Partout, en un geste"], ["Shield", "Alertes anti-arnaque", "Argent, coordonnées : on prévient"], ["MapPin", "Position floue", "Jamais votre adresse exacte"], ["ClockAlert", "Vérification selfie", "En préparation"]];
+  const safe = [["Signalement et blocage", "Partout dans l'app, en un geste."], ["Alertes anti-arnaque", "Demande d'argent ou de coordonnées : l'app vous prévient."], ["Position approximative", "Jamais votre adresse, seulement une distance."], ["Vérification par selfie", "En préparation."]];
   const faq = [
     ["Flamm est-il gratuit ?", "Oui : inscription, profil, likes quotidiens, matchs et messages sont gratuits. Les options payantes vont plus loin."],
     ["Qui voit mon profil ?", "Seulement les membres connectés qui correspondent à vos critères. Mode invisible et blocage à tout moment."],
-    ["Comment se passe le paiement ?", "Sur la page sécurisée Stripe. L'achat est débloqué automatiquement sur votre compte, sans jamais voir votre carte."],
+    ["Comment se passe le paiement ?", "Sur la page sécurisée Stripe. L'achat est débloqué automatiquement sur votre compte, sans que Flamm voie votre carte."],
     ["Puis-je supprimer mon compte ?", "Oui, depuis Paramètres › Compte, avec export de vos données (RGPD)."]
   ];
-  const prices = Payments.catalog();
-  const phone = '<div class="sp-phone" aria-hidden="true"><div class="sp-screen"><div class="sp-island"></div>' +
-    '<div class="sp-top"><span class="logo">' + LOGO + 'Flamm</span><span class="sp-dot"></span></div>' +
-    '<div class="sp-card">' + (p0 ? photoHTML(p0, 0) : "") + '<span class="sp-match">' + ic("Spark", "xs") + ' 92 % compatibles</span><div class="sp-info"><b>' + esc(p0 ? p0.name : "") + ' <span>' + (p0 ? ageFrom(p0.birth) : "") + '</span></b><small>' + ic("MapPin", "xs") + esc(p0 ? p0.district : "") + '</small><div class="sp-tags"><i>Concerts</i><i>Cafés</i><i>Expos</i></div></div><span class="s-stamp like">LIKE</span></div>' +
-    '<div class="sp-acts"><i>' + ic("X", "sm") + '</i><i class="st">' + ic("Star", "sm") + '</i><i class="lk">' + ic("Heart", "sm") + '</i><i>' + ic("Bolt", "sm") + '</i></div>' +
-    '<div class="sp-tab"><i class="on"></i><i></i><i></i><i></i><i></i></div></div></div>';
+  const manifesto = "Ici, on se croise place Kléber, on se recroise quai des Bateliers, on se sourit au marché de Noël. Flamm transforme ces hasards en rendez-vous.";
+  const idx = (n, t) => '<p class="x-idx"><span>' + n + '</span>' + t + '</p>';
+  /* Écrans du téléphone (vraie interface, données de démonstration) */
+  const scr1 = '<div class="x-scr s1"><div class="sp-card">' + (p0 ? photoHTML(p0, 0) : "") + '<div class="sp-info"><b>' + esc(p0 ? p0.name : "") + ' <span>' + (p0 ? ageFrom(p0.birth) : "") + '</span></b><small>' + ic("MapPin", "xs") + esc(p0 ? p0.district : "") + '</small><div class="sp-tags"><i>Concerts</i><i>Cafés</i><i>Expos</i></div></div></div>' +
+    '<div class="sp-acts"><i>' + ic("X", "sm") + '</i><i class="st">' + ic("Star", "sm") + '</i><i class="lk">' + ic("Heart", "sm") + '</i></div></div>';
+  const scr2 = '<div class="x-scr s2"><div class="x-mt"><span class="x-mt-a">' + (p1 ? photoHTML(p1, 0) : "") + '</span><span class="x-mt-b">' + (p2 ? photoHTML(p2, 0) : "") + '</span></div><b class="x-mt-t">C\'est un match</b><small>Vous et ' + esc(p1 ? p1.name : "") + ' vous êtes plu.</small><span class="x-mt-btn">Envoyer un message</span></div>';
+  const scr3 = '<div class="x-scr s3"><div class="x-ch"><span class="x-bb in">On se retrouve à la Krutenau ?</span><span class="x-bb out">Avec plaisir. Jeudi, 19 h ?</span><span class="x-bb in">Parfait. Je connais une winstub 🍷</span><span class="x-typing"><i></i><i></i><i></i></span></div></div>';
   return {
     title: "Rencontres à Strasbourg",
     html:
-      '<div class="site" id="site">' +
-        '<canvas class="gl site-gl" id="gl" aria-hidden="true"></canvas><div class="site-veil" aria-hidden="true"></div>' +
-        '<header class="s-nav" id="snav"><div class="s-wrap"><div class="s-nav-in"><a class="logo" href="#/home" data-replace>' + LOGO + 'Flamm</a>' +
-          '<nav class="s-links" aria-label="Sections"><button type="button" data-to="s-feat">Fonctionnalités</button><button type="button" data-to="s-safe">Sécurité</button><button type="button" data-to="s-price">Tarifs</button><button type="button" data-to="s-faq">FAQ</button></nav>' +
-          '<div class="s-nav-cta">' + (logged ? "" : '<a class="btn ghost sm" href="#/login">Connexion</a>') + '<a class="btn primary sm" href="' + go + '">' + (logged ? "Ouvrir l'app" : "Commencer") + '</a></div></div></div></header>' +
+      '<div class="site x" id="site">' +
+        '<canvas class="gl site-gl" id="gl" aria-hidden="true"></canvas>' +
+        '<div class="x-fallback" aria-hidden="true">' + strasSkyline({ seed: 67, h: 160, cls: "x-sky" }) + '</div>' +
+        '<div class="x-veil" aria-hidden="true"></div><div class="x-grain" aria-hidden="true"></div>' +
+        '<div class="x-prog" aria-hidden="true"><i id="xprog"></i></div>' +
+        '<header class="x-nav" id="snav"><a class="x-logo" href="#/home" data-replace>' + LOGO + '<span>Flamm</span></a>' +
+          '<nav class="x-links" aria-label="Sections"><button type="button" data-to="x-ville">La ville</button><button type="button" data-to="x-app">L\'app</button><button type="button" data-to="x-price">Tarifs</button><button type="button" data-to="x-faq">Questions</button></nav>' +
+          (logged ? "" : '<a class="x-login" href="#/login">Connexion</a>') + '<a class="x-pill sm" href="' + go + '">' + (logged ? "Ouvrir" : "Commencer") + '</a></header>' +
 
-        '<section class="s-hero"><div class="s-wrap s-hero-in">' +
-          '<div class="s-hero-tx">' +
-            '<span class="w-badge reveal"><span class="w-dot"></span>Nouvelle app de rencontre à Strasbourg</span>' +
-            '<h1 class="s-h1 reveal d1">Le bon match,<br><span class="grad-text">près de chez vous.</span></h1>' +
-            '<p class="s-lead reveal d2">Des profils complets, des matchs uniquement réciproques et une app pensée pour la Petite France comme pour Neudorf.</p>' +
-            '<div class="s-hero-cta reveal d3"><a class="btn primary shine lg" href="' + go + '">' + ic("Flame", "sm") + ctaLbl + '</a><button class="btn ghost lg" type="button" data-to="s-feat">Voir l\'app</button></div>' +
+        /* ---- 00 Hero épinglé ---- */
+        '<section class="x-pin x-hero" data-pin style="--len:1.7"><div class="x-stick">' +
+          '<div class="x-hero-top"><span class="x-mono">48°34′N · 7°45′E</span><span class="x-mono">Strasbourg, la nuit</span></div>' +
+          '<div class="x-hero-main">' +
+            '<p class="x-mono x-kick"><i class="x-live"></i>Application de rencontre · Strasbourg & Eurométropole</p>' +
+            '<h1 class="x-h1" aria-label="Strasbourg, à deux."><span class="x-ln"><span>Strasbourg,</span></span><span class="x-ln"><em>à deux.</em></span></h1>' +
+            '<div class="x-hero-row"><p class="x-lead">Des profils complets, des matchs uniquement réciproques et des rendez-vous à deux rues de chez vous.</p>' +
+            '<div class="x-cta"><a class="x-pill" href="' + go + '">' + ctaLbl + '<span class="x-arr">' + XARR + '</span></a><button class="x-link" type="button" data-to="x-app">Voir l\'app</button></div></div>' +
           '</div>' +
-          '<div class="s-stage reveal d2">' + phone +
-            '<div class="s-float f1">' + (p1 ? '<span class="s-av">' + photoHTML(p1, 0) + '</span>' : "") + '<span><b>C\'est un match !</b><small>Vous et ' + esc(p1 ? p1.name : "") + ' vous êtes plu</small></span></div>' +
-            '<div class="s-float f2"><span class="s-ic sm">' + ic("Star", "xs") + '</span><span><b>Super Like reçu</b><small>' + esc(p2 ? p2.name : "") + ' · Krutenau</small></span></div>' +
-            '<div class="s-float f3"><span class="s-ic sm">' + ic("Msg", "xs") + '</span><span><b>« Winstub ce soir ? 🍷 »</b><small>Nouveau message</small></span></div>' +
-          '</div>' +
+          '<div class="x-scroll x-mono" aria-hidden="true"><span>Défiler</span><i></i></div>' +
         '</div></section>' +
 
-        '<section class="s-proof"><div class="s-wrap"><div class="s-proof-grid">' + proofs.map((p, i) => '<div class="s-pf reveal d' + (i + 1) + '"><span class="s-ic sm">' + ic(p[0], "xs") + '</span><b>' + p[1] + '</b><small>' + p[2] + '</small></div>').join("") + '</div></div></section>' +
+        /* ---- 01 Manifeste révélé mot à mot ---- */
+        '<section class="x-pin x-mani" data-pin data-words style="--len:2.2"><div class="x-stick"><div class="x-wrap">' + idx("01", "L'idée") +
+          '<p class="x-words">' + manifesto.split(" ").map((w, i) => '<span style="--i:' + i + '">' + esc(w) + ' </span>').join("") + '</p>' +
+        '</div></div></section>' +
 
-        '<div class="s-marquee" aria-hidden="true"><div class="s-mq-track">' + SITE_PLACES.concat(SITE_PLACES).map((p) => '<span>' + ic("MapPin", "xs") + p + '</span>').join("") + '</div></div>' +
+        /* ---- 02 Quartiers en défilement horizontal ---- */
+        '<section class="x-pin x-hz" id="x-ville" data-pin data-hz style="--len:3.2"><div class="x-stick"><div class="x-wrap x-hz-head">' + idx("02", "La ville") + '<h2 class="x-h2">Six quartiers,<br><em>six premiers rendez-vous.</em></h2></div>' +
+          '<div class="x-track" data-track>' + SITE_QUARTIERS.map((q, i) => '<article class="x-q"><div class="x-q-art">' + strasSkyline({ seed: q[3], h: 170, stork: i % 2 === 0, fit: "meet", cls: "x-q-sky" }) + '</div><div class="x-q-tx"><span class="x-mono">' + String(i + 1).padStart(2, "0") + ' / 06 · ' + q[2] + '</span><h3>' + q[0] + '</h3><p>' + q[1] + '</p></div></article>').join("") +
+            '<article class="x-q x-q-end"><div class="x-q-tx"><span class="x-mono">Et vous ?</span><h3>Votre quartier</h3><p>Flamm propose d\'abord les personnes proches de chez vous.</p><a class="x-pill sm" href="' + go + '">' + ctaLbl + '</a></div></article>' +
+          '</div><div class="x-wrap"><div class="x-hz-bar"><i data-hzbar></i></div></div></div></section>' +
 
-        '<section class="s-sec" id="s-how"><div class="s-wrap"><div class="s-head reveal"><span class="s-kicker">En 3 étapes</span><h2 class="s-h2">Inscrit, matché, <span class="grad-text">en ville.</span></h2></div>' +
-          '<div class="s-steps3">' + steps.map((st, i) => '<div class="s-st reveal d' + (i + 1) + '"><span class="s-ic">' + ic(st[0], "sm") + '<em>' + (i + 1) + '</em></span><b>' + st[1] + '</b><small>' + st[2] + '</small></div>').join("") + '</div></div></section>' +
+        /* ---- 03 Téléphone 3D : trois écrans ---- */
+        '<section class="x-pin x-ph" id="x-app" data-pin data-phone style="--len:3"><div class="x-stick"><div class="x-wrap x-ph-grid">' +
+          '<div class="x-ph-tx">' + idx("03", "L'app") +
+            '<ol class="x-steps">' +
+              '<li data-step="0"><span class="x-mono">A</span><h3>Découvrir</h3><p>Des profils complets, triés par proximité et par affinités. Vous voyez pourquoi on vous les propose.</p></li>' +
+              '<li data-step="1"><span class="x-mono">B</span><h3>Matcher</h3><p>Le match n\'existe que si l\'envie est réciproque. Pas de messages non sollicités.</p></li>' +
+              '<li data-step="2"><span class="x-mono">C</span><h3>Se retrouver</h3><p>Des brise-glace locaux, puis un vrai rendez-vous. La ville fait le reste.</p></li>' +
+            '</ol></div>' +
+          '<div class="x-ph-stage"><div class="x-phone" data-phone3d><div class="x-phone-in"><span class="x-island"></span><div class="x-phone-top"><span class="logo">' + LOGO + 'Flamm</span></div>' + scr1 + scr2 + scr3 + '</div><span class="x-phone-glare"></span></div></div>' +
+        '</div></div></section>' +
 
-        '<section class="s-sec" id="s-feat"><div class="s-wrap"><div class="s-head reveal"><span class="s-kicker">Tout est là</span><h2 class="s-h2">10 raisons <span class="grad-text">de swiper ici.</span></h2></div>' +
-          '<div class="s-fgrid">' + feat.map((f, i) => '<div class="s-f reveal d' + ((i % 4) + 1) + '"><span class="s-ic sm">' + ic(f[0], "xs") + '</span><span><b>' + f[1] + '</b><small>' + f[2] + '</small></span></div>').join("") + '</div></div></section>' +
+        /* ---- 04 Ce qui change : liste éditoriale ---- */
+        '<section class="x-sec"><div class="x-wrap">' + idx("04", "Ce qui change") + '<h2 class="x-h2 rv">Pensée pour <em>se voir,</em><br>pas pour scroller.</h2>' +
+          '<ul class="x-list">' + feat.map((f, i) => '<li class="rv"><span class="x-mono">' + String(i + 1).padStart(2, "0") + '</span><h3>' + f[0] + '</h3><p>' + f[1] + '</p></li>').join("") + '</ul></div></section>' +
 
-        '<section class="s-sec" id="s-safe"><div class="s-wrap"><div class="s-head reveal"><span class="s-kicker">Sécurité</span><h2 class="s-h2">Rencontrer <span class="grad-text">en confiance.</span></h2></div>' +
-          '<div class="s-fgrid two">' + safe.map((c, i) => '<div class="s-f reveal d' + (i + 1) + '"><span class="s-ic sm' + (i === 3 ? " soon" : "") + '">' + ic(c[0], "xs") + '</span><span><b>' + c[1] + '</b><small>' + c[2] + '</small></span></div>').join("") + '</div>' +
-          '<a class="btn ghost block mt16 reveal" href="#/safety">' + ic("Shield", "sm") + 'Centre de sécurité</a></div></section>' +
+        /* ---- 05 Confiance ---- */
+        '<section class="x-sec x-trust"><div class="x-wrap x-2col"><div>' + idx("05", "Confiance") + '<h2 class="x-h2 rv">Rencontrer<br><em>en confiance.</em></h2><a class="x-link rv" href="#/safety">Centre de sécurité <span class="x-arr">' + XARR + '</span></a></div>' +
+          '<dl class="x-dl">' + safe.map((c, i) => '<div class="rv' + (i === 3 ? " soon" : "") + '"><dt>' + c[0] + '</dt><dd>' + c[1] + '</dd></div>').join("") + '</dl></div></section>' +
 
-        '<section class="s-sec" id="s-price"><div class="s-wrap"><div class="s-head reveal"><span class="s-kicker">Tarifs</span><h2 class="s-h2">Gratuit. <span class="grad-text">Premium si l\'envie.</span></h2></div>' +
-          '<div class="s-prow">' +
-            '<a class="s-pr reveal d1" href="' + go + '"><small>Gratuit</small><b>0 €</b><span>Profil, likes, matchs, messages</span><em>' + (logged ? "Ouvrir" : "Commencer") + ' ›</em></a>' +
-            prices.map((p, i) => '<a class="s-pr reveal d' + (i + 2) + (p.featured ? " feat" : "") + '" href="#' + (logged ? "/shop/offer/" + p.id : "/auth") + '">' + (p.featured ? '<i class="s-pop">Populaire</i>' : "") + '<small>' + (p.grants && p.grants.includes("pro") ? "Pro" : p.paymentLink ? "Premium" : "Offre") + '</small><b>' + fmtPrice(p.amountCents, p.currency) + '</b><span>' + (p.paymentLink ? "Débloqué automatiquement" : p.grants && p.grants.includes("pro") ? "Accès le plus complet" : "Détails au lancement") + '</span><em>Choisir ›</em></a>').join("") +
-          '</div><p class="s-note reveal">Paiement sécurisé par Stripe · achat rattaché à votre compte.</p></div></section>' +
+        /* ---- 06 Tarifs ---- */
+        '<section class="x-sec" id="x-price"><div class="x-wrap">' + idx("06", "Tarifs") + '<h2 class="x-h2 rv">Gratuit.<br><em>Premium si l\'envie.</em></h2>' +
+          '<div class="x-prices">' +
+            '<a class="x-pr rv" href="' + go + '"><span class="x-mono">Gratuit</span><b>0 €</b><p>Profil, likes quotidiens, matchs, messages.</p><span class="x-link">' + (logged ? "Ouvrir" : "Commencer") + ' <span class="x-arr">' + XARR + '</span></span></a>' +
+            prices.map((p) => '<a class="x-pr rv' + (p.featured ? " feat" : "") + '" href="#' + (logged ? "/shop/offer/" + p.id : "/auth") + '"><span class="x-mono">' + (p.grants && p.grants.includes("pro") ? "Pro" : p.paymentLink ? "Premium" : "Offre") + (p.featured ? " · le plus choisi" : "") + '</span><b>' + fmtPrice(p.amountCents, p.currency) + '</b><p>' + (p.paymentLink ? "Débloqué automatiquement sur votre compte." : p.grants && p.grants.includes("pro") ? "L'accès le plus complet." : "Détails au lancement.") + '</p><span class="x-link">Choisir <span class="x-arr">' + XARR + '</span></span></a>').join("") +
+          '</div><p class="x-note rv">Paiement sur la page sécurisée Stripe · achat rattaché à votre compte · TTC.</p></div></section>' +
 
-        '<section class="s-sec" id="s-faq"><div class="s-wrap s-narrow"><div class="s-head reveal"><span class="s-kicker">FAQ</span><h2 class="s-h2">Questions rapides.</h2></div><div class="acc">' +
+        /* ---- 07 FAQ ---- */
+        '<section class="x-sec" id="x-faq"><div class="x-wrap x-2col"><div>' + idx("07", "Questions") + '<h2 class="x-h2 rv">Questions<br><em>rapides.</em></h2></div><div class="acc">' +
           faq.map((q, i) => '<div class="acc-i"><button class="acc-b" type="button" aria-expanded="' + (i === 0) + '"><span class="n">' + String(i + 1).padStart(2, "0") + '</span>' + q[0] + '<span class="pm"></span></button><div class="acc-p"><div><p>' + q[1] + '</p></div></div></div>').join("") + '</div></div></section>' +
 
-        '<section class="s-final"><div class="s-wrap"><div class="s-cta reveal"><h2 class="s-h2">Votre prochaine histoire<br>commence <span class="grad-text">ce soir.</span></h2><p>Gratuit, sans engagement. Réservé aux personnes majeures.</p><a class="btn primary shine lg" href="' + go + '">' + ic("Flame", "sm") + ctaLbl + '</a></div></div></section>' +
+        /* ---- Final : emblème en verre ---- */
+        '<section class="x-final"><canvas class="x-emb" id="xemb" aria-hidden="true"></canvas><div class="x-wrap"><h2 class="x-h1 sm rv">Ce soir, quelqu\'un<br><em>vous attend en ville.</em></h2><p class="x-lead rv">Gratuit, sans engagement. Réservé aux personnes majeures.</p><a class="x-pill rv" href="' + go + '">' + ctaLbl + '<span class="x-arr">' + XARR + '</span></a></div></section>' +
 
-        '<footer class="s-foot"><div class="s-wrap"><div class="s-foot-top"><a class="logo" href="#/home" data-replace>' + LOGO + 'Flamm</a><nav><a href="#/legal/cgu">CGU</a><a href="#/legal/privacy">Confidentialité</a><a href="#/legal/mentions">Mentions légales</a><a href="#/settings/cookies">Cookies</a><a href="#/safety">Sécurité</a></nav></div>' +
+        '<footer class="x-foot"><div class="x-wrap"><div class="x-foot-top"><a class="x-logo" href="#/home" data-replace>' + LOGO + '<span>Flamm</span></a><nav><a href="#/legal/cgu">CGU</a><a href="#/legal/privacy">Confidentialité</a><a href="#/legal/mentions">Mentions légales</a><a href="#/settings/cookies">Cookies</a><a href="#/safety">Sécurité</a></nav></div>' +
+          '<div class="x-mq" aria-hidden="true"><div>' + SITE_PLACES.concat(SITE_PLACES).map((p) => '<span>' + p + '</span>').join("") + '</div></div>' +
           '<p class="s-credit">Fait par Brice Jacotet · Alpha Korner — via la bibliothèque AK Design éditée par Brice Jacotet</p><p class="s-credit">© ' + new Date().getFullYear() + ' Flamm · Profils de démonstration fictifs · Réservé aux personnes majeures.</p></div></footer>' +
       '</div>',
     mount(el) {
-      const site = $("#site", el), nav = $("#snav", el);
-      Scene3D.mount($("#gl", el), { immersive: true });
+      const site = $("#site", el), nav = $("#snav", el), bar = $("#xprog", el);
+      const rm = reduceMotion();
+      StrasScene.mount($("#gl", el)).then((ok) => site.classList.toggle("gl-ok", !!ok));
+      GlassEmblem.mount($("#xemb", el));
       bindAccordion(el);
-      $$("[data-to]", el).forEach((b) => b.addEventListener("click", () => { const t = $("#" + b.dataset.to, el); if (t) site.scrollTo({ top: t.offsetTop - 70, behavior: reduceMotion() ? "auto" : "smooth" }); }));
-      const onScroll = () => { nav.classList.toggle("stuck", site.scrollTop > 24); Scene3D.scroll(site.scrollTop / Math.max(1, site.scrollHeight - site.clientHeight)); };
-      site.addEventListener("scroll", onScroll, { passive: true });
-      const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: site, rootMargin: "0px 0px -6% 0px" }) : null;
-      $$(".s-sec .reveal, .s-proof .reveal, .s-final .reveal", el).forEach((n) => { if (io) { n.classList.add("rv"); io.observe(n); } });
+      $$("[data-to]", el).forEach((b) => b.addEventListener("click", () => { const t = $("#" + b.dataset.to, el); if (t) site.scrollTo({ top: t.offsetTop - (t.hasAttribute("data-pin") ? 0 : 70), behavior: rm ? "auto" : "smooth" }); }));
+      /* Moteur de défilement : chaque section épinglée reçoit --p (0 → 1) */
+      const pins = $$("[data-pin]", el), words = $$(".x-words span", el), track = $("[data-track]", el), hzbar = $("[data-hzbar]", el);
+      const steps = $$("[data-step]", el), phone = $("[data-phone3d]", el), scr = $$(".x-scr", el);
+      let tick = 0;
+      const update = () => {
+        tick = 0;
+        const st = site.scrollTop, vh = site.clientHeight;
+        if (vh !== update.vh) { update.vh = vh; site.style.setProperty("--vh", vh + "px"); }
+        const max = Math.max(1, site.scrollHeight - vh);
+        nav.classList.toggle("stuck", st > 24);
+        bar.style.transform = "scaleX(" + (st / max).toFixed(4) + ")";
+        StrasScene.scroll(st / max);
+        site.style.setProperty("--sv", Math.min(1, st / (vh * 1.2)).toFixed(3));
+        pins.forEach((s) => {
+          const top = s.offsetTop, len = s.offsetHeight - vh, p = clamp((st - top) / Math.max(1, len), 0, 1);
+          s.style.setProperty("--p", p.toFixed(4));
+          if (s.hasAttribute("data-words")) { const n = words.length, k = p * 1.25 * n; words.forEach((w, i) => w.classList.toggle("on", i < k)); }
+          if (s.hasAttribute("data-hz") && track) { const d = Math.max(0, track.scrollWidth - track.clientWidth); track.style.transform = "translate3d(" + (-p * d).toFixed(1) + "px,0,0)"; if (hzbar) hzbar.style.transform = "scaleX(" + p.toFixed(3) + ")"; }
+          if (s.hasAttribute("data-phone")) {
+            const i = Math.min(2, Math.floor(p * 3)); steps.forEach((li, j) => li.classList.toggle("on", j === i)); scr.forEach((x, j) => x.classList.toggle("on", j === i));
+            if (phone) phone.style.transform = "rotateY(" + (-22 + p * 40).toFixed(2) + "deg) rotateX(" + (8 - p * 10).toFixed(2) + "deg) translateY(" + (Math.sin(p * Math.PI) * -14).toFixed(1) + "px)";
+          }
+        });
+      };
+      const onScroll = () => { if (!tick) tick = requestAnimationFrame(update); };
+      site.addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll);
+      const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: site, rootMargin: "0px 0px -8% 0px" }) : null;
+      $$(".rv", el).forEach((n) => { if (io && !rm) io.observe(n); else n.classList.add("in"); });
+      requestAnimationFrame(() => { site.classList.add("ready"); update(); });
       Cookies.maybeShow(el);
-      return () => { Scene3D.unmount(); if (io) io.disconnect(); };
+      return () => { StrasScene.unmount(); GlassEmblem.unmount(); if (io) io.disconnect(); removeEventListener("resize", onScroll); cancelAnimationFrame(tick); };
     }
   };
 };
@@ -4315,6 +4667,518 @@ Views.theme = () => {
     }
   };
 };
+
+/* ========================= Strasbourg : scène 3D de la vitrine =========================
+   Three.js (ESM, CDN) + shaders GLSL écrits pour Flamm, géométrie et textures
+   100 % procédurales (aucune image téléchargée) :
+   - maisons à colombages au bord de l'Ill (façades peintes sur canvas, fenêtres
+     allumées au hasard, pignons, toits pentus, nid de cigogne) ;
+   - cathédrale en grès rose avec flèche unique et rosace aux couleurs du thème ;
+   - l'Ill : eau en shader (rides, reflets des fenêtres, lune) + reflet réel de la ville ;
+   - pont de pierre, réverbères, cigognes en vol, lanternes-cœurs qui montent ;
+   - ciel nocturne en shader (étoiles, halo d'horizon aux couleurs du thème).
+   La caméra suit un travelling piloté par le défilement de la page.
+   Repli : silhouette SVG animée (sans WebGL, mouvement réduit, économie de données). */
+const StrasScene = (() => {
+  let ctx = null, target = 0;
+  const canWebGL = () => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; } };
+  /* Générateur pseudo-aléatoire déterministe : la ville est la même à chaque visite */
+  function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+
+  const WALLS = ["#efe2c8", "#e8c9a0", "#d9a58c", "#cfd8c4", "#f3efe6", "#e6b8a8", "#d7c49b", "#c9d3dc"];
+  const SHUTTERS = ["#3f6b4f", "#7a2f2f", "#2f4f6b", "#6b5a2f", "#4a3d6b"];
+  const TIMBER = "#3b2418";
+
+  /* Façade à colombages : couleur, poutres (poteaux, sablières, croix de Saint-André,
+     « homme » alsacien), fenêtres à petits bois et volets. Renvoie map + emissiveMap. */
+  function facade(THREE, r, floors, wall) {
+    const W = 256, H = 96 * floors + 40, c = document.createElement("canvas"), e = document.createElement("canvas");
+    c.width = e.width = W; c.height = e.height = H;
+    const g = c.getContext("2d"), ge = e.getContext("2d");
+    ge.fillStyle = "#000"; ge.fillRect(0, 0, W, H);
+    g.fillStyle = wall; g.fillRect(0, 0, W, H);
+    /* rez-de-chaussée en pierre */
+    const gh = 70; g.fillStyle = "#b9a58c"; g.fillRect(0, H - gh, W, gh);
+    g.strokeStyle = "rgba(60,40,30,.25)"; g.lineWidth = 1;
+    for (let y = H - gh; y < H; y += 12) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+    /* grain d'enduit */
+    for (let i = 0; i < 900; i++) { g.fillStyle = "rgba(0,0,0," + (r() * .05) + ")"; g.fillRect(r() * W, r() * (H - gh), 2, 2); }
+    const fh = (H - gh) / floors, cols = 3, cw = W / cols;
+    g.strokeStyle = TIMBER; g.lineCap = "square";
+    for (let f = 0; f < floors; f++) {
+      const y0 = f * fh, y1 = y0 + fh;
+      g.lineWidth = 9; g.beginPath(); g.moveTo(0, y1 - 2); g.lineTo(W, y1 - 2); g.stroke(); // sablière
+      g.lineWidth = 7; g.beginPath(); g.moveTo(0, y0 + 3); g.lineTo(W, y0 + 3); g.stroke();
+      for (let k = 0; k <= cols; k++) { g.lineWidth = k % cols === 0 ? 10 : 7; g.beginPath(); g.moveTo(k * cw, y0); g.lineTo(k * cw, y1); g.stroke(); }
+      for (let k = 0; k < cols; k++) {
+        const x0 = k * cw, wx = x0 + cw * .26, ww = cw * .48, wy = y0 + fh * .22, wh = fh * .5;
+        /* motifs de bois sous / autour des fenêtres */
+        g.lineWidth = 5; g.beginPath();
+        const m = (k + f) % 3;
+        if (m === 0) { g.moveTo(x0 + 4, y1 - 6); g.lineTo(wx, wy + wh + 4); g.moveTo(x0 + cw - 4, y1 - 6); g.lineTo(wx + ww, wy + wh + 4); }
+        else if (m === 1) { g.moveTo(x0 + 6, y0 + 8); g.lineTo(wx - 4, wy + wh * .5); g.lineTo(x0 + 6, y1 - 8); g.moveTo(x0 + cw - 6, y0 + 8); g.lineTo(wx + ww + 4, wy + wh * .5); g.lineTo(x0 + cw - 6, y1 - 8); }
+        else { g.moveTo(x0 + 6, wy + wh + 6); g.lineTo(x0 + cw - 6, y1 - 6); g.moveTo(x0 + cw - 6, wy + wh + 6); g.lineTo(x0 + 6, y1 - 6); }
+        g.stroke();
+        /* volets */
+        const sh = SHUTTERS[(r() * SHUTTERS.length) | 0];
+        g.fillStyle = sh; g.fillRect(wx - 12, wy, 11, wh); g.fillRect(wx + ww + 1, wy, 11, wh);
+        g.fillStyle = "rgba(0,0,0,.25)"; for (let s = 0; s < wh; s += 6) { g.fillRect(wx - 12, wy + s, 11, 1); g.fillRect(wx + ww + 1, wy + s, 11, 1); }
+        /* fenêtre : allumée (chaude) ou éteinte */
+        const lit = r() < .55;
+        const grd = g.createLinearGradient(0, wy, 0, wy + wh);
+        if (lit) { grd.addColorStop(0, "#ffe2a3"); grd.addColorStop(1, "#ff9f4a"); } else { grd.addColorStop(0, "#2a2436"); grd.addColorStop(1, "#141019"); }
+        g.fillStyle = grd; g.fillRect(wx, wy, ww, wh);
+        if (lit) { const eg = ge.createLinearGradient(0, wy, 0, wy + wh); eg.addColorStop(0, "#ffd88a"); eg.addColorStop(1, "#ff8a2a"); ge.fillStyle = eg; ge.fillRect(wx, wy, ww, wh); }
+        g.strokeStyle = "#f4ead8"; g.lineWidth = 2.5; g.strokeRect(wx, wy, ww, wh);
+        g.beginPath(); g.moveTo(wx + ww / 2, wy); g.lineTo(wx + ww / 2, wy + wh); g.moveTo(wx, wy + wh * .45); g.lineTo(wx + ww, wy + wh * .45); g.stroke();
+        ge.strokeStyle = "#000"; ge.lineWidth = 2.5; ge.beginPath(); ge.moveTo(wx + ww / 2, wy); ge.lineTo(wx + ww / 2, wy + wh); ge.moveTo(wx, wy + wh * .45); ge.lineTo(wx + ww, wy + wh * .45); ge.stroke();
+        g.strokeStyle = TIMBER;
+        /* jardinière de géraniums (rappel alsacien) */
+        if (r() < .45) { g.fillStyle = "#5a3a22"; g.fillRect(wx - 3, wy + wh + 2, ww + 6, 6); for (let p = 0; p < 7; p++) { g.fillStyle = p % 2 ? "#d8323a" : "#3f7a3a"; g.beginPath(); g.arc(wx + 2 + p * (ww / 6), wy + wh + 1, 3.2, 0, 7); g.fill(); } }
+      }
+    }
+    /* porte cintrée */
+    const dx = W * .38, dw = W * .24; g.fillStyle = "#4a2a1c"; g.beginPath(); g.moveTo(dx, H); g.lineTo(dx, H - 46); g.arc(dx + dw / 2, H - 46, dw / 2, Math.PI, 0); g.lineTo(dx + dw, H); g.fill();
+    if (r() < .5) { ge.fillStyle = "#7a4a1a"; ge.fillRect(dx + 4, H - 40, dw - 8, 6); }
+    const map = new THREE.CanvasTexture(c), em = new THREE.CanvasTexture(e);
+    if ("colorSpace" in map) { map.colorSpace = THREE.SRGBColorSpace; em.colorSpace = THREE.SRGBColorSpace; }
+    map.anisotropy = em.anisotropy = 4;
+    return { map, em };
+  }
+  /* Pignon : triangle à colombages avec une petite lucarne allumée */
+  function gableTex(THREE, wall, lit) {
+    const c = document.createElement("canvas"), e = document.createElement("canvas"); c.width = e.width = 128; c.height = e.height = 96;
+    const g = c.getContext("2d"), ge = e.getContext("2d"); ge.fillStyle = "#000"; ge.fillRect(0, 0, 128, 96);
+    g.fillStyle = wall; g.fillRect(0, 0, 128, 96); g.strokeStyle = TIMBER; g.lineWidth = 5;
+    g.beginPath(); g.moveTo(64, 0); g.lineTo(64, 96); g.moveTo(0, 60); g.lineTo(128, 60); g.moveTo(30, 96); g.lineTo(64, 40); g.lineTo(98, 96); g.stroke();
+    g.fillStyle = lit ? "#ffd27a" : "#1d1826"; g.fillRect(54, 64, 20, 22); if (lit) { ge.fillStyle = "#ffb858"; ge.fillRect(54, 64, 20, 22); }
+    const map = new THREE.CanvasTexture(c), em = new THREE.CanvasTexture(e);
+    if ("colorSpace" in map) { map.colorSpace = THREE.SRGBColorSpace; em.colorSpace = THREE.SRGBColorSpace; }
+    return { map, em };
+  }
+  /* Grès rose de la cathédrale : lancettes, arcatures et assises de pierre */
+  function sandstone(THREE, cols, rows) {
+    const c = document.createElement("canvas"), e = document.createElement("canvas"); c.width = e.width = 256; c.height = e.height = 512;
+    const g = c.getContext("2d"), ge = e.getContext("2d");
+    const grd = g.createLinearGradient(0, 0, 0, 512); grd.addColorStop(0, "#d79a86"); grd.addColorStop(1, "#b5705e"); g.fillStyle = grd; g.fillRect(0, 0, 256, 512);
+    ge.fillStyle = "#1a0d08"; ge.fillRect(0, 0, 256, 512);
+    g.strokeStyle = "rgba(80,30,20,.35)"; g.lineWidth = 1; for (let y = 0; y < 512; y += 9) { g.beginPath(); g.moveTo(0, y); g.lineTo(256, y); g.stroke(); }
+    const cw = 256 / cols, rh = 512 / rows;
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const x = i * cw + cw * .22, w = cw * .56, y = j * rh + rh * .12, h = rh * .78;
+      g.fillStyle = "rgba(60,20,25,.55)"; g.beginPath(); g.moveTo(x, y + h); g.lineTo(x, y + w / 2); g.arc(x + w / 2, y + w / 2, w / 2, Math.PI, 0); g.lineTo(x + w, y + h); g.fill();
+      g.strokeStyle = "rgba(255,220,200,.35)"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x + w / 2, y); g.lineTo(x + w / 2, y + h); g.stroke();
+      ge.fillStyle = "rgba(255,170,110,.18)"; ge.fillRect(x + w * .3, y + w * .5, w * .4, h - w * .5);
+    }
+    const map = new THREE.CanvasTexture(c), em = new THREE.CanvasTexture(e);
+    if ("colorSpace" in map) { map.colorSpace = THREE.SRGBColorSpace; em.colorSpace = THREE.SRGBColorSpace; }
+    map.wrapS = map.wrapT = em.wrapS = em.wrapT = THREE.RepeatWrapping;
+    return { map, em };
+  }
+  /* Rosace : rayons, quadrilobes et cercles, vitraux aux couleurs du thème */
+  function roseTex(THREE) {
+    const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"), m = 128;
+    const cols = ["#b8432c", "#2c4c9c", "#d89a3a", "#6c2a5e", themeC("c2")]; // vitrail : rouge, bleu de Chartres, ambre, pourpre + accent du thème
+    g.fillStyle = "#120a10"; g.beginPath(); g.arc(m, m, 126, 0, 7); g.fill();
+    for (let i = 0; i < 16; i++) {
+      const a0 = i / 16 * Math.PI * 2, a1 = (i + 1) / 16 * Math.PI * 2;
+      g.fillStyle = cols[i % cols.length]; g.beginPath(); g.moveTo(m, m); g.arc(m, m, 118, a0 + .03, a1 - .03); g.closePath(); g.fill();
+      g.fillStyle = cols[(i + 2) % cols.length]; g.beginPath(); g.arc(m + Math.cos((a0 + a1) / 2) * 92, m + Math.sin((a0 + a1) / 2) * 92, 13, 0, 7); g.fill();
+    }
+    g.strokeStyle = "#2a1410"; g.lineWidth = 5; for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; g.beginPath(); g.moveTo(m, m); g.lineTo(m + Math.cos(a) * 124, m + Math.sin(a) * 124); g.stroke(); }
+    [124, 80, 40].forEach((rr) => { g.beginPath(); g.arc(m, m, rr, 0, 7); g.stroke(); });
+    g.fillStyle = "#ffe7b0"; g.beginPath(); g.arc(m, m, 22, 0, 7); g.fill();
+    const t = new THREE.CanvasTexture(c); if ("colorSpace" in t) t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
+
+  async function mount(canvas, opts = {}) {
+    if (ctx) unmount();
+    const conn = navigator.connection || {};
+    if (reduceMotion() || conn.saveData || !canWebGL()) return false;
+    let THREE, POST = null;
+    try {
+      THREE = await import("three");
+      try { const [c, r, b, o] = await Promise.all([import("three/addons/postprocessing/EffectComposer.js"), import("three/addons/postprocessing/RenderPass.js"), import("three/addons/postprocessing/UnrealBloomPass.js"), import("three/addons/postprocessing/OutputPass.js")]); POST = { EffectComposer: c.EffectComposer, RenderPass: r.RenderPass, UnrealBloomPass: b.UnrealBloomPass, OutputPass: o.OutputPass }; } catch (e) { POST = null; }
+    } catch (e) { return false; }
+    if (!canvas.isConnected) return false;
+    const mobile = Math.min(innerWidth, innerHeight) < 600 || (navigator.hardwareConcurrency || 4) <= 4;
+    const R = rng(67000); // 67 : le Bas-Rhin
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, alpha: false, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.75 : 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+    if ("outputColorSpace" in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
+    const scene = new THREE.Scene();
+    const cA = new THREE.Color(themeC("c1")), cB = new THREE.Color(themeC("c2")), cC = new THREE.Color(themeC("c3"));
+    const horizon = new THREE.Color("#0c0e18").lerp(cA, .07);
+    scene.fog = new THREE.FogExp2(horizon, mobile ? .0135 : .012);
+    const camera = new THREE.PerspectiveCamera(mobile ? 62 : 52, 1, .1, 400);
+    const disposables = [];
+    const keep = (x) => { disposables.push(x); return x; };
+
+    /* ---- Ciel : dégradé nocturne, étoiles scintillantes, lune, halo d'horizon ---- */
+    const sky = new THREE.Mesh(keep(new THREE.SphereGeometry(220, 48, 24)), keep(new THREE.ShaderMaterial({
+      side: THREE.BackSide, depthWrite: false, fog: false,
+      uniforms: { uT: { value: 0 }, uA: { value: cA }, uB: { value: cB }, uH: { value: horizon }, uMoon: { value: new THREE.Vector3(-.45, .38, -.8).normalize() } },
+      vertexShader: "varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+      fragmentShader: [
+        "varying vec3 vD;uniform float uT;uniform vec3 uA;uniform vec3 uB;uniform vec3 uH;uniform vec3 uMoon;",
+        "float h(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}",
+        "void main(){float y=clamp(vD.y,-.2,1.);",
+        "vec3 zen=vec3(.012,.01,.03);vec3 col=mix(uH*1.3,zen,smoothstep(0.,.55,y));",
+        "float band=exp(-pow((y-.06)*7.,2.));col+=mix(uA,uB,.5+.5*sin(vD.x*2.+uT*.05))*band*.16+vec3(1.,.62,.32)*band*.05;",
+        "vec3 g=floor(vD*260.);float s=h(g);float tw=.5+.5*sin(uT*2.+s*40.);col+=vec3(1.,.95,.9)*step(.9965,s)*tw*smoothstep(.05,.3,y);",
+        "float md=dot(vD,uMoon);col+=vec3(1.,.95,.85)*smoothstep(.9991,.9995,md);col+=vec3(.6,.55,.7)*pow(max(md,0.),300.)*.5;",
+        "gl_FragColor=vec4(col,1.);}"].join("")
+    })));
+    scene.add(sky);
+
+    /* ---- Lumières : lune, ciel, réverbères ---- */
+    scene.add(new THREE.HemisphereLight(new THREE.Color("#58608a").lerp(cA, .1), new THREE.Color("#120d10"), .85));
+    const moon = new THREE.DirectionalLight(new THREE.Color("#b8c4ff"), .9); moon.position.set(-30, 40, 30); scene.add(moon);
+    const warm = new THREE.Color("#ffb46b");
+
+    const town = new THREE.Group(); scene.add(town);
+    const RW = 4.6; // demi-largeur de l'Ill
+    /* ---- Quais en grès et berges ---- */
+    const stone = keep(new THREE.MeshStandardMaterial({ color: "#6e5a52", roughness: .9 }));
+    const groundM = keep(new THREE.MeshStandardMaterial({ color: "#211a22", roughness: 1 }));
+    [-1, 1].forEach((sd) => {
+      const q = new THREE.Mesh(keep(new THREE.BoxGeometry(14, .35, 120)), stone); q.position.set(sd * (RW + 7), .225, -20); town.add(q);
+      const gnd = new THREE.Mesh(keep(new THREE.BoxGeometry(40, .2, 120)), groundM); gnd.position.set(sd * (RW + 20.5), .3, -20); town.add(gnd);
+    });
+    const plaza = new THREE.Mesh(keep(new THREE.BoxGeometry(80, .35, 60)), groundM); plaza.position.set(0, .225, -108); town.add(plaza);
+
+    /* ---- Maisons à colombages des deux rives ---- */
+    const roofM = keep(new THREE.MeshStandardMaterial({ color: "#6b2f26", roughness: .75, metalness: .05 }));
+    const roofM2 = keep(new THREE.MeshStandardMaterial({ color: "#4f2a2a", roughness: .8 }));
+    const variants = [];
+    const nVar = mobile ? 5 : 8;
+    for (let v = 0; v < nVar; v++) {
+      const wall = WALLS[v % WALLS.length], floors = 2 + (v % 3);
+      const f = facade(THREE, R, floors, wall); keep(f.map); keep(f.em);
+      const gb = gableTex(THREE, wall, v % 2 === 0); keep(gb.map); keep(gb.em);
+      variants.push({
+        floors,
+        front: keep(new THREE.MeshStandardMaterial({ map: f.map, emissiveMap: f.em, emissive: new THREE.Color("#ffffff"), emissiveIntensity: 1.4, roughness: .85 })),
+        side: keep(new THREE.MeshStandardMaterial({ color: wall, roughness: .9 })),
+        gable: keep(new THREE.MeshStandardMaterial({ map: gb.map, emissiveMap: gb.em, emissive: new THREE.Color("#ffffff"), emissiveIntensity: 1.3, roughness: .9, side: THREE.DoubleSide }))
+      });
+    }
+    const triShape = new THREE.Shape(); triShape.moveTo(-.5, 0); triShape.lineTo(.5, 0); triShape.lineTo(0, 1); triShape.closePath();
+    const triGeo = keep(new THREE.ShapeGeometry(triShape));
+    { const uv = triGeo.attributes.uv, p = triGeo.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) + .5, p.getY(i)); }
+    const unitBox = keep(new THREE.BoxGeometry(1, 1, 1));
+    const chimneyM = keep(new THREE.MeshStandardMaterial({ color: "#7a4a3a", roughness: .9 }));
+    let nestHouse = null;
+    function house(x, z, rotY, w, d, v, roofTone) {
+      const V = variants[v], h = V.floors * 1.55 + .75, rh = w * (.85 + R() * .35); // toits alsaciens très pentus
+      const grp = new THREE.Group(); grp.position.set(x, .4, z); grp.rotation.y = rotY;
+      const body = new THREE.Mesh(unitBox, [V.side, V.side, V.side, V.side, V.front, V.side]); body.scale.set(w, h, d); body.position.y = h / 2; grp.add(body);
+      /* encorbellement : l'étage avance légèrement sur la rue */
+      const gable = new THREE.Mesh(triGeo, V.gable); gable.scale.set(w, rh, 1); gable.position.set(0, h, d / 2 + .06); grp.add(gable);
+      const back = new THREE.Mesh(triGeo, V.side); back.scale.set(w, rh, 1); back.position.set(0, h, -d / 2); back.rotation.y = Math.PI; grp.add(back);
+      const a = Math.atan2(rh, w / 2), L = Math.hypot(w / 2, rh) + .35;
+      [-1, 1].forEach((s) => { const sl = new THREE.Mesh(unitBox, roofTone ? roofM : roofM2); sl.scale.set(L, .14, d + .55); sl.position.set(s * (w / 4 + .03), h + rh / 2 + .05, 0); sl.rotation.z = -s * a; grp.add(sl); });
+      if (R() < .55) { const ch = new THREE.Mesh(unitBox, chimneyM); ch.scale.set(.32, 1.1, .32); ch.position.set(w * .18, h + rh * .7, -d * .2); grp.add(ch); }
+      town.add(grp); return { grp, h, rh, w, d };
+    }
+    const perSide = mobile ? 9 : 13;
+    [-1, 1].forEach((sd) => {
+      let z = 18;
+      for (let i = 0; i < perSide; i++) {
+        const w = 2.3 + R() * 1.3, d = 4 + R() * 1.5, v = (R() * nVar) | 0;
+        const hs = house(sd * (RW + 1.3 + d / 2), z - w / 2, sd < 0 ? Math.PI / 2 : -Math.PI / 2, w, d, v, R() < .6);
+        if (sd > 0 && i === 3) nestHouse = hs;
+        z -= w + .08 + (R() < .15 ? 1.2 : 0);
+      }
+      /* deuxième rang plus haut, en retrait (silhouette de la vieille ville) */
+      z = 16;
+      for (let i = 0; i < perSide - 2; i++) { const w = 2.8 + R() * 1.5; house(sd * (RW + 9 + R() * 2), z - w / 2, sd < 0 ? Math.PI / 2 : -Math.PI / 2, w, 4.5, (R() * nVar) | 0, R() < .5).grp.scale.y = 1.15 + R() * .4; z -= w + .5; }
+    });
+
+    /* ---- Nid de cigogne sur une cheminée + cigogne debout ---- */
+    const white = keep(new THREE.MeshStandardMaterial({ color: "#f4f1ea", roughness: .7 }));
+    const black = keep(new THREE.MeshStandardMaterial({ color: "#151215", roughness: .8 }));
+    const orange = keep(new THREE.MeshStandardMaterial({ color: "#ff7a2a", roughness: .5, emissive: new THREE.Color("#3a1200") }));
+    const sphere = keep(new THREE.SphereGeometry(1, 16, 12)), cone = keep(new THREE.ConeGeometry(1, 1, 10)), cyl = keep(new THREE.CylinderGeometry(1, 1, 1, 8));
+    function storkBody(withLegs) {
+      const s = new THREE.Group();
+      const b = new THREE.Mesh(sphere, white); b.scale.set(.5, .2, .2); s.add(b);
+      const tail = new THREE.Mesh(sphere, black); tail.scale.set(.2, .1, .14); tail.position.set(-.42, .02, 0); s.add(tail);
+      const neck = new THREE.Mesh(cyl, white); neck.scale.set(.05, .3, .05); neck.position.set(.5, .12, 0); neck.rotation.z = -.9; s.add(neck);
+      const head = new THREE.Mesh(sphere, white); head.scale.set(.09, .08, .08); head.position.set(.66, .22, 0); s.add(head);
+      const beak = new THREE.Mesh(cone, orange); beak.scale.set(.03, .26, .03); beak.position.set(.82, .2, 0); beak.rotation.z = -Math.PI / 2 - .15; s.add(beak);
+      if (withLegs) [-.06, .06].forEach((zz) => { const l = new THREE.Mesh(cyl, orange); l.scale.set(.018, .55, .018); l.position.set(.05, -.42, zz); s.add(l); });
+      return s;
+    }
+    if (nestHouse) {
+      const nest = new THREE.Mesh(keep(new THREE.TorusGeometry(.42, .16, 8, 18)), keep(new THREE.MeshStandardMaterial({ color: "#5a4128", roughness: 1 })));
+      nest.rotation.x = Math.PI / 2; const top = nestHouse.h + nestHouse.rh + .5;
+      nest.position.set(0, top, 0); nestHouse.grp.add(nest);
+      const st = storkBody(true); st.position.set(0, top + .62, 0); st.rotation.y = .8; st.scale.setScalar(.9); nestHouse.grp.add(st);
+    }
+
+    /* ---- Pont de pierre à arches (clin d'œil aux Ponts couverts) ---- */
+    const bw = RW * 2 + 3, bs = new THREE.Shape(); bs.moveTo(-bw / 2, 0); bs.lineTo(bw / 2, 0); bs.lineTo(bw / 2, 2.7); bs.lineTo(-bw / 2, 2.7); bs.closePath();
+    [-1.9, 1.9].forEach((cx) => { const hole = new THREE.Path(); hole.moveTo(cx - 1.6, 0); hole.lineTo(cx - 1.6, .7); hole.absarc(cx, .7, 1.6, Math.PI, 0, true); hole.lineTo(cx + 1.6, 0); hole.closePath(); bs.holes.push(hole); });
+    const bridge = new THREE.Mesh(keep(new THREE.ExtrudeGeometry(bs, { depth: 2.4, bevelEnabled: false, curveSegments: 20 })), keep(new THREE.MeshStandardMaterial({ color: "#8a6e62", roughness: .85 })));
+    bridge.position.set(0, 0, -24); town.add(bridge);
+    /* tour carrée du pont (silhouette des Ponts couverts) */
+    const tower = new THREE.Mesh(unitBox, keep(new THREE.MeshStandardMaterial({ color: "#7d6258", roughness: .9 }))); tower.scale.set(2.6, 7, 2.6); tower.position.set(RW + 3.2, 3.9, -22.8); town.add(tower);
+    const tRoof = new THREE.Mesh(keep(new THREE.ConeGeometry(2.2, 3, 4)), roofM2); tRoof.position.set(RW + 3.2, 8.9, -22.8); tRoof.rotation.y = Math.PI / 4; town.add(tRoof);
+
+    /* ---- Réverbères (lueur chaude, doublés de vraies lumières sur ordinateur) ---- */
+    const lampM = keep(new THREE.MeshStandardMaterial({ color: "#ffd59a", emissive: warm, emissiveIntensity: 3 }));
+    const postM = keep(new THREE.MeshStandardMaterial({ color: "#1a1418", roughness: .6, metalness: .4 }));
+    const lamps = [];
+    for (let z = 14, k = 0; z > -46; z -= 7, k++) [-1, 1].forEach((sd) => {
+      const p = new THREE.Mesh(cyl, postM); p.scale.set(.05, 2.2, .05); p.position.set(sd * (RW + .5), 1.5, z + sd); town.add(p);
+      const l = new THREE.Mesh(sphere, lampM); l.scale.setScalar(.16); l.position.set(sd * (RW + .5), 2.65, z + sd); town.add(l); lamps.push(l);
+    });
+    [[-(RW + .5), 3, 6], [RW + .5, 3, -8], [-(RW + .5), 3, -20], [RW + .5, 3, -34]].slice(0, mobile ? 2 : 4).forEach(([x, y, z]) => { const pl = new THREE.PointLight(warm, 26, 16, 2); pl.position.set(x, y, z); scene.add(pl); });
+
+    /* ---- Cathédrale Notre-Dame en grès rose ---- */
+    const ss = sandstone(THREE, 4, 6); keep(ss.map); keep(ss.em);
+    const cathM = keep(new THREE.MeshStandardMaterial({ map: ss.map, emissiveMap: ss.em, emissive: new THREE.Color("#ffb08a"), emissiveIntensity: .9, roughness: .8 }));
+    const cath = new THREE.Group(); cath.position.set(0, 0, -96); town.add(cath);
+    const part = (geo, sx, sy, sz, x, y, z, m) => { const me = new THREE.Mesh(geo, m || cathM); me.scale.set(sx, sy, sz); me.position.set(x, y, z); cath.add(me); return me; };
+    part(unitBox, 12, 20, 30, 0, 10, -17);                       // nef
+    part(unitBox, 20, 34, 5, 0, 17, 0);                          // massif occidental
+    part(unitBox, 6.4, 8, 5.4, 6.8, 38, 0);                      // plate-forme sud
+    part(unitBox, 7, 16, 6, -6.5, 42, 0);                        // tour nord
+    const oct = keep(new THREE.CylinderGeometry(2.6, 3.1, 12, 8)); part(oct, 1, 1, 1, -6.5, 56, 0);
+    const spire = new THREE.Mesh(keep(new THREE.ConeGeometry(2.7, 22, 8, 6, true)), cathM); spire.position.set(-6.5, 73, 0); cath.add(spire); // flèche unique
+    const tip = new THREE.Mesh(sphere, keep(new THREE.MeshStandardMaterial({ color: "#fff", emissive: cC, emissiveIntensity: 4 }))); tip.scale.setScalar(.45); tip.position.set(-6.5, 84.6, 0); cath.add(tip);
+    /* pinacles */
+    [[-10, 36], [-3, 36], [10, 36], [3.6, 36]].forEach(([x, y]) => { const pn = new THREE.Mesh(cone, cathM); pn.scale.set(.6, 4, .6); pn.position.set(x, y, 0); cath.add(pn); });
+    /* rosace et portails */
+    const rose = new THREE.Mesh(keep(new THREE.CircleGeometry(3.4, 48)), keep(new THREE.MeshBasicMaterial({ map: keep(roseTex(THREE)), color: new THREE.Color(.72, .66, .62), fog: false })));
+    rose.position.set(0, 21, 2.55); cath.add(rose);
+    const portalM = keep(new THREE.MeshStandardMaterial({ color: "#2a1418", emissive: new THREE.Color("#ff9b5a"), emissiveIntensity: .25 }));
+    [[-6, 4.2, 3], [0, 5.4, 4], [6, 4.2, 3]].forEach(([x, hgt, wd]) => { const pr = new THREE.Mesh(unitBox, portalM); pr.scale.set(wd, hgt * 2, .3); pr.position.set(x, hgt, 2.5); cath.add(pr); });
+    /* mise en lumière de la façade */
+    const flood = new THREE.SpotLight(new THREE.Color("#ffc59a"), 900, 120, .5, .6, 1.6); flood.position.set(0, 4, -50); flood.target.position.set(0, 30, -96); scene.add(flood, flood.target);
+
+    /* ---- L'Ill : eau en shader + reflet de la ville ---- */
+    const mirror = town.clone(); mirror.scale.y = -1; mirror.position.y = 0; scene.add(mirror);
+    const waterM = keep(new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, fog: true,
+      uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { uT: { value: 0 }, uA: { value: cA }, uB: { value: cB } }]),
+      vertexShader: "#include <fog_pars_vertex>\nvarying vec2 vU;varying vec3 vW;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vec4 mvPosition=viewMatrix*w;gl_Position=projectionMatrix*mvPosition;\n#include <fog_vertex>\n}",
+      fragmentShader: [
+        "#include <fog_pars_fragment>\n",
+        "varying vec2 vU;varying vec3 vW;uniform float uT;uniform vec3 uA;uniform vec3 uB;",
+        "float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}",
+        "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}",
+        "void main(){vec2 p=vW.xz;float r=n(p*vec2(1.6,.5)+vec2(0.,uT*.6))*.6+n(p*vec2(3.2,1.)-vec2(uT*.3,uT*.9))*.4;",
+        "float edge=smoothstep(4.6,3.2,abs(vW.x));",
+        "vec3 deep=vec3(.015,.02,.035);vec3 col=deep+mix(uA,uB,.5+.5*sin(vW.z*.05))*.03;",
+        "float streak=pow(r,6.)*1.6;col+=vec3(1.,.72,.4)*streak*.55;",
+        "float a=mix(.62,.86,r)*(.85+.15*edge);",
+        "gl_FragColor=vec4(col,a);\n#include <fog_fragment>\n}"].join("")
+    }));
+    const water = new THREE.Mesh(keep(new THREE.PlaneGeometry(RW * 2 + .2, 160, 1, 1)), waterM); water.rotation.x = -Math.PI / 2; water.position.set(0, .02, -40); scene.add(water);
+    /* plan sombre sous le reflet pour qu'il ne « troue » pas la scène */
+    const under = new THREE.Mesh(keep(new THREE.PlaneGeometry(200, 200)), keep(new THREE.MeshBasicMaterial({ color: "#05040a" }))); under.rotation.x = -Math.PI / 2; under.position.y = -40; scene.add(under);
+
+    /* ---- Cigognes en vol (battements d'ailes, trajectoires circulaires) ---- */
+    const storks = [];
+    for (let i = 0; i < (mobile ? 3 : 5); i++) {
+      const s = storkBody(false);
+      const wings = [-1, 1].map((sd) => {
+        const piv = new THREE.Group(); piv.position.set(.05, .05, sd * .12);
+        const inner = new THREE.Mesh(unitBox, white); inner.scale.set(.36, .03, .7); inner.position.set(0, 0, sd * .36); piv.add(inner);
+        const outer = new THREE.Mesh(unitBox, black); outer.scale.set(.3, .03, .55); outer.position.set(-.04, 0, sd * .98); piv.add(outer);
+        s.add(piv); return { piv, sd };
+      });
+      s.scale.setScalar(1.1 + R() * .35);
+      s.userData = { wings, r: 9 + R() * 7, y: 17 + R() * 9, sp: (.06 + R() * .04) * (i % 2 ? 1 : -1), ph: R() * 6.28, cz: -12 - R() * 26 };
+      scene.add(s); storks.push(s);
+    }
+
+    /* ---- Lanternes-cœurs qui montent de l'eau (shader de points en forme de cœur) ---- */
+    const NL = mobile ? 80 : 160, lp = new Float32Array(NL * 3), lr = new Float32Array(NL), lc = new Float32Array(NL * 3);
+    const lcols = [cA, cB, cC, new THREE.Color("#ffc46b"), new THREE.Color("#ffd9a8")];
+    for (let i = 0; i < NL; i++) { lp.set([(R() - .5) * 26, R() * 40, 10 - R() * 90], i * 3); lr[i] = R(); const c = lcols[i % lcols.length]; lc.set([c.r, c.g, c.b], i * 3); }
+    const lg = keep(new THREE.BufferGeometry()); lg.setAttribute("position", new THREE.BufferAttribute(lp, 3)); lg.setAttribute("rnd", new THREE.BufferAttribute(lr, 1)); lg.setAttribute("color", new THREE.BufferAttribute(lc, 3));
+    const lm = keep(new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexColors: true,
+      uniforms: { uT: { value: 0 }, uPx: { value: renderer.getPixelRatio() } },
+      vertexShader: "attribute float rnd;varying vec3 vC;varying float vA;uniform float uT;uniform float uPx;void main(){vC=color;vec3 p=position;p.y=mod(p.y+uT*(.35+rnd*.5),40.)-1.;p.x+=sin(uT*.4+rnd*20.)*.8;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=(70.+rnd*90.)*uPx/-mv.z;vA=smoothstep(-1.,3.,p.y)*smoothstep(39.,30.,p.y)*(.55+.45*sin(uT*2.+rnd*30.));}",
+      fragmentShader: "varying vec3 vC;varying float vA;void main(){vec2 q=(gl_PointCoord-.5)*2.4;q.y=-q.y+.25;float x=q.x,y=q.y;float f=pow(x*x+y*y-1.,3.)-x*x*y*y*y;float a=smoothstep(.08,-.12,f);float glow=exp(-dot(q,q)*1.2)*.5;gl_FragColor=vec4(vC*(a+glow)+a*.25,(a+glow)*vA);}"
+    }));
+    const lanterns = new THREE.Points(lg, lm); scene.add(lanterns);
+
+    /* ---- Halo lumineux (bloom) : fenêtres, rosace, réverbères ---- */
+    let composer = null;
+    if (POST && !(mobile && (navigator.hardwareConcurrency || 4) <= 4)) {
+      try { composer = new POST.EffectComposer(renderer); composer.addPass(new POST.RenderPass(scene, camera)); composer.addPass(new POST.UnrealBloomPass(new THREE.Vector2(256, 256), mobile ? .55 : .7, .5, .55)); composer.addPass(new POST.OutputPass()); } catch (e) { composer = null; }
+    }
+
+    /* ---- Travelling caméra piloté par le défilement ---- */
+    const camPath = new THREE.CatmullRomCurve3([[0, 10, 30], [2.5, 4.2, 15], [-1.6, 2.2, 2], [1.2, 2.6, -14], [0, 5, -34], [0, 12, -52], [-3, 26, -62]].map((a) => new THREE.Vector3(...a)));
+    const lookPath = new THREE.CatmullRomCurve3([[0, 7, -40], [-3, 4, -6], [1, 3.5, -18], [0, 5, -40], [0, 18, -90], [-2, 34, -96], [-6, 60, -96]].map((a) => new THREE.Vector3(...a)));
+    let prog = 0, mx = 0, my = 0, tx = 0, ty = 0, raf = 0, running = true, vis = true;
+    const P = new THREE.Vector3(), L = new THREE.Vector3(), clock = new THREE.Clock();
+    const onMove = (e) => { const p = e.touches ? e.touches[0] : e; tx = (p.clientX / innerWidth - .5) * 2; ty = (p.clientY / innerHeight - .5) * 2; };
+    const onOrient = (e) => { if (e.gamma == null) return; tx = clamp(e.gamma / 35, -1, 1); ty = clamp((e.beta - 45) / 35, -1, 1); };
+    const resize = () => { const r = canvas.getBoundingClientRect(); if (!r.width) return; renderer.setSize(r.width, r.height, false); if (composer) { composer.setPixelRatio(renderer.getPixelRatio() * (mobile ? .7 : 1)); composer.setSize(r.width, r.height); } camera.aspect = r.width / r.height; camera.fov = camera.aspect < .8 ? 64 : 52; camera.updateProjectionMatrix(); };
+    const onVis = () => { running = !document.hidden && vis; if (running && !raf) loop(); };
+    const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => { vis = es[0].isIntersecting; onVis(); }) : null; if (io) io.observe(canvas);
+    function loop() {
+      if (!running || !canvas.isConnected) { raf = 0; return; }
+      const t = clock.getElapsedTime();
+      prog += (target - prog) * .06; mx += (tx - mx) * .04; my += (ty - my) * .04;
+      camPath.getPointAt(prog, P); lookPath.getPointAt(prog, L);
+      camera.position.set(P.x + mx * 1.2, P.y - my * .6 + Math.sin(t * .5) * .08, P.z); camera.lookAt(L.x + mx * 2, L.y - my, L.z);
+      sky.position.copy(camera.position); sky.material.uniforms.uT.value = t;
+      waterM.uniforms.uT.value = t; lm.uniforms.uT.value = t;
+      lamps.forEach((l, i) => { l.material.emissiveIntensity = 2.6 + Math.sin(t * 7 + i * 1.7) * .15; });
+      storks.forEach((s) => { const u = s.userData, a = t * u.sp + u.ph, x = Math.cos(a) * u.r, z = u.cz + Math.sin(a) * u.r * .6, y = u.y + Math.sin(t * .7 + u.ph) * 1.2;
+        const nx = Math.cos(a + .02 * Math.sign(u.sp)) * u.r, nz = u.cz + Math.sin(a + .02 * Math.sign(u.sp)) * u.r * .6;
+        s.position.set(x, y, z); s.rotation.y = Math.atan2(-(nz - z), nx - x); s.rotation.z = Math.sin(t * .7 + u.ph) * .12;
+        const fl = Math.sin(t * 4.2 + u.ph) * .55 * (Math.sin(t * .4 + u.ph) > .2 ? 1 : .15); u.wings.forEach((w) => { w.piv.rotation.x = -w.sd * fl; }); });
+      if (composer) composer.render(); else renderer.render(scene, camera);
+      raf = requestAnimationFrame(loop);
+    }
+    resize(); addEventListener("resize", resize); addEventListener("pointermove", onMove, { passive: true }); addEventListener("deviceorientation", onOrient, { passive: true }); document.addEventListener("visibilitychange", onVis);
+    loop(); canvas.classList.add("on");
+    ctx = { dispose() { running = false; cancelAnimationFrame(raf); if (io) io.disconnect(); removeEventListener("resize", resize); removeEventListener("pointermove", onMove); removeEventListener("deviceorientation", onOrient); document.removeEventListener("visibilitychange", onVis); disposables.forEach((d) => { try { d.dispose(); } catch (e) {} }); if (composer && composer.dispose) composer.dispose(); renderer.dispose(); canvas.classList.remove("on"); } };
+    return true;
+  }
+  function unmount() { if (ctx) { ctx.dispose(); ctx = null; } }
+  return { mount, unmount, scroll(p) { target = clamp(p || 0, 0, 1); } };
+})();
+
+/* ========================= Rappels strasbourgeois (SVG animé) =========================
+   Silhouette de la vieille ville : colombages, cathédrale à flèche unique, fenêtres
+   qui s'allument, cigogne qui traverse. Aux couleurs du thème. Utilisée en repli de
+   la scène 3D et en touches discrètes dans l'app.                                   */
+function strasSkyline(opts = {}) {
+  const seed = opts.seed || 67, r = rng0(seed), W = 400, H = opts.h || 120, base = Math.round(H * .78), uid = "sx" + seed;
+  const f = (n) => n.toFixed(1);
+  let back = "", front = "", wins = "", tim = "";
+  /* rang arrière : toits plus hauts, plus sombres (profondeur) */
+  for (let x = -6; x < W + 10;) { const w = 18 + r() * 14, h = 22 + r() * 30, rh = w * (.9 + r() * .4), t = base - h - 6; back += "M" + f(x) + " " + base + "V" + f(t) + "L" + f(x + w / 2) + " " + f(t - rh) + "L" + f(x + w) + " " + f(t) + "V" + base + "Z"; x += w - 2; }
+  /* rang avant : maisons à colombages au bord de l'eau */
+  for (let x = -4; x < W + 10;) {
+    const w = 24 + r() * 18, fl = 2 + (r() * 3 | 0), fh = 9 + r() * 3, h = fl * fh + 6, rh = w * (.85 + r() * .35), t = base - h;
+    if (x > 236 && x < 322) { x += 6; continue; }
+    front += "M" + f(x) + " " + base + "V" + f(t) + "L" + f(x + w / 2) + " " + f(t - rh) + "L" + f(x + w) + " " + f(t) + "V" + base + "Z";
+    for (let k = 1; k < fl; k++) tim += "M" + f(x) + " " + f(t + k * fh) + "H" + f(x + w);
+    tim += "M" + f(x + w / 2) + " " + f(t - rh * .55) + "V" + f(t) + "M" + f(x + 2) + " " + f(t) + "L" + f(x + w / 2) + " " + f(t - rh * .8) + "L" + f(x + w - 2) + " " + f(t);
+    for (let k = 0; k < fl; k++) { const y = t + k * fh + 2.5, cols = w > 32 ? 3 : 2; for (let c = 0; c < cols; c++) { const ww = 4.2, xx = x + (w / cols) * (c + .5) - ww / 2; tim += "M" + f(xx - 2) + " " + f(y + fh - 3) + "L" + f(xx + ww / 2) + " " + f(y + 5) + "L" + f(xx + ww + 2) + " " + f(y + fh - 3); if (r() < .5) wins += '<rect class="w" style="animation-delay:' + (r() * 7).toFixed(2) + 's" x="' + f(xx) + '" y="' + f(y) + '" width="' + ww + '" height="5.2" rx=".6"/>'; else wins += '<rect x="' + f(xx) + '" y="' + f(y) + '" width="' + ww + '" height="5.2" rx=".6"/>'; } }
+    if (r() < .45) wins += '<rect class="w" style="animation-delay:' + (r() * 7).toFixed(2) + 's" x="' + f(x + w / 2 - 2) + '" y="' + f(t - rh * .42) + '" width="4" height="4.6" rx=".6"/>';
+    x += w + .6;
+  }
+  /* cathédrale : massif occidental, rosace, tour nord octogonale et flèche ajourée */
+  const c = 279, B = base;
+  const cath = "M" + (c - 30) + " " + B + "V" + (B - 64) + "H" + (c - 24) + "V" + (B - 70) + "H" + (c + 22) + "V" + (B - 64) + "H" + (c + 30) + "V" + B + "Z" +
+    "M" + (c + 6) + " " + (B - 70) + "V" + (B - 80) + "H" + (c + 22) + "V" + (B - 70) + "Z" +
+    "M" + (c - 24) + " " + (B - 70) + "V" + (B - 96) + "H" + (c - 4) + "V" + (B - 70) + "Z" +
+    "M" + (c - 22) + " " + (B - 96) + "L" + (c - 20) + " " + (B - 108) + "H" + (c - 8) + "L" + (c - 6) + " " + (B - 96) + "Z" +
+    "M" + (c - 19) + " " + (B - 108) + "L" + (c - 17) + " " + (B - 118) + "L" + (c - 15.5) + " " + (B - 121) + "L" + (c - 14) + " " + (B - 146) + "L" + (c - 12.5) + " " + (B - 121) + "L" + (c - 11) + " " + (B - 118) + "L" + (c - 9) + " " + (B - 108) + "Z";
+  let det = "";
+  for (let i = 0; i < 9; i++) det += "M" + (c - 26 + i * 6.4) + " " + (B - 4) + "V" + (B - 58);
+  for (let i = 0; i < 4; i++) det += "M" + (c - 21 + i * 4.6) + " " + (B - 72) + "V" + (B - 94);
+  for (let i = 0; i < 6; i++) { const y = B - 110 - i * 5.5; det += "M" + (c - 17.5 + i * .5) + " " + y + "H" + (c - 10.5 - i * .5); }
+  const portals = [[c - 18, 14], [c, 18], [c + 18, 14]].map(([x, hh]) => "M" + (x - 5) + " " + B + "V" + (B - hh + 5) + "Q" + x + " " + (B - hh - 3) + " " + (x + 5) + " " + (B - hh + 5) + "V" + B + "Z").join("");
+  const stork = '<g class="stork"><path d="M0 0c4-1 9-1 13 0l5-2 2 1-6 2c-4 2-10 2-14 0z"/><path class="st-w" d="M5 0c-2-5-6-8-12-9 3 3 5 6 7 9zM7 0c3-5 7-8 13-9-3 3-6 6-8 9z"/></g>';
+  const town = '<path class="bk" d="' + back + '"/><path class="hs" d="' + front + cath + '"/><path class="tb" d="' + tim + '"/><path class="cd" d="' + det + '"/><path class="pt" d="' + portals + '"/><circle class="rose" cx="' + c + '" cy="' + (B - 40) + '" r="5.5"/><circle class="tip" cx="' + (c - 14) + '" cy="' + (B - 147) + '" r="1.4"/><g class="ws">' + wins + '</g>';
+  return '<svg class="stras' + (opts.cls ? " " + opts.cls : "") + '" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="xMidYMax ' + (opts.fit || "slice") + '" aria-hidden="true" focusable="false">' +
+    '<defs><linearGradient id="' + uid + 'h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb46b" stop-opacity="0"/><stop offset=".75" stop-color="#ffb46b" stop-opacity=".16"/><stop offset="1" style="stop-color:var(--c2)" stop-opacity=".22"/></linearGradient>' +
+    '<linearGradient id="' + uid + 'w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="' + uid + 'm"><rect x="0" y="' + base + '" width="' + W + '" height="' + (H - base) + '" fill="url(#' + uid + 'w)"/></mask></defs>' +
+    '<circle class="moon" cx="' + (60 + r() * 80).toFixed(0) + '" cy="' + (H * .2).toFixed(0) + '" r="6"/>' +
+    '<rect x="0" y="' + (base - 60) + '" width="' + W + '" height="60" fill="url(#' + uid + 'h)"/>' +
+    '<g class="town">' + town + '</g>' +
+    '<rect class="ill" x="0" y="' + base + '" width="' + W + '" height="' + (H - base) + '"/>' +
+    '<g class="refl" mask="url(#' + uid + 'm)" transform="translate(0 ' + (base * 2) + ') scale(1 -1)">' + town + '</g>' +
+    '<path class="rip" d="M20 ' + (base + 6) + 'h60M140 ' + (base + 10) + 'h90M260 ' + (base + 5) + 'h50M330 ' + (base + 13) + 'h50M60 ' + (base + 17) + 'h70"/>' +
+    (opts.stork === false ? "" : stork) + '</svg>';
+}
+function rng0(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+
+/* ========================= Emblème Flamm en verre liquide =========================
+   Flamme du logo extrudée en verre PBR (transmission réelle, IOR, clearcoat, teinte
+   par attenuationColor), double contour chromé en tube effilé (repères de Frenet),
+   environnement studio généré en PMREM (aucune image), halo spéculaire, bloom.
+   Rendu uniquement quand l'emblème est visible.                                    */
+const GlassEmblem = (() => {
+  let ctx = null;
+  const FLAME = "M16 2c1.2 4.6 6.8 7.6 6.8 14.2 0 1.6-.4 3-1 4.2.2-2.6-1-4.8-3-6.2.4 3.2-1.6 5.6-3.6 6.6.8-2.6 0-5.2-2.2-6.8.2 4.2-4 5.8-4 10.2 0 .7.1 1.4.3 2C5.6 24.6 4 21.6 4 18 4 9.4 13.6 8 16 2Z";
+  function buildTaperedTubeGeometry(THREE, curve, segments, radial, radiusFn, closed) {
+    const frames = curve.computeFrenetFrames(segments, closed), positions = [], normals = [], uvs = [], indices = [];
+    for (let i = 0; i <= segments; i++) {
+      const t = i / segments, c = curve.getPointAt(t % 1), n = frames.normals[i % (segments + 1)] || frames.normals[0], b = frames.binormals[i % (segments + 1)] || frames.binormals[0], r = radiusFn(t);
+      for (let j = 0; j < radial; j++) { const th = j / radial * Math.PI * 2, nx = Math.cos(th) * n.x + Math.sin(th) * b.x, ny = Math.cos(th) * n.y + Math.sin(th) * b.y, nz = Math.cos(th) * n.z + Math.sin(th) * b.z; positions.push(c.x + nx * r, c.y + ny * r, c.z + nz * r); normals.push(nx, ny, nz); uvs.push(t * 4, j / radial); }
+    }
+    for (let i = 0; i < segments; i++) for (let j = 0; j < radial; j++) { const a = i * radial + j, b = i * radial + (j + 1) % radial, c = (i + 1) * radial + (j + 1) % radial, d = (i + 1) * radial + j; indices.push(a, b, d, b, c, d); }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2)); g.setIndex(indices); g.computeBoundingSphere(); return g;
+  }
+  function buildStudioEnv(THREE, renderer, accentHex) {
+    const env = new THREE.Scene(); env.background = new THREE.Color(0x020203);
+    const panel = (w, h, color, k, pos, rx, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color, toneMapped: false, side: THREE.DoubleSide })); m.position.copy(pos); m.rotation.x = rx; m.rotation.y = ry || 0; m.scale.setScalar(k); env.add(m); };
+    panel(8, 8, 0xffffff, 1, new THREE.Vector3(0, 6, -2), Math.PI / 2.1);
+    panel(6, 6, accentHex, 1.6, new THREE.Vector3(-6, 1, 2), 0, Math.PI / 2.4);
+    panel(6, 6, 0x06e6ff, 1.1, new THREE.Vector3(6, -1, 2), 0, -Math.PI / 2.4);
+    panel(10, 4, 0x332244, .6, new THREE.Vector3(0, -5, 0), -Math.PI / 2.3);
+    const pm = new THREE.PMREMGenerator(renderer); pm.compileCubemapShader(); const tex = pm.fromScene(env, .02).texture; pm.dispose(); return tex;
+  }
+  async function mount(canvas) {
+    if (ctx) unmount();
+    if (!canvas || reduceMotion()) return false;
+    let THREE, POST = null, SVG;
+    try {
+      THREE = await import("three"); SVG = await import("three/addons/loaders/SVGLoader.js");
+      try { const [c, r, b, o] = await Promise.all([import("three/addons/postprocessing/EffectComposer.js"), import("three/addons/postprocessing/RenderPass.js"), import("three/addons/postprocessing/UnrealBloomPass.js"), import("three/addons/postprocessing/OutputPass.js")]); POST = { E: c.EffectComposer, R: r.RenderPass, B: b.UnrealBloomPass, O: o.OutputPass }; } catch (e) {}
+    } catch (e) { return false; }
+    if (!canvas.isConnected) return false;
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.setClearColor(0x000000, 0);
+    const scene = new THREE.Scene(), accent = new THREE.Color(themeC("c2")).lerp(new THREE.Color("#ffb46b"), .3);
+    scene.environment = buildStudioEnv(THREE, renderer, accent.getHex());
+    const camera = new THREE.PerspectiveCamera(36, 1, .1, 100); camera.position.set(0, .1, 9);
+    const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(3, 5, 6); scene.add(key);
+    const rim = new THREE.PointLight(accent, 18, 20); rim.position.set(-3, -1, 3); scene.add(rim);
+    const fill = new THREE.PointLight(0x06e6ff, 10, 20); fill.position.set(3, -2, 2); scene.add(fill);
+    scene.add(new THREE.AmbientLight(0x202030, .5));
+    /* Flamme du logo → forme 2D centrée, mise à l'échelle */
+    const data = new SVG.SVGLoader().parse('<svg xmlns="http://www.w3.org/2000/svg"><path d="' + FLAME + '"/></svg>');
+    const shape = SVG.SVGLoader.createShapes(data.paths[0])[0];
+    const S = .16, T = (v) => new THREE.Vector2((v.x - 13.4) * S, -(v.y - 16) * S);
+    const pts = shape.getSpacedPoints(160).map(T); const sh = new THREE.Shape(pts);
+    const glassGeo = new THREE.ExtrudeGeometry(sh, { depth: .42, bevelEnabled: true, bevelThickness: .08, bevelSize: .07, bevelSegments: 8, curveSegments: 24 }); glassGeo.center();
+    const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: .04, transmission: 1, thickness: 1.3, ior: 1.45, clearcoat: 1, clearcoatRoughness: .08, attenuationColor: accent.clone(), attenuationDistance: 1.1, envMapIntensity: 1.8, transparent: true, dispersion: .25, iridescence: .3 });
+    const group = new THREE.Group(); scene.add(group);
+    group.add(new THREE.Mesh(glassGeo, glassMat));
+    const bb = new THREE.Box2().setFromPoints(pts), cx = (bb.min.x + bb.max.x) / 2, cy = (bb.min.y + bb.max.y) / 2;
+    const chromeMat = new THREE.MeshStandardMaterial({ color: 0xe9e9f2, metalness: 1, roughness: .18, envMapIntensity: 2 });
+    const geos = [glassGeo];
+    [.26, -.26].forEach((z) => { const curve = new THREE.CatmullRomCurve3(pts.filter((_, i) => i % 2 === 0).map((p) => new THREE.Vector3(p.x - cx, p.y - cy, z)), true, "catmullrom", .01); const g = buildTaperedTubeGeometry(THREE, curve, 240, 10, () => .045, true); geos.push(g); group.add(new THREE.Mesh(g, chromeMat)); });
+    /* halo spéculaire */
+    const cv = document.createElement("canvas"); cv.width = cv.height = 128; const c2 = cv.getContext("2d"); const gr = c2.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,.95)"); gr.addColorStop(.4, "rgba(255,255,255,.25)"); gr.addColorStop(1, "rgba(255,255,255,0)"); c2.fillStyle = gr; c2.fillRect(0, 0, 128, 128);
+    const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); spr.scale.set(.9, .9, 1); spr.position.set(.3, .9, .5); group.add(spr);
+    let composer = null;
+    /* rendu direct (fond transparent conservé : la ville reste visible derrière le verre) */
+    let raf = 0, vis = false, tx = 0, ty = 0, mx = 0, my = 0; const clock = new THREE.Clock();
+    const resize = () => { const r = canvas.getBoundingClientRect(); if (!r.width) return; renderer.setSize(r.width, r.height, false); if (composer) composer.setSize(r.width, r.height); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); };
+    const onMove = (e) => { const p = e.touches ? e.touches[0] : e; tx = (p.clientX / innerWidth - .5) * 2; ty = (p.clientY / innerHeight - .5) * 2; };
+    const loop = () => {
+      if (!vis || !canvas.isConnected) { raf = 0; return; }
+      const t = clock.getElapsedTime(); mx += (tx - mx) * .05; my += (ty - my) * .05;
+      group.rotation.y = Math.sin(t * .45) * .55 + mx * .5; group.rotation.x = my * .25; group.position.y = Math.sin(t * .5) * .08;
+      rim.position.x = Math.sin(t * .4) * 3.5 - 2; fill.position.x = Math.cos(t * .4) * 3.5 + 2;
+      if (composer) composer.render(); else renderer.render(scene, camera); raf = requestAnimationFrame(loop);
+    };
+    const io = new IntersectionObserver((es) => { vis = es[0].isIntersecting; if (vis && !raf) { resize(); loop(); } }); io.observe(canvas);
+    addEventListener("resize", resize); addEventListener("pointermove", onMove, { passive: true });
+    canvas.classList.add("on");
+    ctx = { dispose() { vis = false; cancelAnimationFrame(raf); io.disconnect(); removeEventListener("resize", resize); removeEventListener("pointermove", onMove); geos.forEach((g) => g.dispose()); glassMat.dispose(); chromeMat.dispose(); if (scene.environment) scene.environment.dispose(); renderer.dispose(); } };
+    return true;
+  }
+  function unmount() { if (ctx) { ctx.dispose(); ctx = null; } }
+  return { mount, unmount };
+})();
 
 /* ========================= App ========================= */
 function applyTheme() {
