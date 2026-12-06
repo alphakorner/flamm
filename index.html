@@ -1370,6 +1370,10 @@ html.lite .hd-aur{display:none}
 @keyframes mt-sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 @media (prefers-reduced-motion:reduce){.match::before,.pair .heart::before,.pair .heart::after,.match h2 .grad-text{animation:none}}
 </style>
+<style>
+/* Passe 12b : toasts plus opaques (lisibles au-dessus de l'en-tête) */
+:root:not([data-theme=light]) .toast{background:rgba(18,15,26,.94)!important}
+</style>
 <body>
 <noscript><div class="noscript"><div><p class="serif" style="font-size:40px;margin:0">Flamm</p><p>Flamm a besoin de JavaScript pour fonctionner. Activez-le dans votre navigateur puis rechargez la page.</p></div></div></noscript>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
