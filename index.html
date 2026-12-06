@@ -2000,6 +2000,83 @@ html:not([data-theme=light]) .app .hm-chip[aria-pressed=true],html:not([data-the
 /* Titres : typo de la vitrine, mot en dégradé */
 .app h1,.app h2{font-family:var(--serif);letter-spacing:-.02em}
 </style>
+<style>
+/* ===== Accueil : stories, profil du jour, série, question du jour ===== */
+@keyframes hx-spin{to{--hxa:360deg}}
+@property --hxa{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes hx-in{from{opacity:0;transform:translateY(0.625rem) scale(.92)}to{opacity:1;transform:none}}
+@keyframes hx-shine{0%,62%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(230%) skewX(-18deg)}}
+@keyframes hx-flick{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.12) rotate(3deg)}}
+@keyframes hx-pulse{0%{box-shadow:0 0 0 0 rgba(91,227,160,.6)}100%{box-shadow:0 0 0 0.5rem rgba(91,227,160,0)}}
+@keyframes hx-heart{0%{transform:scale(1)}30%{transform:scale(1.35)}60%{transform:scale(.92)}100%{transform:scale(1)}}
+.hx-stories{margin:0.125rem 0 0.875rem;overflow:hidden}
+.hx-st-row{display:flex;gap:0.875rem;overflow-x:auto;padding:0.25rem 0.125rem 0.375rem;scrollbar-width:none;scroll-snap-type:x proximity}
+.hx-st-row::-webkit-scrollbar{display:none}
+.hx-st{flex:none;display:flex;flex-direction:column;align-items:center;gap:0.375rem;width:4.25rem;text-decoration:none;color:#f5f5f7;scroll-snap-align:start;animation:hx-in .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0ms)}
+.hx-st small{font-size:0.75rem;font-weight:600;max-width:4.25rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hx-ring{position:relative;width:4.125rem;height:4.125rem;border-radius:50%;padding:0.1875rem;background:conic-gradient(from var(--hxa),var(--c1),var(--c2),#ffb46b,var(--c1));animation:hx-spin 4s linear infinite}
+.hx-st.seen .hx-ring{background:rgba(255,255,255,.18);animation:none}
+.hx-st.me .hx-ring{background:rgba(255,255,255,.14);animation:none}
+.hx-av{position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;border:0.1875rem solid #06050a;background:#15131c}
+.hx-av>*,.hx-av .av{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover;border-radius:50%}
+.hx-plus{position:absolute;right:-1px;bottom:-1px;width:1.375rem;height:1.375rem;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));border:0.125rem solid #06050a}
+.hx-live{position:absolute;right:0.1875rem;bottom:0.1875rem;width:0.875rem;height:0.875rem;border-radius:50%;background:#5be3a0;border:0.1562rem solid #06050a;animation:hx-pulse 1.6s infinite}
+.hx-st:active .hx-ring{transform:scale(.94)}
+/* Profil du jour */
+.hx-feat{position:relative;height:clamp(23.75rem,62vh,32.5rem);border-radius:1.875rem;overflow:hidden;margin:0 0 0.875rem;isolation:isolate;background:#15131c;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 1.5rem 3.125rem rgba(0,0,0,.5),0 0.625rem 2.5rem color-mix(in srgb,var(--c1) 22%,transparent);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s}
+.hx-feat::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--hxa),var(--c1),var(--c2),#ffb46b,var(--c1));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:hx-spin 6s linear infinite;z-index:3;pointer-events:none}
+.hx-fph{position:absolute;inset:0;display:block}
+.hx-fph>img,.hx-fph>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 6s ease}
+.hx-feat:hover .hx-fph>img{transform:scale(1.05)}
+.hx-fshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 22%,transparent 45%,rgba(6,5,10,.92) 88%)}
+.hx-shine{position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);animation:hx-shine 5s ease-in-out 1s infinite;pointer-events:none}
+.hx-ftop{position:absolute;top:0.875rem;left:0.875rem;right:0.875rem;display:flex;justify-content:space-between;align-items:center;z-index:2;pointer-events:none}
+.hx-badge{display:inline-flex;align-items:center;gap:0.375rem;padding:0.4375rem 0.75rem;border-radius:62.4375rem;font-size:0.8125rem;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0.5rem 1.25rem color-mix(in srgb,var(--c1) 45%,transparent)}
+.hx-finfo{position:absolute;left:0;right:0;bottom:0;padding:1.125rem;z-index:2;display:flex;flex-direction:column;gap:0.375rem;color:#fff;pointer-events:none}
+.hx-finfo>*{pointer-events:auto}
+.hx-finfo>b{font-family:var(--serif);font-size:2.125rem;font-weight:800;letter-spacing:-.02em;line-height:1;display:flex;align-items:center;gap:0.5rem}
+.hx-finfo>b span{font-weight:500;opacity:.85}
+.hx-finfo>small{display:flex;align-items:center;gap:0.3125rem;font-size:0.875rem;opacity:.85}
+.hx-on{display:inline-block;width:0.5rem;height:0.5rem;border-radius:50%;background:#5be3a0;animation:hx-pulse 1.6s infinite}
+.hx-fchips{display:flex;flex-wrap:wrap;gap:0.375rem;margin-top:0.125rem}
+.hx-fchips i{font-style:normal;font-size:0.75rem;font-weight:600;padding:0.3125rem 0.625rem;border-radius:62.4375rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(0.625rem);backdrop-filter:blur(0.625rem)}
+.hx-fact{display:flex;align-items:center;gap:0.625rem;margin-top:0.5rem}
+.hx-match{flex:1;display:flex;flex-direction:column}
+.hx-match b{font-family:var(--serif);font-size:1.625rem;font-weight:800;background:linear-gradient(90deg,#fff,color-mix(in srgb,var(--c2) 60%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hx-match small{font-size:0.75rem;opacity:.75}
+.hx-fb{width:3.625rem;height:3.625rem;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);background:rgba(14,12,20,.55);-webkit-backdrop-filter:blur(0.875rem);backdrop-filter:blur(0.875rem);color:#fff;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.hx-fb .i{width:1.5rem;height:1.5rem}
+.hx-fb.like{width:4.125rem;height:4.125rem;border:0;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0.625rem 1.875rem color-mix(in srgb,var(--c1) 55%,transparent)}
+.hx-fb:active{transform:scale(.88)}
+.hx-fb.like.on{animation:hx-heart .6s ease}
+.hx-fb:disabled{cursor:default}
+.hx-feat.liked{transform:translateY(-4px)}
+.hx-feat.passed{opacity:.45;transform:scale(.97)}
+/* Série + question */
+.hx-duo{display:grid;grid-template-columns:1fr;gap:0.75rem;margin-bottom:0.875rem}
+@media(min-width:560px){.hx-duo{grid-template-columns:1fr 1fr}}
+.hx-streak,.hx-q{position:relative;border-radius:1.5rem;padding:1rem;background:rgba(14,12,20,.62);-webkit-backdrop-filter:blur(1.125rem) saturate(160%);backdrop-filter:blur(1.125rem) saturate(160%);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0.9375rem 1.875rem rgba(0,0,0,.35);overflow:hidden}
+.hx-streak::after{content:"";position:absolute;right:-40px;top:-40px;width:8.75rem;height:8.75rem;border-radius:50%;background:radial-gradient(circle,rgba(255,150,60,.35),transparent 70%);pointer-events:none}
+.hx-sk-h{display:flex;align-items:center;gap:0.75rem}
+.hx-flame{font-size:2.125rem;line-height:1;animation:hx-flick 1.4s ease-in-out infinite;filter:drop-shadow(0 0.25rem 0.875rem rgba(255,140,40,.6))}
+.hx-sk-h b{display:block;font-family:var(--serif);font-size:1.25rem;font-weight:800}
+.hx-sk-h small{font-size:0.8125rem;color:rgba(245,245,247,.65)}
+.hx-week{display:grid;grid-template-columns:repeat(7,1fr);gap:0.375rem;margin-top:0.875rem}
+.hx-week span{display:flex;flex-direction:column;align-items:center;gap:0.25rem}
+.hx-week i{width:100%;max-width:2.25rem;aspect-ratio:1;border-radius:0.75rem;display:grid;place-items:center;font-style:normal;font-size:0.9375rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.hx-week .on i{background:linear-gradient(135deg,rgba(255,150,60,.35),color-mix(in srgb,var(--c2) 35%,transparent));border-color:rgba(255,170,90,.45)}
+.hx-week .td i{box-shadow:0 0 0 0.125rem var(--c2)}
+.hx-week small{font-size:0.6875rem;color:rgba(245,245,247,.55);font-weight:600}
+.hx-q{display:flex;flex-direction:column;gap:0.5rem;background:radial-gradient(90% 80% at 100% 0%,color-mix(in srgb,var(--c2) 26%,transparent),transparent 70%),rgba(14,12,20,.62)}
+.hx-q-k{display:inline-flex;align-items:center;gap:0.375rem;align-self:flex-start;padding:0.3125rem 0.6875rem;border-radius:62.4375rem;font-size:0.75rem;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.hx-q p{margin:0;font-family:var(--serif);font-size:1.375rem;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.hx-q-go{display:inline-flex;align-items:center;gap:0.25rem;align-self:flex-start;margin-top:0.125rem;padding:0.625rem 1rem;border-radius:62.4375rem;font-weight:700;font-size:0.875rem;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0.5rem 1.375rem color-mix(in srgb,var(--c1) 40%,transparent);transition:transform .2s}
+.hx-q-go:active{transform:scale(.95)}
+html[data-theme=light] .hx-st{color:#1a1420}
+html[data-theme=light] .hx-av,html[data-theme=light] .hx-live,html[data-theme=light] .hx-plus{border-color:#fff}
+html[data-theme=light] .hx-streak,html[data-theme=light] .hx-q{background:#fff;border-color:rgba(30,15,40,.08);color:#1a1420}
+html[data-theme=light] .hx-sk-h small,html[data-theme=light] .hx-week small{color:rgba(30,20,40,.6)}
+</style>
 <body>
 <noscript><div class="noscript"><div><p class="serif" style="font-size:40px;margin:0">Flamm</p><p>Flamm a besoin de JavaScript pour fonctionner. Activez-le dans votre navigateur puis rechargez la page.</p></div></div></noscript>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -4838,6 +4915,58 @@ function bindDash(el) {
   }
 }
 
+
+/* ---------- Accueil « qui donne envie de revenir » ----------
+   Stories des profils du jour, profil vedette du jour, série de jours (visites réelles
+   enregistrées sur l'appareil) et question du jour. Profils = démos signalées.        */
+const DayKey = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const dayIndex = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+const Streak = {
+  visits() { try { return JSON.parse(localStorage.getItem("flamm:visits") || "[]"); } catch (_) { return []; } },
+  touch() { const v = this.visits(), k = DayKey(); if (!v.includes(k)) { v.push(k); try { localStorage.setItem("flamm:visits", JSON.stringify(v.slice(-60))); } catch (_) {} } return v; },
+  count(v) { let n = 0; const d = new Date(); while (v.includes(DayKey(d))) { n++; d.setDate(d.getDate() - 1); } return n; },
+  week(v) { const out = [], d = new Date(); d.setDate(d.getDate() - (d.getDay() + 6) % 7); for (let i = 0; i < 7; i++) { out.push({ l: "LMMJVSD"[i], on: v.includes(DayKey(d)), today: DayKey(d) === DayKey() }); d.setDate(d.getDate() + 1); } return out; }
+};
+const StorySeen = {
+  get() { try { const o = JSON.parse(localStorage.getItem("flamm:stories") || "{}"); return o.d === DayKey() ? o.ids : []; } catch (_) { return []; } },
+  add(id) { const ids = this.get(); if (!ids.includes(id)) ids.push(id); try { localStorage.setItem("flamm:stories", JSON.stringify({ d: DayKey(), ids })); } catch (_) {} }
+};
+function featuredPick(all) {
+  const s = Store.get(), fresh = all.filter((p) => !s.swipes[p.id]);
+  return fresh.length ? fresh[dayIndex() % fresh.length] : all[0];
+}
+function homeStories(list) {
+  const seen = StorySeen.get();
+  return '<section class="hx-stories" aria-label="Profils du jour"><div class="hx-st-row">' +
+    '<a class="hx-st me" href="#/me/edit"><span class="hx-ring"><span class="hx-av">' + myAvatar() + '</span><i class="hx-plus">' + ic("Plus", "xs") + '</i></span><small>Toi</small></a>' +
+    list.map((p, i) => '<a class="hx-st' + (seen.includes(p.id) ? " seen" : "") + '" href="#/profile/' + esc(p.id) + '" data-story="' + esc(p.id) + '" style="--d:' + i * 60 + 'ms"><span class="hx-ring"><span class="hx-av">' + photoHTML(p, 0) + '</span>' + (p.online ? '<i class="hx-live"></i>' : "") + '</span><small>' + esc(p.name) + '</small></a>').join("") +
+  '</div></section>';
+}
+function homeFeatured(p) {
+  if (!p) return "";
+  const s = Store.get(), compat = Data.compatibility(p), sw = s.swipes[p.id];
+  const shared = (p.interests || []).filter((x) => s.me.interests.includes(x)).slice(0, 3);
+  return '<section class="hx-feat reveal-up" data-id="' + esc(p.id) + '" aria-label="Profil du jour">' +
+    '<a class="hx-fph" href="#/profile/' + esc(p.id) + '" aria-label="Voir le profil de ' + esc(p.name) + '">' + photoHTML(p, 0) + '<span class="hx-fshade"></span><span class="hx-shine" aria-hidden="true"></span></a>' +
+    '<div class="hx-ftop"><span class="hx-badge">' + ic("Flame", "xs") + 'Profil du jour</span>' + demoTag(p) + '</div>' +
+    '<div class="hx-finfo"><b>' + esc(p.name) + ' <span>' + ageFrom(p.birth) + '</span>' + (p.verified ? VERIFIED : "") + '</b>' +
+      '<small>' + ic("MapPin", "xs") + esc(p.district || "Strasbourg") + (p.online ? ' · <i class="hx-on"></i>En ligne' : "") + '</small>' +
+      (shared.length ? '<span class="hx-fchips">' + shared.map((x) => '<i>' + esc(x) + '</i>').join("") + '</span>' : "") +
+      '<div class="hx-fact">' + (compat ? '<span class="hx-match"><b>' + compat + ' %</b><small>compatibles</small></span>' : "<span></span>") +
+        '<button class="hx-fb pass" type="button" data-fpass aria-label="Passer"' + (sw ? " disabled" : "") + '>' + ic("X", "sm") + '</button>' +
+        '<button class="hx-fb like' + (sw === "like" || sw === "super" ? " on" : "") + '" type="button" data-flike aria-label="Liker ' + esc(p.name) + '"' + (sw ? " disabled" : "") + '>' + ic("Heart", "sm") + '</button></div>' +
+    '</div></section>';
+}
+function homeStreak() {
+  const v = Streak.touch(), n = Streak.count(v), wk = Streak.week(v);
+  return '<section class="hx-streak reveal-up" aria-label="Série de jours"><div class="hx-sk-h"><span class="hx-flame" aria-hidden="true">🔥</span><div><b><span data-count="' + n + '">' + n + '</span> jour' + (n > 1 ? "s" : "") + ' de suite</b><small>' + (n >= 7 ? "Une semaine complète, bravo !" : "Reviens demain pour garder ta flamme.") + '</small></div></div>' +
+    '<div class="hx-week">' + wk.map((d) => '<span class="' + (d.on ? "on" : "") + (d.today ? " td" : "") + '"><i>' + (d.on ? "🔥" : "") + '</i><small>' + d.l + '</small></span>').join("") + '</div></section>';
+}
+function homeQuestion() {
+  const q = ICEBREAKERS[dayIndex() % ICEBREAKERS.length];
+  return '<section class="hx-q reveal-up" aria-label="Question du jour"><span class="hx-q-k">' + ic("Msg", "xs") + 'Question du jour</span><p>' + esc(q) + '</p><a class="hx-q-go" href="#/matches">Pose-la à un match ' + ic("ChevronRight", "xs") + '</a></section>';
+}
+
 Views.accueil = (_, q) => {
   const s = Store.get(), m = s.me, c = completion(), f = q.get("f") || "all";
   const all = Data.profiles().filter((p) => !s.blocked.includes(p.id) && s.swipes[p.id] !== "pass");
@@ -4860,6 +4989,9 @@ Views.accueil = (_, q) => {
     html: '<header class="hm-top"><a class="hm-me" href="#/me" aria-label="Mon profil">' + myAvatar("sm") + '</a><div class="hm-hi"><small>' + homeGreeting() + '</small><b>' + esc(m.name || "Bienvenue") + '</b></div>' +
       '<a class="ibtn glass hm-pal" href="#/settings/theme" aria-label="Couleurs de l\'app"><span class="pal-dot" aria-hidden="true"></span></a><a class="ibtn glass" href="#/notifications" aria-label="Notifications">' + ic("Bell") + (s.notifications.some((n) => !n.read) ? '<i class="dot-badge"></i>' : "") + '</a></header>' +
       '<div class="scroll hm">' +
+      homeStories(all.slice(0, 10)) +
+      homeFeatured(featuredPick(all)) +
+      '<div class="hx-duo">' + homeStreak() + homeQuestion() + '</div>' +
       /* Tableau de bord */
       homeDash(s, c, plan, cloud, received, matches, unread) +
       PWA.card() +
@@ -4874,6 +5006,22 @@ Views.accueil = (_, q) => {
       '</div>',
     mount(el) {
       PWA.bind(el); bindDash(el);
+      $$("[data-story]", el).forEach((a) => a.addEventListener("click", () => { StorySeen.add(a.dataset.story); a.classList.add("seen"); haptic(6); }));
+      const ft = $(".hx-feat", el);
+      if (ft) {
+        const fid = ft.dataset.id, flb = $("[data-flike]", ft), fpb = $("[data-fpass]", ft);
+        flb.addEventListener("click", async () => {
+          if (flb.disabled) return;
+          if (!Quotas.canLike()) { Toast.show("Plus de likes aujourd'hui", "info"); return Router.go("/premium"); }
+          flb.disabled = fpb.disabled = true; flb.classList.add("on"); burst(flb); haptic(14); ft.classList.add("liked");
+          const r = await Data.swipe(fid, "like"); Tabbar.badges();
+          if (r && r.match) return Router.go("/match/" + r.match.id);
+          if (r && r.limit) { flb.disabled = fpb.disabled = false; flb.classList.remove("on"); ft.classList.remove("liked"); return Router.go("/premium"); }
+          Toast.show("Like envoyé", "brand", 1600);
+        });
+        fpb.addEventListener("click", async () => { if (fpb.disabled) return; flb.disabled = fpb.disabled = true; haptic(8); ft.classList.add("passed"); await Data.swipe(fid, "pass"); });
+      }
+
       $$(".hc", el).forEach((card) => {
         const id = card.dataset.id, fb = $("[data-fav]", card), lb = $("[data-like]", card);
         fb.addEventListener("click", () => {
