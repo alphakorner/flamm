@@ -1741,6 +1741,212 @@ em,.x-h1 em,.x-h2 em,.w-title em,.grad-text{font-style:normal}
 @media (prefers-reduced-motion:reduce){.hd::after{animation:none}}
 </style>
 <style>.w-x .w-title em,.x-h1 em,.x-h2 em{font-style:normal!important}</style>
+<style>
+/* ===== Vitrine « hero d'app sociale » (cp-) ===== */
+@keyframes cp-reveal{0%{opacity:0;transform:translateY(12%)}to{opacity:1;transform:translateY(0)}}
+@keyframes cp-marquee{0%{transform:translate(0)}to{transform:translate(-50%)}}
+@keyframes cp-pop{0%{opacity:0;transform:translateY(0.875rem) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes cp-slide{0%{opacity:0;translate:-28px 0}to{opacity:1;translate:0 0}}
+@keyframes cp-float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes cp-dot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.site.cp{background:#06050a;color:#f5f5f7;font-family:var(--font)}
+.site.cp>*{position:relative;z-index:1}
+.cp-reveal{opacity:0;animation:cp-reveal .5s cubic-bezier(.215,.61,.355,1) both;will-change:transform}
+.cp-cardanim{opacity:0;animation:cp-pop .4s cubic-bezier(.215,.61,.355,1) both,cp-float 6s ease-in-out 1s infinite}
+.cp-phanim{opacity:0;animation:cp-slide .4s cubic-bezier(.215,.61,.355,1) both}
+.cp-hero{position:relative;width:100%;overflow:hidden}
+.cp-panel{position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.08);background:#000;border-radius:0 0 clamp(1.5rem,4vw,3.125rem) clamp(1.5rem,4vw,3.125rem);box-shadow:0 0 0 0.375rem #06050a,0 0.4375rem 0.375rem rgba(0,0,0,.4),0 1.375rem 1.875rem color-mix(in srgb,var(--c1) 12%,transparent)}
+.cp-fluid{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.site.cp:not(.fl-ok) .cp-panel{background:radial-gradient(60% 50% at 20% 30%,color-mix(in srgb,var(--c1) 38%,transparent),transparent 70%),radial-gradient(50% 45% at 80% 25%,color-mix(in srgb,var(--c2) 32%,transparent),transparent 70%),radial-gradient(60% 50% at 50% 90%,color-mix(in srgb,var(--c3,var(--c2)) 30%,transparent),transparent 70%),#07060b}
+.cp-gradient{pointer-events:none;position:absolute;inset:auto 0 0;height:min(52%,28rem);border-radius:inherit;background-image:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--c1) 10%,transparent) 38%,color-mix(in srgb,var(--c1) 20%,transparent) 72%,color-mix(in srgb,var(--c2) 28%,transparent));z-index:1}
+.cp-dots{pointer-events:none;position:absolute;inset:0;border-radius:inherit;opacity:.35;background-image:radial-gradient(circle,rgba(255,255,255,.22) 1.4px,transparent 0.1rem);background-size:1.75rem 1.75rem;z-index:1}
+.cp-vignette{pointer-events:none;position:absolute;inset:0;border-radius:inherit;background-image:radial-gradient(ellipse 100% 70% at 50% 0%,rgba(0,0,0,.55) 15%,transparent 70%);z-index:1}
+.cp-content{position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;padding:1.875rem 1rem 0;pointer-events:none}
+.cp-content a,.cp-content button,.cp-drop{pointer-events:auto}
+@media(min-width:1024px){.cp-content{padding-left:2.5rem;padding-right:2.5rem}}
+.cp-navwrap{width:100%;position:relative;z-index:30}
+.cp-nav{position:relative;height:5.0625rem;margin:0 auto;display:flex;align-items:center;justify-content:space-between;width:100%;max-width:50rem;border-radius:62.4375rem;border:1px solid rgba(255,255,255,.12);background:rgba(12,10,18,.62);-webkit-backdrop-filter:blur(1.125rem) saturate(160%);backdrop-filter:blur(1.125rem) saturate(160%);padding:0.875rem 0.875rem 0.875rem 1.25rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0.625rem 1.875rem rgba(0,0,0,.35)}
+@media(min-width:1024px){.cp-nav{height:5.3125rem;max-width:62.1875rem}}
+.cp-brand{display:flex;align-items:center;gap:0.5rem;height:2.75rem;flex-shrink:0;color:#fff}
+.cp-brand .logo-mark{width:2.375rem;height:2.375rem}
+.cp-brand span{font-family:var(--serif);font-weight:800;font-size:1.3125rem;letter-spacing:-.02em;white-space:nowrap}
+.cp-links{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:none;align-items:center;gap:1.375rem;list-style:none;margin:0;padding:0}
+@media(min-width:1024px){.cp-links{display:flex}}
+.cp-links a{font-size:1.0625rem;font-weight:500;color:rgba(245,245,247,.72);transition:color .2s ease;white-space:nowrap}
+.cp-links a:hover{color:#fff}
+.cp-pill,.cp-btn,.cp-menu,.cp-badge-new,.cp-chip.on,.cp-drop-cta{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
+.cp-pill{display:none;flex-shrink:0;align-items:center;border-radius:62.4375rem;padding:1rem 1.25rem;font-size:1.0625rem;font-weight:600;white-space:nowrap;transition:filter .2s ease,transform .2s ease;box-shadow:0 0.5rem 1.5rem color-mix(in srgb,var(--c1) 40%,transparent)}
+@media(min-width:1024px){.cp-pill{display:inline-flex}}
+.cp-pill:hover,.cp-btn:hover,.cp-menu:hover{filter:brightness(1.08);transform:scale(1.02)}
+.cp-menu{display:inline-flex;height:3.3125rem;width:4rem;flex-shrink:0;align-items:center;justify-content:center;border-radius:62.4375rem;border:0;cursor:pointer;transition:filter .2s ease,transform .2s ease}
+@media(min-width:1024px){.cp-menu{display:none}.cp-drop{display:none!important}}
+.cp-drop{position:absolute;left:0;right:0;margin:0 auto;top:calc(100% + 0.625rem);width:min(100%,50rem);display:flex;flex-direction:column;gap:0.125rem;padding:0.625rem;border-radius:1.5rem;border:1px solid rgba(255,255,255,.12);background:rgba(12,10,18,.9);-webkit-backdrop-filter:blur(1.125rem);backdrop-filter:blur(1.125rem);box-shadow:0 1.25rem 3.125rem rgba(0,0,0,.5);animation:cp-pop .25s ease both}
+.cp-drop[hidden]{display:none}
+.cp-drop a{padding:0.875rem 1rem;border-radius:0.875rem;font-size:1.0625rem;font-weight:500;color:#f5f5f7}
+.cp-drop a:hover{background:rgba(255,255,255,.06)}
+.cp-drop .cp-drop-cta{text-align:center;font-weight:600;margin-top:0.375rem;border-radius:62.4375rem}
+.cp-main{margin-top:clamp(2.75rem,7vw,5.375rem);display:flex;width:100%;max-width:71.5625rem;flex-direction:column;align-items:center;gap:2.5rem}
+.cp-copygroup{display:flex;width:100%;flex-direction:column;align-items:center;gap:1rem}
+.cp-badge{display:inline-flex;align-items:center;gap:0.5rem;border-radius:62.4375rem;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(0.875rem);backdrop-filter:blur(0.875rem);padding:0.375rem 0.75rem 0.375rem 0.375rem;color:#f5f5f7;box-shadow:0 0 0 0.1875rem rgba(255,255,255,.04),0 0.5rem 1.0625rem rgba(0,0,0,.3);transition:background-color .2s ease,border-color .2s ease,transform .2s ease}
+.cp-badge:hover{border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.11);transform:scale(1.02)}
+.cp-badge-in{display:inline-flex;align-items:center;gap:0.5rem}
+.cp-badge-new{display:inline-flex;align-items:center;justify-content:center;border-radius:62.4375rem;padding:0.3125rem 0.75rem;font-size:1rem;font-weight:600}
+.cp-badge-text{font-size:1.0625rem;font-weight:500;white-space:nowrap}
+.cp-copy{display:flex;width:100%;flex-direction:column;align-items:center;gap:1.25rem;text-align:center;padding:0 clamp(1rem,6vw,6.25rem)}
+.cp-title{margin:0;max-width:59.0625rem;font-family:var(--serif);font-size:2.375rem;font-weight:700;line-height:2.875rem;letter-spacing:-.02em;color:#fff;text-align:center;text-wrap:balance;text-shadow:0 0.25rem 1.875rem rgba(0,0,0,.45)}
+.cp-title em,.cp-h2 em{font-style:normal!important;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(min-width:768px){.cp-title{max-width:35rem}}
+@media(min-width:1024px){.cp-title{font-size:3.625rem;line-height:120%;max-width:46.875rem}}
+@media(min-width:1280px){.cp-title{font-size:4.25rem;max-width:59.0625rem}}
+.cp-sub{margin:0 auto;max-width:28rem;font-size:1.125rem;font-weight:500;line-height:1.45;color:rgba(245,245,247,.78);text-shadow:0 0.125rem 0.875rem rgba(0,0,0,.7)}
+@media(min-width:1024px){.cp-sub{max-width:34.375rem}}
+@media(min-width:1280px){.cp-sub{font-size:1.25rem}}
+.cp-ctagroup{display:flex;width:100%;max-width:34.75rem;flex-direction:column;align-items:center;gap:0.875rem}
+.cp-btn{display:inline-flex;min-height:3.5rem;align-items:center;border-radius:62.4375rem;padding:1rem 1.5rem;font-size:1.125rem;font-weight:600;white-space:nowrap;transition:filter .2s ease,transform .2s ease;box-shadow:0 0.625rem 1.875rem color-mix(in srgb,var(--c1) 45%,transparent)}
+.cp-btn2{font-size:1rem;font-weight:600;color:rgba(245,245,247,.8);text-decoration:underline;text-underline-offset:0.25rem;text-decoration-color:rgba(255,255,255,.3)}
+.cp-btn2:hover{color:#fff}
+.cp-showwrap{position:relative;z-index:10;margin:clamp(1.5rem,4vw,2.75rem) auto 0;width:100%;max-width:90rem}
+.cp-show{position:relative;width:100%;overflow:hidden;height:22.5rem}
+@media(min-width:1024px){.cp-show{height:28.75rem}}
+.cp-stage{position:relative;width:100%;height:100%}
+.cp-phone{position:relative;width:11.375rem;height:23rem;border-radius:2.125rem;background:#1d1d1b;padding:0.5rem;box-shadow:0 0 0 0.125rem #0a0a0a,inset 0 0 0 1px rgba(255,255,255,.08),0 1.875rem 3.75rem rgba(0,0,0,.55),0 0.625rem 1.25rem rgba(0,0,0,.35);flex-shrink:0}
+.cp-screen{position:relative;width:100%;height:100%;border-radius:1.625rem;overflow:hidden;background:#0b0a10}
+.cp-island{position:absolute;top:0.625rem;left:50%;transform:translate(-50%);width:38%;height:1rem;border-radius:62.4375rem;background:#0a0a0a;z-index:5}
+.cp-bgphone{position:absolute;z-index:0;opacity:.95}
+.cp-bgphone .cp-phone{width:17rem;height:34.4375rem;border-radius:2.875rem}
+.cp-bgphone .cp-screen{border-radius:2.375rem}
+.cp-bgl{top:1.25rem;left:-20px;transform:rotate(-18.77deg)}
+.cp-bgr{top:1.25rem;right:-10px;transform:rotate(18.77deg)}
+.cp-front{position:absolute;bottom:0;left:50%;transform:translate(-50%);z-index:10}
+.cp-front .cp-phone{width:14.375rem;height:29.125rem;border-radius:2.625rem}
+.cp-front .cp-screen{border-radius:2.125rem}
+/* écrans */
+.cp-scr{position:absolute;inset:0;display:flex;flex-direction:column;color:#f5f5f7;font-size:0.75rem}
+.cp-scr .ph-img,.cp-scr svg.portrait,.cp-scr .portrait{width:100%;height:100%;object-fit:cover;display:block}
+.cp-disc{padding:2.25rem 0.625rem 0.625rem;gap:0.5rem}
+.cp-top{display:flex;align-items:center;justify-content:space-between;padding:0 0.25rem}
+.cp-top .logo{display:flex;align-items:center;gap:0.3125rem;font-family:var(--serif);font-weight:800;font-size:0.9375rem}
+.cp-top .logo .logo-mark{width:1.125rem;height:1.125rem}
+.cp-top i{width:1.625rem;height:1.625rem;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08)}
+.cp-card{position:relative;flex:1;min-height:0;border-radius:1.125rem;overflow:hidden;background:#15131c;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.cp-card>img,.cp-card>svg{position:absolute;inset:0}
+.cp-info{position:absolute;left:0;right:0;bottom:0;padding:2.5rem 0.75rem 0.75rem;background:linear-gradient(transparent,rgba(0,0,0,.82));display:flex;flex-direction:column;gap:0.1875rem}
+.cp-info b{font-family:var(--serif);font-size:1.1875rem;font-weight:700}
+.cp-info b span{font-weight:400;opacity:.8}
+.cp-info small{display:flex;align-items:center;gap:0.1875rem;opacity:.8;font-size:0.6875rem}
+.cp-info .i.xs{width:0.75rem;height:0.75rem}
+.cp-tags{display:flex;gap:0.25rem;margin-top:0.25rem}
+.cp-tags i{font-style:normal;font-size:0.625rem;padding:0.1875rem 0.4375rem;border-radius:62.4375rem;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(0.375rem);backdrop-filter:blur(0.375rem)}
+.cp-acts{display:flex;justify-content:center;gap:0.75rem;padding:0.125rem 0 0.25rem}
+.cp-acts i{width:2.5rem;height:2.5rem;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.cp-acts i.st{width:2.125rem;height:2.125rem;align-self:center;color:#ffd166}
+.cp-acts i.lk{background:linear-gradient(135deg,var(--c1),var(--c2));border:0;color:#fff;box-shadow:0 0.375rem 1.125rem color-mix(in srgb,var(--c1) 50%,transparent)}
+.cp-chat{padding:2.75rem 0.875rem 0.875rem;gap:0.75rem;background:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--c1) 16%,transparent),transparent 70%),#0b0a10}
+.cp-chat-h{display:flex;align-items:center;gap:0.625rem;padding-bottom:0.625rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.cp-chat-h b{display:block;font-size:0.9375rem}
+.cp-chat-h small{font-size:0.6875rem;color:#5be3a0}
+.cp-av,.cp-avc,.cp-mt-a,.cp-mt-b{display:block;border-radius:50%;overflow:hidden;flex-shrink:0;background:#222}
+.cp-av.sm{width:2.5rem;height:2.5rem}
+.cp-av.md{width:2.5rem;height:2.5rem}
+.cp-bubbles{flex:1;display:flex;flex-direction:column;gap:0.5rem;justify-content:flex-end}
+.cp-bubbles span{max-width:78%;padding:0.5625rem 0.75rem;border-radius:1rem;font-size:0.7812rem;line-height:1.35}
+.cp-bubbles .in{align-self:flex-start;background:rgba(255,255,255,.08);border-bottom-left-radius:0.3125rem}
+.cp-bubbles .out{align-self:flex-end;background:linear-gradient(135deg,var(--c1),var(--c2));border-bottom-right-radius:0.3125rem}
+.cp-typing{display:inline-flex!important;gap:0.25rem;align-self:flex-start;background:rgba(255,255,255,.08)}
+.cp-typing i{width:0.375rem;height:0.375rem;border-radius:50%;background:#fff;animation:cp-dot 1.2s infinite}
+.cp-typing i:nth-child(2){animation-delay:.15s}.cp-typing i:nth-child(3){animation-delay:.3s}
+.cp-input{display:flex;align-items:center;justify-content:space-between;padding:0.5rem 0.5rem 0.5rem 0.875rem;border-radius:62.4375rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:0.75rem;color:rgba(255,255,255,.5)}
+.cp-input i{width:1.875rem;height:1.875rem;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
+.cp-match{align-items:center;justify-content:center;text-align:center;gap:0.625rem;padding:1.875rem 1.125rem;background:radial-gradient(80% 50% at 50% 40%,color-mix(in srgb,var(--c1) 34%,transparent),transparent 70%),radial-gradient(70% 40% at 50% 100%,color-mix(in srgb,var(--c2) 24%,transparent),transparent 70%),#0b0a10}
+.cp-mt{position:relative;width:11.875rem;height:7.5rem;margin-bottom:0.5rem}
+.cp-mt-a,.cp-mt-b{position:absolute;top:0;width:6.875rem;height:6.875rem;border:0.1875rem solid #fff;box-shadow:0 0.625rem 1.875rem rgba(0,0,0,.5)}
+.cp-mt-a{left:0;transform:rotate(-8deg)}.cp-mt-b{right:0;transform:rotate(8deg)}
+.cp-mt-h{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:2.625rem;height:2.625rem;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;box-shadow:0 0 0 0.25rem #0b0a10}
+.cp-match b{font-family:var(--serif);font-size:1.75rem;font-weight:800;letter-spacing:-.02em}
+.cp-match small{font-size:0.8125rem;opacity:.75}
+.cp-mt-btn{margin-top:0.625rem;width:100%;padding:0.8125rem;border-radius:62.4375rem;font-weight:600;font-size:0.8125rem;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.cp-mt-sec{font-size:0.75rem;opacity:.7}
+/* cartes flottantes */
+.cp-liked,.cp-actions,.cp-stats,.cp-comment{position:absolute;z-index:30;color:#f5f5f7;background:rgba(20,17,28,.78);-webkit-backdrop-filter:blur(1.125rem) saturate(160%);backdrop-filter:blur(1.125rem) saturate(160%);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0.9375rem 1.7875rem rgba(0,0,0,.45)}
+.cp-liked{display:flex;align-items:center;gap:0.625rem;border-radius:62.4375rem;padding:0.5rem 0.75rem 0.5rem 0.5rem}
+.cp-stack{display:flex;align-items:center}
+.cp-avc{width:1.75rem;height:1.75rem;border:1.5px solid #14111c}
+.cp-avc+.cp-avc{margin-left:-11px}
+.cp-liked-t{display:flex;align-items:center;gap:0.25rem}
+.cp-liked-t span{font-size:0.9375rem;font-weight:500;white-space:nowrap}
+.cp-actions{display:flex;gap:0.375rem;border-radius:62.4375rem;padding:0.375rem}
+.cp-chip{display:inline-flex;align-items:center;border-radius:62.4375rem;padding:0.5625rem 0.9375rem;font-size:0.75rem;font-weight:500;white-space:nowrap;border:.75px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.cp-chip.on{border-color:transparent}
+.cp-stats{display:flex;width:14.125rem;justify-content:space-between;border-radius:0.625rem;padding:0.875rem}
+.cp-stats>div{display:flex;flex-direction:column;align-items:center;gap:0.1875rem}
+.cp-stats b{font-size:0.9375rem;font-weight:700;letter-spacing:.15px}
+.cp-stats small{font-size:0.75rem;font-weight:500;color:rgba(245,245,247,.65)}
+.cp-comment{display:flex;width:17.4375rem;flex-direction:column;gap:1rem;border-radius:1rem;padding:1rem}
+.cp-cm-top{display:flex;align-items:flex-start;gap:0.75rem}
+.cp-cm-body{display:flex;min-width:0;flex:1;flex-direction:column;gap:0.4375rem}
+.cp-cm-name{margin:0;font-size:0.8125rem;font-weight:600}
+.cp-cm-text{margin:0;font-size:0.6875rem;line-height:1.4;letter-spacing:.2px;color:rgba(245,245,247,.75)}
+.cp-cm-acts{display:flex;align-items:center;gap:1.25rem}
+.cp-cm-acts span{display:flex;align-items:center;gap:0.375rem;font-size:0.6875rem;color:rgba(245,245,247,.55)}
+.cp-cm-acts .i.xs{width:0.875rem;height:0.875rem}
+.cp-pos-liked{top:1.875rem;left:calc(50% - 19.375rem)}
+.cp-pos-actions{top:1.875rem;left:calc(50% + 9.375rem)}
+.cp-pos-stats{top:9.375rem;left:calc(50% - 16.25rem)}
+.cp-pos-comment{top:6.25rem;left:calc(50% + 8.125rem)}
+.cp-pos-actions{animation-delay:380ms,1.4s!important}.cp-pos-stats{animation-delay:450ms,2s!important}.cp-pos-comment{animation-delay:520ms,2.6s!important}
+@media(max-width:1023px){.cp-bgphone,.cp-pos-comment{display:none}.cp-show{height:30rem}.cp-front .cp-phone{width:12.5rem;height:25.25rem}.cp-pos-liked{top:5.625rem;left:calc(50% - 9.375rem)}.cp-pos-actions{top:11.875rem;left:calc(50% + 2.5rem)}.cp-pos-stats{top:20.625rem;left:calc(50% - 10rem)}}
+@media(max-width:479px){.cp-pos-liked{top:4.375rem;left:0.5rem}.cp-pos-actions{top:10.625rem;right:0.5rem;left:auto}.cp-pos-stats{top:16.875rem;left:50%;margin-left:-105px}.cp-stats{width:13.125rem}.cp-badge-text{font-size:0.9375rem}.cp-nav{height:4.5rem;padding:0.625rem 0.625rem 0.625rem 1rem}.cp-menu{height:3.125rem;width:3.625rem}}
+/* bandeau */
+.cp-trusted{padding:clamp(2.5rem,5vw,3.75rem) 0}
+.cp-trusted-in{margin:0 auto;display:flex;width:100%;max-width:75rem;flex-direction:column;align-items:center;gap:1.875rem;padding:0 1.25rem}
+.cp-trusted-l{margin:0;text-align:center;font-size:1rem;font-weight:500;color:rgba(245,245,247,.78)}
+@media(min-width:1024px){.cp-trusted-l{font-size:1.125rem}}
+.cp-mask{position:relative;width:100%;max-width:51.25rem;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)}
+.cp-track{display:flex;width:max-content;align-items:center;gap:0.875rem;margin:0;padding:0;list-style:none;animation:cp-marquee 36s linear infinite;will-change:transform}
+.cp-track li{display:flex;align-items:center;justify-content:center;height:2.625rem;padding:0 1.125rem;flex-shrink:0;font-family:var(--serif);font-weight:700;font-size:1.3125rem;letter-spacing:-.02em;color:rgba(245,245,247,.42);white-space:nowrap}
+/* sections */
+.cp-sec{padding:clamp(3.5rem,8vw,6rem) 0}
+.cp-wrap{max-width:71.5625rem;margin:0 auto;padding:0 1.25rem}
+.cp-wrap.narrow{max-width:47.5rem}
+.cp-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0.875rem;margin-bottom:2.5rem}
+.cp-eyebrow{display:inline-flex;padding:0.375rem 0.875rem;border-radius:62.4375rem;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);font-size:0.875rem;font-weight:600;color:rgba(245,245,247,.85)}
+.cp-h2{margin:0;font-family:var(--serif);font-size:clamp(2rem,5vw,3.25rem);font-weight:700;line-height:1.1;letter-spacing:-.02em;max-width:47.5rem;text-wrap:balance}
+.cp-lead{margin:0;font-size:1.125rem;color:rgba(245,245,247,.68);max-width:32.5rem}
+.cp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(18.75rem,1fr));gap:1rem}
+.cp-grid.four{grid-template-columns:repeat(auto-fit,minmax(14.375rem,1fr))}
+.cp-fc{position:relative;display:flex;flex-direction:column;gap:0.625rem;padding:1.5rem;border-radius:1.5rem;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);transition:transform .25s ease,border-color .25s ease}
+.cp-fc:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c1) 45%,transparent)}
+.cp-fc b{font-size:1.125rem;font-weight:700}
+.cp-fc p{margin:0;font-size:0.9375rem;line-height:1.5;color:rgba(245,245,247,.66)}
+.cp-fc.soon{opacity:.6}
+.cp-fi{width:2.875rem;height:2.875rem;border-radius:0.875rem;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0.5rem 1.375rem color-mix(in srgb,var(--c1) 35%,transparent)}
+.cp-center{text-align:center;margin:1.75rem 0 0}
+.cp-link{display:inline-flex;align-items:center;gap:0.375rem;font-weight:600;color:#fff}
+.cp-prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(13.75rem,1fr));gap:1rem}
+.cp-pr{display:flex;flex-direction:column;gap:0.625rem;padding:1.625rem;border-radius:1.625rem;color:#f5f5f7;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);transition:transform .25s ease}
+.cp-pr:hover{transform:translateY(-3px)}
+.cp-pr.feat{background:linear-gradient(#0d0b12,#0d0b12) padding-box,linear-gradient(135deg,var(--c1),var(--c2)) border-box;border:1.5px solid transparent;box-shadow:0 1.25rem 3.125rem color-mix(in srgb,var(--c1) 22%,transparent)}
+.cp-pr-k{display:flex;align-items:center;gap:0.5rem;font-size:0.9375rem;font-weight:600;color:rgba(245,245,247,.75)}
+.cp-pr-k em{font-style:normal;font-size:0.6875rem;padding:0.1875rem 0.5625rem;border-radius:62.4375rem;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
+.cp-pr b{font-family:var(--serif);font-size:2.375rem;font-weight:800;letter-spacing:-.02em}
+.cp-pr p{margin:0;flex:1;font-size:0.9062rem;color:rgba(245,245,247,.62)}
+.cp-pr-go{align-self:flex-start;padding:0.6875rem 1.125rem;border-radius:62.4375rem;font-weight:600;font-size:0.875rem;background:rgba(255,255,255,.08)}
+.cp-pr.feat .cp-pr-go{background:linear-gradient(135deg,var(--c1),var(--c2))}
+.cp-note{text-align:center;font-size:0.8125rem;color:rgba(245,245,247,.5);margin:1.25rem 0 0}
+.cp-finalbox{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.125rem;padding:clamp(2.5rem,6vw,4.5rem) 1.5rem;border-radius:clamp(1.5rem,4vw,3rem);background:radial-gradient(70% 80% at 50% 0%,color-mix(in srgb,var(--c1) 30%,transparent),transparent 70%),radial-gradient(60% 60% at 50% 100%,color-mix(in srgb,var(--c2) 22%,transparent),transparent 70%),#0d0b12;border:1px solid rgba(255,255,255,.1)}
+.cp-foot{padding:1.875rem 0 3.125rem;border-top:1px solid rgba(255,255,255,.07)}
+.cp-foot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.125rem}
+.cp-foot nav{display:flex;flex-wrap:wrap;gap:0.375rem 1.125rem}
+.cp-foot nav a{font-size:0.875rem;color:rgba(245,245,247,.6)}
+.cp-foot nav a:hover{color:#fff}
+.site.cp .rv{opacity:0;transform:translateY(1.5rem);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.site.cp .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.cp-reveal,.cp-cardanim,.cp-phanim{animation:none!important;opacity:1!important}.cp-track{animation:none!important}.site.cp .rv{opacity:1;transform:none;transition:none}}
+.cp-av,.cp-avc{position:relative}
+.cp-av>*,.cp-avc>*,.cp-mt-a>*,.cp-mt-b>*{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover}
+.site.cp a{text-decoration:none}
+.site.cp .cp-btn2{text-decoration:underline}
+</style>
 <body>
 <noscript><div class="noscript"><div><p class="serif" style="font-size:40px;margin:0">Flamm</p><p>Flamm a besoin de JavaScript pour fonctionner. Activez-le dans votre navigateur puis rechargez la page.</p></div></div></noscript>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1931,6 +2137,7 @@ Object.assign(ICONS, {
   Bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
   Ghost: '<path d="M5 21V10a7 7 0 0 1 14 0v11l-2.5-2-2.3 2-2.2-2-2.2 2-2.3-2z"/><circle cx="9.5" cy="10.5" r="1" fill="currentColor"/><circle cx="14.5" cy="10.5" r="1" fill="currentColor"/>',
   Globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  MapPin: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
   Shield: '<path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
   Wifi: '<path d="M2 8.8a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/>',
   Close: '<path d="M6 6l12 12M18 6 6 18"/>',
@@ -4320,162 +4527,142 @@ Views.report = ({ id }) => {
 Views.notFound = () => ({ title: "Page introuvable", html: hdr("") + '<div class="scroll">' + emptyState('<div class="empty-art"><span class="serif grad-text" style="font-size:4.5rem">404</span></div>', "Cette page n'existe pas", "Le lien est peut-être incomplet, ou ce contenu n'est plus disponible.", '<a class="btn primary" href="#/accueil" data-replace>Retour à l\'accueil</a>') + '</div>' });
 
 /* ========================= Site vitrine (avant l'authentification) =========================
-   Direction artistique « Strasbourg la nuit » : la ville en 3D sert de décor plein
-   écran, la typographie fait le reste. Mise en page éditoriale (grille, filets, index
-   numérotés, légendes en chasse fixe), peu de couleur : la lumière chaude des fenêtres
-   et une seule teinte d'accent (celle du thème choisi).
-   Défilement scénarisé : sections épinglées, texte révélé mot à mot, quartiers en
-   défilement horizontal, téléphone en 3D CSS, emblème en verre en conclusion.
-   Aucun chiffre inventé, aucun faux témoignage.                                       */
+   Structure « hero d'app sociale » : barre de navigation en pilule, badge d'annonce,
+   titre + CTA, mise en scène de trois téléphones avec cartes flottantes (likes,
+   raccourcis, infos de profil, message) puis bandeau défilant infini.
+   Fond : simulation de fluide WebGL (FluidBG), réactive au survol et au toucher.
+   Les écrans des téléphones utilisent la vraie interface et les profils de
+   démonstration (fictifs, signalés comme tels). Aucun chiffre inventé.            */
 const SITE_PLACES = ["Petite France", "Krutenau", "Neudorf", "Orangerie", "Place Kléber", "Esplanade", "Robertsau", "Gare", "Cronenbourg", "Quai des Bateliers", "Contades", "Bourse"];
-const SITE_QUARTIERS = [
-  ["Petite France", "Balade au bord de l'Ill, entre les écluses et les maisons des tanneurs.", "48°34′49″N", 11],
-  ["Krutenau", "Un verre en terrasse, puis un concert rue de Zurich.", "48°34′44″N", 23],
-  ["Orangerie", "Une barque sur le lac, et les cigognes pour témoins.", "48°35′32″N", 37],
-  ["Neudorf", "Le marché du samedi matin, un café, et on verra.", "48°34′02″N", 41],
-  ["Place Kléber", "Le rendez-vous classique, sous le grand sapin en décembre.", "48°35′00″N", 53],
-  ["Cathédrale", "Les 332 marches jusqu'à la plateforme, pour la vue.", "48°34′54″N", 67]
-];
-const XARR = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const XARR = '<svg viewBox="0 0 18 18" width="18" height="18" fill="none" aria-hidden="true"><path d="M4 9h10M9.5 4.5L14 9l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CP_HEART = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.35-9.5-8.5C.9 8.4 2.6 5 6 5c2 0 3.3 1.1 4 2.2C10.7 6.1 12 5 14 5c3.4 0 5.1 3.4 3.5 6.5C19 15.65 12 20 12 20z" fill="url(#cpHeart)"/><defs><linearGradient id="cpHeart" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></linearGradient></defs></svg>';
 Views.home = () => {
   const logged = !!Store.get().session;
   const go = logged ? "#/accueil" : "#/auth";
   const ctaLbl = logged ? "Ouvrir l'app" : "Créer mon profil";
   const ppl = Store.get().demo.profiles || [];
-  const p0 = ppl[5] || ppl[0], p1 = ppl[0], p2 = ppl[3] || ppl[1];
+  const P = (i) => ppl[i] || ppl[0] || null;
+  const pf = P(0), pl = P(2), pm = P(7), pr = P(5), pc = P(1);
   const prices = Payments.catalog();
+  const ph = (p, cls) => '<span class="' + (cls || "cp-av") + '">' + (p ? photoHTML(p, 0) : "") + '</span>';
+  const nm = (p) => esc(p ? p.name : "");
   const feat = [
-    ["Matchs réciproques", "Personne ne peut vous écrire sans que l'intérêt soit partagé."],
-    ["Compatibilité expliquée", "Vous voyez ce que vous avez en commun, pas un score opaque."],
-    ["Profils complets", "Photos, envies, quartier, langues : on sait à qui on parle."],
-    ["Brise-glace locaux", "Des questions qui sentent Strasbourg, pour éviter le « salut ça va »."],
-    ["Mode invisible", "Visible seulement par les personnes que vous likez."],
-    ["Retour arrière", "Un swipe trop rapide ? Il s'annule."]
+    ["Heart", "Matchs réciproques", "Personne ne peut vous écrire sans que l'intérêt soit partagé."],
+    ["Spark", "Compatibilité expliquée", "Vous voyez ce que vous avez en commun, pas un score opaque."],
+    ["Person", "Profils complets", "Photos, envies, quartier, langues : on sait à qui on parle."],
+    ["Msg", "Brise-glace locaux", "Des questions qui sentent Strasbourg, pour éviter le « salut ça va »."],
+    ["Ghost", "Mode invisible", "Visible seulement par les personnes que vous likez."],
+    ["Undo", "Retour arrière", "Un swipe trop rapide ? Il s'annule."]
   ];
-  const safe = [["Signalement et blocage", "Partout dans l'app, en un geste."], ["Alertes anti-arnaque", "Demande d'argent ou de coordonnées : l'app vous prévient."], ["Position approximative", "Jamais votre adresse, seulement une distance."], ["Vérification par selfie", "En préparation."]];
+  const safe = [["Shield", "Signalement et blocage", "Partout dans l'app, en un geste."], ["Bolt", "Alertes anti-arnaque", "Demande d'argent ou de coordonnées : l'app vous prévient."], ["MapPin", "Position approximative", "Jamais votre adresse, seulement une distance."], ["Star", "Vérification par selfie", "En préparation, pas encore active."]];
   const faq = [
     ["Flamm est-il gratuit ?", "Oui : inscription, profil, likes quotidiens, matchs et messages sont gratuits. Les options payantes vont plus loin."],
     ["Qui voit mon profil ?", "Seulement les membres connectés qui correspondent à vos critères. Mode invisible et blocage à tout moment."],
     ["Comment se passe le paiement ?", "Sur la page sécurisée Stripe. L'achat est débloqué automatiquement sur votre compte, sans que Flamm voie votre carte."],
     ["Puis-je supprimer mon compte ?", "Oui, depuis Paramètres › Compte, avec export de vos données (RGPD)."]
   ];
-  const manifesto = "Ici, on se croise place Kléber, on se recroise quai des Bateliers, on se sourit au marché de Noël. Flamm transforme ces hasards en rendez-vous.";
-  const idx = (n, t) => '<p class="x-idx"><span>' + n + '</span>' + t + '</p>';
-  /* Écrans du téléphone (vraie interface, données de démonstration) */
-  const scr1 = '<div class="x-scr s1"><div class="sp-card">' + (p0 ? photoHTML(p0, 0) : "") + '<div class="sp-info"><b>' + esc(p0 ? p0.name : "") + ' <span>' + (p0 ? ageFrom(p0.birth) : "") + '</span></b><small>' + ic("MapPin", "xs") + esc(p0 ? p0.district : "") + '</small><div class="sp-tags"><i>Concerts</i><i>Cafés</i><i>Expos</i></div></div></div>' +
-    '<div class="sp-acts"><i>' + ic("X", "sm") + '</i><i class="st">' + ic("Star", "sm") + '</i><i class="lk">' + ic("Heart", "sm") + '</i></div></div>';
-  const scr2 = '<div class="x-scr s2"><div class="x-mt"><span class="x-mt-a">' + (p1 ? photoHTML(p1, 0) : "") + '</span><span class="x-mt-b">' + (p2 ? photoHTML(p2, 0) : "") + '</span></div><b class="x-mt-t">C\'est un match</b><small>Vous et ' + esc(p1 ? p1.name : "") + ' vous êtes plu.</small><span class="x-mt-btn">Envoyer un message</span></div>';
-  const scr3 = '<div class="x-scr s3"><div class="x-ch"><span class="x-bb in">On se retrouve à la Krutenau ?</span><span class="x-bb out">Avec plaisir. Jeudi, 19 h ?</span><span class="x-bb in">Parfait. Je connais une winstub 🍷</span><span class="x-typing"><i></i><i></i><i></i></span></div></div>';
+
+  /* ---- Écrans des téléphones (vraie interface, profils de démonstration) ---- */
+  const scrDiscover = (p) => '<div class="cp-scr cp-disc"><div class="cp-top"><span class="logo">' + LOGO + 'Flamm</span><i>' + ic("Spark", "xs") + '</i></div>' +
+    '<div class="cp-card">' + (p ? photoHTML(p, 0) : "") + '<div class="cp-info"><b>' + nm(p) + ' <span>' + (p ? ageFrom(p.birth) : "") + '</span></b><small>' + ic("MapPin", "xs") + esc(p ? p.district : "") + '</small><div class="cp-tags"><i>Concerts</i><i>Cafés</i><i>Expos</i></div></div></div>' +
+    '<div class="cp-acts"><i>' + ic("X", "sm") + '</i><i class="st">' + ic("Star", "sm") + '</i><i class="lk">' + ic("Heart", "sm") + '</i></div></div>';
+  const scrChat = (p) => '<div class="cp-scr cp-chat"><div class="cp-chat-h">' + ph(p, "cp-av sm") + '<div><b>' + nm(p) + '</b><small>En ligne</small></div></div>' +
+    '<div class="cp-bubbles"><span class="in">On se retrouve à la Krutenau ?</span><span class="out">Avec plaisir. Jeudi, 19 h ?</span><span class="in">Parfait. Je connais une winstub 🍷</span><span class="out">Tope là !</span><span class="cp-typing"><i></i><i></i><i></i></span></div>' +
+    '<div class="cp-input"><span>Votre message…</span><i>' + ic("Send", "xs") + '</i></div></div>';
+  const scrMatch = (a, b) => '<div class="cp-scr cp-match"><div class="cp-mt">' + ph(a, "cp-mt-a") + ph(b, "cp-mt-b") + '<i class="cp-mt-h">' + ic("Heart", "sm") + '</i></div><b>C\'est un match</b><small>Vous et ' + nm(b) + ' vous êtes plu.</small><span class="cp-mt-btn">Envoyer un message</span><span class="cp-mt-sec">Continuer à découvrir</span></div>';
+  const phone = (inner) => '<div class="cp-phone"><div class="cp-island"></div><div class="cp-screen">' + inner + '</div></div>';
+
   return {
     title: "Rencontres à Strasbourg",
     html:
-      '<div class="site x" id="site">' +
-        '<canvas class="gl site-gl" id="gl" aria-hidden="true"></canvas>' +
-        '<div class="x-fallback" aria-hidden="true">' + strasSkyline({ seed: 67, h: 160, cls: "x-sky" }) + '</div>' +
-        '<div class="x-veil" aria-hidden="true"></div><div class="x-grain" aria-hidden="true"></div>' +
-        '<div class="x-prog" aria-hidden="true"><i id="xprog"></i></div>' +
-        '<header class="x-nav" id="snav"><a class="x-logo" href="#/home" data-replace>' + LOGO + '<span>Flamm</span></a>' +
-          '<nav class="x-links" aria-label="Sections"><button type="button" data-to="x-ville">La ville</button><button type="button" data-to="x-app">L\'app</button><button type="button" data-to="x-price">Tarifs</button><button type="button" data-to="x-faq">Questions</button></nav>' +
-          (logged ? "" : '<a class="x-login" href="#/login">Connexion</a>') + '<a class="x-pill sm" href="' + go + '">' + (logged ? "Ouvrir" : "Commencer") + '</a></header>' +
-
-        /* ---- 00 Hero épinglé ---- */
-        '<section class="x-pin x-hero" data-pin style="--len:1.7"><div class="x-stick">' +
-          '<div class="x-hero-top"><span class="x-mono">48°34′N · 7°45′E</span><span class="x-mono">Strasbourg, la nuit</span></div>' +
-          '<div class="x-hero-main">' +
-            '<p class="x-mono x-kick"><i class="x-live"></i>Application de rencontre · Strasbourg & Eurométropole</p>' +
-            '<h1 class="x-h1" aria-label="Strasbourg, à deux."><span class="x-ln"><span>Strasbourg,</span></span><span class="x-ln"><em>à deux.</em></span></h1>' +
-            '<div class="x-hero-row"><p class="x-lead">Des profils complets, des matchs uniquement réciproques et des rendez-vous à deux rues de chez vous.</p>' +
-            '<div class="x-cta"><a class="x-pill" href="' + go + '">' + ctaLbl + '<span class="x-arr">' + XARR + '</span></a><button class="x-link" type="button" data-to="x-app">Voir l\'app</button></div></div>' +
+      '<div class="site cp" id="site">' +
+      '<section class="cp-hero" aria-label="Flamm">' +
+        '<div class="cp-panel" id="cpPanel">' +
+          '<canvas class="cp-fluid" id="cpFluid" aria-hidden="true"></canvas>' +
+          '<div class="cp-gradient" aria-hidden="true"></div><div class="cp-dots" aria-hidden="true"></div><div class="cp-vignette" aria-hidden="true"></div>' +
+          '<div class="cp-content">' +
+            /* NAVBAR */
+            '<div class="cp-navwrap cp-reveal"><nav class="cp-nav" id="cpNav" aria-label="Navigation principale">' +
+              '<a href="#/home" class="cp-brand" data-replace aria-label="Flamm, accueil">' + LOGO + '<span>Flamm</span></a>' +
+              '<ul class="cp-links"><li><a href="#" data-to="cp-feat">Fonctionnalités</a></li><li><a href="#" data-to="cp-price">Tarifs</a></li><li><a href="#" data-to="cp-faq">Questions</a></li>' + (logged ? "" : '<li><a href="#/login">Se connecter</a></li>') + '</ul>' +
+              '<a href="' + go + '" class="cp-pill">' + (logged ? "Ouvrir l'app" : "Créer mon compte") + '</a>' +
+              '<button type="button" class="cp-menu" id="cpMenu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="cpDrop"><svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M1 1.5h18M1 7h18M1 12.5h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>' +
+            '</nav>' +
+            '<div class="cp-drop" id="cpDrop" hidden><a href="#" data-to="cp-feat">Fonctionnalités</a><a href="#" data-to="cp-price">Tarifs</a><a href="#" data-to="cp-faq">Questions</a>' + (logged ? "" : '<a href="#/login">Se connecter</a>') + '<a class="cp-drop-cta" href="' + go + '">' + ctaLbl + '</a></div></div>' +
+            /* HERO MAIN */
+            '<div class="cp-main">' +
+              '<div class="cp-copygroup">' +
+                '<div class="cp-reveal" style="animation-delay:80ms"><a href="' + go + '" class="cp-badge"><span class="cp-badge-in"><span class="cp-badge-new">Nouveau</span><span class="cp-badge-text">Les rencontres made in Strasbourg</span></span>' + XARR + '</a></div>' +
+                '<div class="cp-copy cp-reveal" style="animation-delay:140ms"><h1 class="cp-title">Rencontrez quelqu\'un de <em>vrai</em>, ici à Strasbourg</h1>' +
+                '<p class="cp-sub">Flamm vous fait croiser les personnes qui partagent vos envies et vos quartiers. Gratuit, sans engagement, réservé aux majeurs.</p></div>' +
+              '</div>' +
+              '<div class="cp-ctagroup cp-reveal" style="animation-delay:200ms"><a href="' + go + '" class="cp-btn" id="cpCta">' + ctaLbl + '</a>' + (logged ? "" : '<a href="#/login" class="cp-btn2">J\'ai déjà un compte</a>') + '</div>' +
+            '</div>' +
+            /* PHONE SHOWCASE */
+            '<div class="cp-showwrap"><div class="cp-show"><div class="cp-stage">' +
+              '<div class="cp-bgphone cp-bgl cp-phanim" style="animation-delay:0ms">' + phone(scrChat(pm)) + '</div>' +
+              '<div class="cp-front cp-phanim" style="animation-delay:90ms">' + phone(scrDiscover(pf)) + '</div>' +
+              '<div class="cp-bgphone cp-bgr cp-phanim" style="animation-delay:180ms">' + phone(scrMatch(pc, pl)) + '</div>' +
+              /* Liked card */
+              '<div class="cp-liked cp-pos-liked cp-cardanim" style="animation-delay:310ms"><div class="cp-stack">' + ph(pl, "cp-avc") + ph(pr, "cp-avc") + ph(pc, "cp-avc") + '</div><span class="cp-liked-t">' + CP_HEART + '<span>Vous plaisez</span></span></div>' +
+              /* Actions card */
+              '<div class="cp-actions cp-pos-actions cp-cardanim" style="animation-delay:380ms"><span class="cp-chip">Découvrir</span><span class="cp-chip">Likes</span><span class="cp-chip on">Matchs</span></div>' +
+              /* Stats card : attributs du profil affiché (démo), pas des compteurs d'audience */
+              '<div class="cp-stats cp-pos-stats cp-cardanim" style="animation-delay:450ms"><div><b>' + (pf ? ageFrom(pf.birth) : "") + '</b><small>ans</small></div><div><b>' + (pf ? String(pf.distanceKm).replace(".", ",") : "") + ' km</b><small>Distance</small></div><div><b>3</b><small>Points communs</small></div></div>' +
+              /* Comment card */
+              '<div class="cp-comment cp-pos-comment cp-cardanim" style="animation-delay:520ms"><div class="cp-cm-top">' + ph(pm, "cp-av md") + '<div class="cp-cm-body"><p class="cp-cm-name">' + nm(pm) + ' · ' + esc(pm ? pm.district : "") + '</p><p class="cp-cm-text">Une tarte flambée quai des Bateliers jeudi soir ? Je connais une winstub parfaite.</p></div></div>' +
+                '<div class="cp-cm-acts"><span>' + ic("HeartLine", "xs") + 'J\'aime</span><span>' + ic("Msg", "xs") + 'Répondre</span></div></div>' +
+            '</div></div></div>' +
           '</div>' +
-          '<div class="x-scroll x-mono" aria-hidden="true"><span>Défiler</span><i></i></div>' +
-        '</div></section>' +
+        '</div>' +
+        /* BANDEAU DÉFILANT */
+        '<div class="cp-trusted cp-reveal" style="animation-delay:360ms"><div class="cp-trusted-in"><p class="cp-trusted-l">Des rendez-vous dans tous les quartiers de Strasbourg</p>' +
+          '<div class="cp-mask" role="region" aria-label="Quartiers"><ul class="cp-track">' + SITE_PLACES.map((p) => '<li>' + p + '</li>').join("") + SITE_PLACES.map((p) => '<li aria-hidden="true">' + p + '</li>').join("") + '</ul></div></div></div>' +
+      '</section>' +
 
-        /* ---- 01 Manifeste révélé mot à mot ---- */
-        '<section class="x-pin x-mani" data-pin data-words style="--len:2.2"><div class="x-stick"><div class="x-wrap">' + idx("01", "L'idée") +
-          '<p class="x-words">' + manifesto.split(" ").map((w, i) => '<span style="--i:' + i + '">' + esc(w) + ' </span>').join("") + '</p>' +
-        '</div></div></section>' +
+      /* ---- Fonctionnalités ---- */
+      '<section class="cp-sec" id="cp-feat"><div class="cp-wrap"><div class="cp-head rv"><span class="cp-eyebrow">Fonctionnalités</span><h2 class="cp-h2">Tout pour passer du like au <em>rendez-vous</em></h2><p class="cp-lead">Pensé pour Strasbourg et ses quartiers, sans gadget.</p></div>' +
+        '<div class="cp-grid">' + feat.map((f) => '<div class="cp-fc rv"><i class="cp-fi">' + ic(f[0], "sm") + '</i><b>' + f[1] + '</b><p>' + f[2] + '</p></div>').join("") + '</div></div></section>' +
 
-        /* ---- 02 Quartiers en défilement horizontal ---- */
-        '<section class="x-pin x-hz" id="x-ville" data-pin data-hz style="--len:3.2"><div class="x-stick"><div class="x-wrap x-hz-head">' + idx("02", "La ville") + '<h2 class="x-h2">Six quartiers,<br><em>six premiers rendez-vous.</em></h2></div>' +
-          '<div class="x-track" data-track>' + SITE_QUARTIERS.map((q, i) => '<article class="x-q"><div class="x-q-art">' + strasSkyline({ seed: q[3], h: 170, stork: i % 2 === 0, fit: "meet", cls: "x-q-sky" }) + '</div><div class="x-q-tx"><span class="x-mono">' + String(i + 1).padStart(2, "0") + ' / 06 · ' + q[2] + '</span><h3>' + q[0] + '</h3><p>' + q[1] + '</p></div></article>').join("") +
-            '<article class="x-q x-q-end"><div class="x-q-tx"><span class="x-mono">Et vous ?</span><h3>Votre quartier</h3><p>Flamm propose d\'abord les personnes proches de chez vous.</p><a class="x-pill sm" href="' + go + '">' + ctaLbl + '</a></div></article>' +
-          '</div><div class="x-wrap"><div class="x-hz-bar"><i data-hzbar></i></div></div></div></section>' +
+      /* ---- Confiance ---- */
+      '<section class="cp-sec"><div class="cp-wrap"><div class="cp-head rv"><span class="cp-eyebrow">Confiance</span><h2 class="cp-h2">Rencontrer <em>en confiance</em></h2></div>' +
+        '<div class="cp-grid four">' + safe.map((c, i) => '<div class="cp-fc rv' + (i === 3 ? " soon" : "") + '"><i class="cp-fi">' + ic(c[0], "sm") + '</i><b>' + c[1] + '</b><p>' + c[2] + '</p></div>').join("") + '</div>' +
+        '<p class="cp-center rv"><a class="cp-link" href="#/safety">Centre de sécurité ' + XARR + '</a></p></div></section>' +
 
-        /* ---- 03 Téléphone 3D : trois écrans ---- */
-        '<section class="x-pin x-ph" id="x-app" data-pin data-phone style="--len:3"><div class="x-stick"><div class="x-wrap x-ph-grid">' +
-          '<div class="x-ph-tx">' + idx("03", "L'app") +
-            '<ol class="x-steps">' +
-              '<li data-step="0"><span class="x-mono">A</span><h3>Découvrir</h3><p>Des profils complets, triés par proximité et par affinités. Vous voyez pourquoi on vous les propose.</p></li>' +
-              '<li data-step="1"><span class="x-mono">B</span><h3>Matcher</h3><p>Le match n\'existe que si l\'envie est réciproque. Pas de messages non sollicités.</p></li>' +
-              '<li data-step="2"><span class="x-mono">C</span><h3>Se retrouver</h3><p>Des brise-glace locaux, puis un vrai rendez-vous. La ville fait le reste.</p></li>' +
-            '</ol></div>' +
-          '<div class="x-ph-stage"><div class="x-phone" data-phone3d><div class="x-phone-in"><span class="x-island"></span><div class="x-phone-top"><span class="logo">' + LOGO + 'Flamm</span></div>' + scr1 + scr2 + scr3 + '</div><span class="x-phone-glare"></span></div></div>' +
-        '</div></div></section>' +
+      /* ---- Tarifs ---- */
+      '<section class="cp-sec" id="cp-price"><div class="cp-wrap"><div class="cp-head rv"><span class="cp-eyebrow">Tarifs</span><h2 class="cp-h2">Gratuit. <em>Premium si l\'envie.</em></h2></div>' +
+        '<div class="cp-prices">' +
+          '<a class="cp-pr rv" href="' + go + '"><span class="cp-pr-k">Gratuit</span><b>0 €</b><p>Profil, likes quotidiens, matchs, messages.</p><span class="cp-pr-go">' + (logged ? "Ouvrir" : "Commencer") + '</span></a>' +
+          prices.map((p) => '<a class="cp-pr rv' + (p.featured ? " feat" : "") + '" href="#' + (logged ? "/shop/offer/" + p.id : "/auth") + '"><span class="cp-pr-k">' + (p.grants && p.grants.includes("pro") ? "Pro" : p.paymentLink ? "Premium" : "Offre") + (p.featured ? '<em>Le plus choisi</em>' : "") + '</span><b>' + fmtPrice(p.amountCents, p.currency) + '</b><p>' + (p.paymentLink ? "Débloqué automatiquement sur votre compte." : p.grants && p.grants.includes("pro") ? "L'accès le plus complet." : "Détails au lancement.") + '</p><span class="cp-pr-go">Choisir</span></a>').join("") +
+        '</div><p class="cp-note rv">Paiement sur la page sécurisée Stripe · achat rattaché à votre compte · TTC.</p></div></section>' +
 
-        /* ---- 04 Ce qui change : liste éditoriale ---- */
-        '<section class="x-sec"><div class="x-wrap">' + idx("04", "Ce qui change") + '<h2 class="x-h2 rv">Pensée pour <em>se voir,</em><br>pas pour scroller.</h2>' +
-          '<ul class="x-list">' + feat.map((f, i) => '<li class="rv"><span class="x-mono">' + String(i + 1).padStart(2, "0") + '</span><h3>' + f[0] + '</h3><p>' + f[1] + '</p></li>').join("") + '</ul></div></section>' +
+      /* ---- FAQ ---- */
+      '<section class="cp-sec" id="cp-faq"><div class="cp-wrap narrow"><div class="cp-head rv"><span class="cp-eyebrow">Questions</span><h2 class="cp-h2">Questions <em>rapides</em></h2></div><div class="acc">' +
+        faq.map((q, i) => '<div class="acc-i"><button class="acc-b" type="button" aria-expanded="' + (i === 0) + '">' + q[0] + '<span class="pm"></span></button><div class="acc-p"><div><p>' + q[1] + '</p></div></div></div>').join("") + '</div></div></section>' +
 
-        /* ---- 05 Confiance ---- */
-        '<section class="x-sec x-trust"><div class="x-wrap x-2col"><div>' + idx("05", "Confiance") + '<h2 class="x-h2 rv">Rencontrer<br><em>en confiance.</em></h2><a class="x-link rv" href="#/safety">Centre de sécurité <span class="x-arr">' + XARR + '</span></a></div>' +
-          '<dl class="x-dl">' + safe.map((c, i) => '<div class="rv' + (i === 3 ? " soon" : "") + '"><dt>' + c[0] + '</dt><dd>' + c[1] + '</dd></div>').join("") + '</dl></div></section>' +
+      /* ---- Final ---- */
+      '<section class="cp-sec cp-final"><div class="cp-wrap"><div class="cp-finalbox rv"><h2 class="cp-h2">Ce soir, quelqu\'un <em>vous attend en ville</em></h2><p class="cp-lead">Gratuit, sans engagement. Réservé aux personnes majeures.</p><a href="' + go + '" class="cp-btn">' + ctaLbl + '</a></div></div></section>' +
 
-        /* ---- 06 Tarifs ---- */
-        '<section class="x-sec" id="x-price"><div class="x-wrap">' + idx("06", "Tarifs") + '<h2 class="x-h2 rv">Gratuit.<br><em>Premium si l\'envie.</em></h2>' +
-          '<div class="x-prices">' +
-            '<a class="x-pr rv" href="' + go + '"><span class="x-mono">Gratuit</span><b>0 €</b><p>Profil, likes quotidiens, matchs, messages.</p><span class="x-link">' + (logged ? "Ouvrir" : "Commencer") + ' <span class="x-arr">' + XARR + '</span></span></a>' +
-            prices.map((p) => '<a class="x-pr rv' + (p.featured ? " feat" : "") + '" href="#' + (logged ? "/shop/offer/" + p.id : "/auth") + '"><span class="x-mono">' + (p.grants && p.grants.includes("pro") ? "Pro" : p.paymentLink ? "Premium" : "Offre") + (p.featured ? " · le plus choisi" : "") + '</span><b>' + fmtPrice(p.amountCents, p.currency) + '</b><p>' + (p.paymentLink ? "Débloqué automatiquement sur votre compte." : p.grants && p.grants.includes("pro") ? "L'accès le plus complet." : "Détails au lancement.") + '</p><span class="x-link">Choisir <span class="x-arr">' + XARR + '</span></span></a>').join("") +
-          '</div><p class="x-note rv">Paiement sur la page sécurisée Stripe · achat rattaché à votre compte · TTC.</p></div></section>' +
-
-        /* ---- 07 FAQ ---- */
-        '<section class="x-sec" id="x-faq"><div class="x-wrap x-2col"><div>' + idx("07", "Questions") + '<h2 class="x-h2 rv">Questions<br><em>rapides.</em></h2></div><div class="acc">' +
-          faq.map((q, i) => '<div class="acc-i"><button class="acc-b" type="button" aria-expanded="' + (i === 0) + '"><span class="n">' + String(i + 1).padStart(2, "0") + '</span>' + q[0] + '<span class="pm"></span></button><div class="acc-p"><div><p>' + q[1] + '</p></div></div></div>').join("") + '</div></div></section>' +
-
-        /* ---- Final : emblème en verre ---- */
-        '<section class="x-final"><canvas class="x-emb" id="xemb" aria-hidden="true"></canvas><div class="x-wrap"><h2 class="x-h1 sm rv">Ce soir, quelqu\'un<br><em>vous attend en ville.</em></h2><p class="x-lead rv">Gratuit, sans engagement. Réservé aux personnes majeures.</p><a class="x-pill rv" href="' + go + '">' + ctaLbl + '<span class="x-arr">' + XARR + '</span></a></div></section>' +
-
-        '<footer class="x-foot"><div class="x-wrap"><div class="x-foot-top"><a class="x-logo" href="#/home" data-replace>' + LOGO + '<span>Flamm</span></a><nav><a href="#/legal/cgu">CGU</a><a href="#/legal/privacy">Confidentialité</a><a href="#/legal/mentions">Mentions légales</a><a href="#/settings/cookies">Cookies</a><a href="#/safety">Sécurité</a></nav></div>' +
-          '<div class="x-mq" aria-hidden="true"><div>' + SITE_PLACES.concat(SITE_PLACES).map((p) => '<span>' + p + '</span>').join("") + '</div></div>' +
-          '<p class="s-credit">Fait par Brice Jacotet · Alpha Korner — via la bibliothèque AK Design éditée par Brice Jacotet</p><p class="s-credit">© ' + new Date().getFullYear() + ' Flamm · Profils de démonstration fictifs · Réservé aux personnes majeures.</p></div></footer>' +
+      '<footer class="cp-foot"><div class="cp-wrap"><div class="cp-foot-top"><a class="cp-brand" href="#/home" data-replace>' + LOGO + '<span>Flamm</span></a><nav><a href="#/legal/cgu">CGU</a><a href="#/legal/privacy">Confidentialité</a><a href="#/legal/mentions">Mentions légales</a><a href="#/settings/cookies">Cookies</a><a href="#/safety">Sécurité</a></nav></div>' +
+        '<p class="s-credit">Fait par Brice Jacotet · Alpha Korner — via la bibliothèque AK Design éditée par Brice Jacotet</p><p class="s-credit">© ' + new Date().getFullYear() + ' Flamm · Profils de démonstration fictifs · Réservé aux personnes majeures.</p></div></footer>' +
       '</div>',
     mount(el) {
-      const site = $("#site", el), nav = $("#snav", el), bar = $("#xprog", el);
+      const site = $("#site", el), nav = $("#cpNav", el), menu = $("#cpMenu", el), drop = $("#cpDrop", el);
       const rm = reduceMotion();
-      StrasScene.mount($("#gl", el)).then((ok) => site.classList.toggle("gl-ok", !!ok));
-      GlassEmblem.mount($("#xemb", el));
+      const fluidOk = FluidBG.mount($("#cpFluid", el), $("#cpPanel", el));
+      site.classList.toggle("fl-ok", !!fluidOk);
       bindAccordion(el);
-      $$("[data-to]", el).forEach((b) => b.addEventListener("click", () => { const t = $("#" + b.dataset.to, el); if (t) site.scrollTo({ top: t.offsetTop - (t.hasAttribute("data-pin") ? 0 : 70), behavior: rm ? "auto" : "smooth" }); }));
-      /* Moteur de défilement : chaque section épinglée reçoit --p (0 → 1) */
-      const pins = $$("[data-pin]", el), words = $$(".x-words span", el), track = $("[data-track]", el), hzbar = $("[data-hzbar]", el);
-      const steps = $$("[data-step]", el), phone = $("[data-phone3d]", el), scr = $$(".x-scr", el);
+      const toggleMenu = (open) => { drop.hidden = !open; menu.setAttribute("aria-expanded", String(open)); };
+      menu.addEventListener("click", () => toggleMenu(drop.hidden));
+      $$("[data-to]", el).forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); toggleMenu(false); const t = $("#" + b.dataset.to, el); if (t) site.scrollTo({ top: t.offsetTop - 20, behavior: rm ? "auto" : "smooth" }); }));
       let tick = 0;
-      const update = () => {
-        tick = 0;
-        const st = site.scrollTop, vh = site.clientHeight;
-        if (vh !== update.vh) { update.vh = vh; site.style.setProperty("--vh", vh + "px"); }
-        const max = Math.max(1, site.scrollHeight - vh);
-        nav.classList.toggle("stuck", st > 24);
-        bar.style.transform = "scaleX(" + (st / max).toFixed(4) + ")";
-        StrasScene.scroll(st / max);
-        site.style.setProperty("--sv", Math.min(1, st / (vh * 1.2)).toFixed(3));
-        pins.forEach((s) => {
-          const top = s.offsetTop, len = s.offsetHeight - vh, p = clamp((st - top) / Math.max(1, len), 0, 1);
-          s.style.setProperty("--p", p.toFixed(4));
-          if (s.hasAttribute("data-words")) { const n = words.length, k = p * 1.25 * n; words.forEach((w, i) => w.classList.toggle("on", i < k)); }
-          if (s.hasAttribute("data-hz") && track) { const d = Math.max(0, track.scrollWidth - track.clientWidth); track.style.transform = "translate3d(" + (-p * d).toFixed(1) + "px,0,0)"; if (hzbar) hzbar.style.transform = "scaleX(" + p.toFixed(3) + ")"; }
-          if (s.hasAttribute("data-phone")) {
-            const i = Math.min(2, Math.floor(p * 3)); steps.forEach((li, j) => li.classList.toggle("on", j === i)); scr.forEach((x, j) => x.classList.toggle("on", j === i));
-            if (phone) phone.style.transform = "rotateY(" + (-22 + p * 40).toFixed(2) + "deg) rotateX(" + (8 - p * 10).toFixed(2) + "deg) translateY(" + (Math.sin(p * Math.PI) * -14).toFixed(1) + "px)";
-          }
-        });
-      };
+      const update = () => { tick = 0; nav.classList.toggle("stuck", site.scrollTop > 24); };
       const onScroll = () => { if (!tick) tick = requestAnimationFrame(update); };
-      site.addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll);
+      site.addEventListener("scroll", onScroll, { passive: true });
       const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: site, rootMargin: "0px 0px -8% 0px" }) : null;
       $$(".rv", el).forEach((n) => { if (io && !rm) io.observe(n); else n.classList.add("in"); });
-      requestAnimationFrame(() => { site.classList.add("ready"); update(); });
       Cookies.maybeShow(el);
-      return () => { StrasScene.unmount(); GlassEmblem.unmount(); if (io) io.disconnect(); removeEventListener("resize", onScroll); cancelAnimationFrame(tick); };
+      return () => { FluidBG.unmount(); if (io) io.disconnect(); cancelAnimationFrame(tick); };
     }
   };
 };
@@ -5273,6 +5460,1589 @@ const GlassEmblem = (() => {
   }
   function unmount() { if (ctx) { ctx.dispose(); ctx = null; } }
   return { mount, unmount };
+})();
+/* ========================= Fond fluide (vitrine) =========================
+   Simulation de fluide WebGL reprise à l'identique du fond du site de Brice
+   (« fod-de-site-color-effet-brice »), elle-même tirée du projet open source
+   WebGL Fluid Simulation, licence MIT, dont la notice est conservée ci-dessous.
+   Adaptations : plus de panneau de réglages ni de statistiques, plus de bloc
+   promotionnel, canevas fourni par l'appelant, arrêt propre au démontage,
+   écoute passive (le défilement n'est jamais bloqué), éclaboussures auto.     */
+/*
+MIT License
+
+Copyright (c) 2017 Pavel Dobryakov
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+function FluidRun (canvas, opts) {
+'use strict';
+opts = opts || {};
+
+// Simulation section
+
+/* canvas : fourni par l'appelant */
+resizeCanvas();
+
+let config = {
+    SIM_RESOLUTION: 128,
+    DYE_RESOLUTION: 1024,
+    CAPTURE_RESOLUTION: 512,
+    DENSITY_DISSIPATION: 1,
+    VELOCITY_DISSIPATION: 0.2,
+    PRESSURE: 0.8,
+    PRESSURE_ITERATIONS: 20,
+    CURL: 30,
+    SPLAT_RADIUS: 0.25,
+    SPLAT_FORCE: 6000,
+    SHADING: true,
+    COLORFUL: true,
+    COLOR_UPDATE_SPEED: 10,
+    PAUSED: false,
+    BACK_COLOR: { r: 0, g: 0, b: 0 },
+    TRANSPARENT: false,
+    BLOOM: true,
+    BLOOM_ITERATIONS: 8,
+    BLOOM_RESOLUTION: 256,
+    BLOOM_INTENSITY: 0.8,
+    BLOOM_THRESHOLD: 0.6,
+    BLOOM_SOFT_KNEE: 0.7,
+    SUNRAYS: true,
+    SUNRAYS_RESOLUTION: 196,
+    SUNRAYS_WEIGHT: 1.0,
+}
+
+function pointerPrototype () {
+    this.id = -1;
+    this.texcoordX = 0;
+    this.texcoordY = 0;
+    this.prevTexcoordX = 0;
+    this.prevTexcoordY = 0;
+    this.deltaX = 0;
+    this.deltaY = 0;
+    this.down = false;
+    this.moved = false;
+    this.color = [30, 0, 300];
+}
+
+let pointers = [];
+let splatStack = [];
+pointers.push(new pointerPrototype());
+
+const { gl, ext } = getWebGLContext(canvas);
+
+if (isMobile()) {
+    config.DYE_RESOLUTION = 512;
+}
+if (!ext.supportLinearFiltering) {
+    config.DYE_RESOLUTION = 512;
+    config.SHADING = false;
+    config.BLOOM = false;
+    config.SUNRAYS = false;
+}
+
+
+function getWebGLContext (canvas) {
+    const params = { alpha: true, depth: false, stencil: false, antialias: false, preserveDrawingBuffer: false };
+
+    let gl = canvas.getContext('webgl2', params);
+    const isWebGL2 = !!gl;
+    if (!isWebGL2)
+        gl = canvas.getContext('webgl', params) || canvas.getContext('experimental-webgl', params);
+
+    let halfFloat;
+    let supportLinearFiltering;
+    if (isWebGL2) {
+        gl.getExtension('EXT_color_buffer_float');
+        supportLinearFiltering = gl.getExtension('OES_texture_float_linear');
+    } else {
+        halfFloat = gl.getExtension('OES_texture_half_float');
+        supportLinearFiltering = gl.getExtension('OES_texture_half_float_linear');
+    }
+
+    gl.clearColor(0.0, 0.0, 0.0, 1.0);
+
+    const halfFloatTexType = isWebGL2 ? gl.HALF_FLOAT : halfFloat.HALF_FLOAT_OES;
+    let formatRGBA;
+    let formatRG;
+    let formatR;
+
+    if (isWebGL2)
+    {
+        formatRGBA = getSupportedFormat(gl, gl.RGBA16F, gl.RGBA, halfFloatTexType);
+        formatRG = getSupportedFormat(gl, gl.RG16F, gl.RG, halfFloatTexType);
+        formatR = getSupportedFormat(gl, gl.R16F, gl.RED, halfFloatTexType);
+    }
+    else
+    {
+        formatRGBA = getSupportedFormat(gl, gl.RGBA, gl.RGBA, halfFloatTexType);
+        formatRG = getSupportedFormat(gl, gl.RGBA, gl.RGBA, halfFloatTexType);
+        formatR = getSupportedFormat(gl, gl.RGBA, gl.RGBA, halfFloatTexType);
+    }
+
+    return {
+        gl,
+        ext: {
+            formatRGBA,
+            formatRG,
+            formatR,
+            halfFloatTexType,
+            supportLinearFiltering
+        }
+    };
+}
+
+function getSupportedFormat (gl, internalFormat, format, type)
+{
+    if (!supportRenderTextureFormat(gl, internalFormat, format, type))
+    {
+        switch (internalFormat)
+        {
+            case gl.R16F:
+                return getSupportedFormat(gl, gl.RG16F, gl.RG, type);
+            case gl.RG16F:
+                return getSupportedFormat(gl, gl.RGBA16F, gl.RGBA, type);
+            default:
+                return null;
+        }
+    }
+
+    return {
+        internalFormat,
+        format
+    }
+}
+
+function supportRenderTextureFormat (gl, internalFormat, format, type) {
+    let texture = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, internalFormat, 4, 4, 0, format, type, null);
+
+    let fbo = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+
+    let status = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+    return status == gl.FRAMEBUFFER_COMPLETE;
+}
+
+function isMobile () {
+    return /Mobi|Android/i.test(navigator.userAgent);
+}
+
+function captureScreenshot () {
+    let res = getResolution(config.CAPTURE_RESOLUTION);
+    let target = createFBO(res.width, res.height, ext.formatRGBA.internalFormat, ext.formatRGBA.format, ext.halfFloatTexType, gl.NEAREST);
+    render(target);
+
+    let texture = framebufferToTexture(target);
+    texture = normalizeTexture(texture, target.width, target.height);
+
+    let captureCanvas = textureToCanvas(texture, target.width, target.height);
+    let datauri = captureCanvas.toDataURL();
+    downloadURI('fluid.png', datauri);
+    URL.revokeObjectURL(datauri);
+}
+
+function framebufferToTexture (target) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo);
+    let length = target.width * target.height * 4;
+    let texture = new Float32Array(length);
+    gl.readPixels(0, 0, target.width, target.height, gl.RGBA, gl.FLOAT, texture);
+    return texture;
+}
+
+function normalizeTexture (texture, width, height) {
+    let result = new Uint8Array(texture.length);
+    let id = 0;
+    for (let i = height - 1; i >= 0; i--) {
+        for (let j = 0; j < width; j++) {
+            let nid = i * width * 4 + j * 4;
+            result[nid + 0] = clamp01(texture[id + 0]) * 255;
+            result[nid + 1] = clamp01(texture[id + 1]) * 255;
+            result[nid + 2] = clamp01(texture[id + 2]) * 255;
+            result[nid + 3] = clamp01(texture[id + 3]) * 255;
+            id += 4;
+        }
+    }
+    return result;
+}
+
+function clamp01 (input) {
+    return Math.min(Math.max(input, 0), 1);
+}
+
+function textureToCanvas (texture, width, height) {
+    let captureCanvas = document.createElement('canvas');
+    let ctx = captureCanvas.getContext('2d');
+    captureCanvas.width = width;
+    captureCanvas.height = height;
+
+    let imageData = ctx.createImageData(width, height);
+    imageData.data.set(texture);
+    ctx.putImageData(imageData, 0, 0);
+
+    return captureCanvas;
+}
+
+function downloadURI (filename, uri) {
+    let link = document.createElement('a');
+    link.download = filename;
+    link.href = uri;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+class Material {
+    constructor (vertexShader, fragmentShaderSource) {
+        this.vertexShader = vertexShader;
+        this.fragmentShaderSource = fragmentShaderSource;
+        this.programs = [];
+        this.activeProgram = null;
+        this.uniforms = [];
+    }
+
+    setKeywords (keywords) {
+        let hash = 0;
+        for (let i = 0; i < keywords.length; i++)
+            hash += hashCode(keywords[i]);
+
+        let program = this.programs[hash];
+        if (program == null)
+        {
+            let fragmentShader = compileShader(gl.FRAGMENT_SHADER, this.fragmentShaderSource, keywords);
+            program = createProgram(this.vertexShader, fragmentShader);
+            this.programs[hash] = program;
+        }
+
+        if (program == this.activeProgram) return;
+
+        this.uniforms = getUniforms(program);
+        this.activeProgram = program;
+    }
+
+    bind () {
+        gl.useProgram(this.activeProgram);
+    }
+}
+
+class Program {
+    constructor (vertexShader, fragmentShader) {
+        this.uniforms = {};
+        this.program = createProgram(vertexShader, fragmentShader);
+        this.uniforms = getUniforms(this.program);
+    }
+
+    bind () {
+        gl.useProgram(this.program);
+    }
+}
+
+function createProgram (vertexShader, fragmentShader) {
+    let program = gl.createProgram();
+    gl.attachShader(program, vertexShader);
+    gl.attachShader(program, fragmentShader);
+    gl.linkProgram(program);
+
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS))
+        console.trace(gl.getProgramInfoLog(program));
+
+    return program;
+}
+
+function getUniforms (program) {
+    let uniforms = [];
+    let uniformCount = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
+    for (let i = 0; i < uniformCount; i++) {
+        let uniformName = gl.getActiveUniform(program, i).name;
+        uniforms[uniformName] = gl.getUniformLocation(program, uniformName);
+    }
+    return uniforms;
+}
+
+function compileShader (type, source, keywords) {
+    source = addKeywords(source, keywords);
+
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
+        console.trace(gl.getShaderInfoLog(shader));
+
+    return shader;
+};
+
+function addKeywords (source, keywords) {
+    if (keywords == null) return source;
+    let keywordsString = '';
+    keywords.forEach(keyword => {
+        keywordsString += '#define ' + keyword + '\n';
+    });
+    return keywordsString + source;
+}
+
+const baseVertexShader = compileShader(gl.VERTEX_SHADER, `
+    precision highp float;
+
+    attribute vec2 aPosition;
+    varying vec2 vUv;
+    varying vec2 vL;
+    varying vec2 vR;
+    varying vec2 vT;
+    varying vec2 vB;
+    uniform vec2 texelSize;
+
+    void main () {
+        vUv = aPosition * 0.5 + 0.5;
+        vL = vUv - vec2(texelSize.x, 0.0);
+        vR = vUv + vec2(texelSize.x, 0.0);
+        vT = vUv + vec2(0.0, texelSize.y);
+        vB = vUv - vec2(0.0, texelSize.y);
+        gl_Position = vec4(aPosition, 0.0, 1.0);
+    }
+`);
+
+const blurVertexShader = compileShader(gl.VERTEX_SHADER, `
+    precision highp float;
+
+    attribute vec2 aPosition;
+    varying vec2 vUv;
+    varying vec2 vL;
+    varying vec2 vR;
+    uniform vec2 texelSize;
+
+    void main () {
+        vUv = aPosition * 0.5 + 0.5;
+        float offset = 1.33333333;
+        vL = vUv - texelSize * offset;
+        vR = vUv + texelSize * offset;
+        gl_Position = vec4(aPosition, 0.0, 1.0);
+    }
+`);
+
+const blurShader = compileShader(gl.FRAGMENT_SHADER, `
+    precision mediump float;
+    precision mediump sampler2D;
+
+    varying vec2 vUv;
+    varying vec2 vL;
+    varying vec2 vR;
+    uniform sampler2D uTexture;
+
+    void main () {
+        vec4 sum = texture2D(uTexture, vUv) * 0.29411764;
+        sum += texture2D(uTexture, vL) * 0.35294117;
+        sum += texture2D(uTexture, vR) * 0.35294117;
+        gl_FragColor = sum;
+    }
+`);
+
+const copyShader = compileShader(gl.FRAGMENT_SHADER, `
+    precision mediump float;
+    precision mediump sampler2D;
+
+    varying highp vec2 vUv;
+    uniform sampler2D uTexture;
+
+    void main () {
+        gl_FragColor = texture2D(uTexture, vUv);
+    }
+`);
+
+const clearShader = compileShader(gl.FRAGMENT_SHADER, `
+    precision mediump float;
+    precision mediump sampler2D;
+
+    varying highp vec2 vUv;
+    uniform sampler2D uTexture;
+    uniform float value;
+
+    void main () {
+        gl_FragColor = value * texture2D(uTexture, vUv);
+    }
+`);
+
+const colorShader = compileShader(gl.FRAGMENT_SHADER, `
+    precision mediump float;
+
+    uniform vec4 color;
+
+    void main () {
+        gl_FragColor = color;
+    }
+`);
+
+const checkerboardShader = compileShader(gl.FRAGMENT_SHADER, `
+    precision highp float;
+    precision highp sampler2D;
+
+    varying vec2 vUv;
+    uniform sampler2D uTexture;
+    uniform float aspectRatio;
+
+    #define SCALE 25.0
+
+    void main () {
+        vec2 uv = floor(vUv * SCALE * vec2(aspectRatio, 1.0));
+        float v = mod(uv.x + uv.y, 2.0);
+        v = v * 0.1 + 0.8;
+        gl_FragColor = vec4(vec3(v), 1.0);
+    }
+`);
+
+const displayShaderSource = `
+    precision highp float;
+    precision highp sampler2D;
+
+    varying vec2 vUv;
+    varying vec2 vL;
+    varying vec2 vR;
+    varying vec2 vT;
+    varying vec2 vB;
+    uniform sampler2D uTexture;
+    uniform sampler2D uBloom;
+    uniform sampler2D uSunrays;
+    uniform sampler2D uDithering;
+    uniform vec2 ditherScale;
+    uniform vec2 texelSize;
+
+    vec3 linearToGamma (vec3 color) {
+        color = max(color, vec3(0));
+        return max(1.055 * pow(color, vec3(0.416666667)) - 0.055, vec3(0));
+    }
+
+    void main () {
+        vec3 c = texture2D(uTexture, vUv).rgb;
+
+    #ifdef SHADING
+        vec3 lc = texture2D(uTexture, vL).rgb;
+        vec3 rc = texture2D(uTexture, vR).rgb;
+        vec3 tc = texture2D(uTexture, vT).rgb;
+        vec3 bc = texture2D(uTexture, vB).rgb;
+
+        float dx = length(rc) - length(lc);
+        float dy = length(tc) - length(bc);
+
+        vec3 n = normalize(vec3(dx, dy, length(texelSize)));
+        vec3 l = vec3(0.0, 0.0, 1.0);
+
+        float diffuse = clamp(dot(n, l) + 0.7, 0.7, 1.0);
+        c *= diffuse;
+    #endif
+
+    #ifdef BLOOM
+        vec3 bloom = texture2D(uBloom, vUv).rgb;
+    #endif
+
+    #ifdef SUNRAYS
+        float sunrays = texture2D(uSunrays, vUv).r;
+        c *= sunrays;
+    #ifdef BLOOM
+        bloom *= sunrays;
+    #endif
+    #endif
+
+    #ifdef BLOOM
+        float noise = texture2D(uDithering, vUv * ditherScale).r;
+        noise = noise * 2.0 - 1.0;
+        bloom += noise / 255.0;
+        bloom = linearToGamma(bloom);
+        c += bloom;
+    #endif
+
+        float a = max(c.r, max(c.g, c.b));
+        gl_FragColor = vec4(c, a);
+    }
+`;
+
+const bloomPrefilterShader = compileShader(gl.FRAGMENT_SHADER, `
+    precision mediump float;
+    precision mediump sampler2D;
+
+    varying vec2 vUv;
+    uniform sampler2D uTexture;
+    uniform vec3 curve;
+    uniform float threshold;
+
+    void main () {
+        vec3 c = texture2D(uTexture, vUv).rgb;
+        float br = max(c.r, max(c.g, c.b));
+        float rq = clamp(br - curve.x, 0.0, curve.y);
+        rq = curve.z * rq * rq;
+        c *= max(rq, br - threshold) / max(br, 0.0001);
+        gl_FragColor = vec4(c, 0.0);
+    }
+`);
+
+const bloomBlurShader = compileShader(gl.FRAGMENT_SHADER, `
+    precision mediump float;
+    precision mediump sampler2D;
+
+    varying vec2 vL;
+    varying vec2 vR;
+    varying vec2 vT;
+    varying vec2 vB;
+    uniform sampler2D uTexture;
+
+    void main () {
+        vec4 sum = vec4(0.0);
+        sum += texture2D(uTexture, vL);
+        sum += texture2D(uTexture, vR);
+        sum += texture2D(uTexture, vT);
+        sum += texture2D(uTexture, vB);
+        sum *= 0.25;
+        gl_FragColor = sum;
+    }
+`);
+
+const bloomFinalShader = compileShader(gl.FRAGMENT_SHADER, `
+    precision mediump float;
+    precision mediump sampler2D;
+
+    varying vec2 vL;
+    varying vec2 vR;
+    varying vec2 vT;
+    varying vec2 vB;
+    uniform sampler2D uTexture;
+    uniform float intensity;
+
+    void main () {
+        vec4 sum = vec4(0.0);
+        sum += texture2D(uTexture, vL);
+        sum += texture2D(uTexture, vR);
+        sum += texture2D(uTexture, vT);
+        sum += texture2D(uTexture, vB);
+        sum *= 0.25;
+        gl_FragColor = sum * intensity;
+    }
+`);
+
+const sunraysMaskShader = compileShader(gl.FRAGMENT_SHADER, `
+    precision highp float;
+    precision highp sampler2D;
+
+    varying vec2 vUv;
+    uniform sampler2D uTexture;
+
+    void main () {
+        vec4 c = texture2D(uTexture, vUv);
+        float br = max(c.r, max(c.g, c.b));
+        c.a = 1.0 - min(max(br * 20.0, 0.0), 0.8);
+        gl_FragColor = c;
+    }
+`);
+
+const sunraysShader = compileShader(gl.FRAGMENT_SHADER, `
+    precision highp float;
+    precision highp sampler2D;
+
+    varying vec2 vUv;
+    uniform sampler2D uTexture;
+    uniform float weight;
+
+    #define ITERATIONS 16
+
+    void main () {
+        float Density = 0.3;
+        float Decay = 0.95;
+        float Exposure = 0.7;
+
+        vec2 coord = vUv;
+        vec2 dir = vUv - 0.5;
+
+        dir *= 1.0 / float(ITERATIONS) * Density;
+        float illuminationDecay = 1.0;
+
+        float color = texture2D(uTexture, vUv).a;
+
+        for (int i = 0; i < ITERATIONS; i++)
+        {
+            coord -= dir;
+            float col = texture2D(uTexture, coord).a;
+            color += col * illuminationDecay * weight;
+            illuminationDecay *= Decay;
+        }
+
+        gl_FragColor = vec4(color * Exposure, 0.0, 0.0, 1.0);
+    }
+`);
+
+const splatShader = compileShader(gl.FRAGMENT_SHADER, `
+    precision highp float;
+    precision highp sampler2D;
+
+    varying vec2 vUv;
+    uniform sampler2D uTarget;
+    uniform float aspectRatio;
+    uniform vec3 color;
+    uniform vec2 point;
+    uniform float radius;
+
+    void main () {
+        vec2 p = vUv - point.xy;
+        p.x *= aspectRatio;
+        vec3 splat = exp(-dot(p, p) / radius) * color;
+        vec3 base = texture2D(uTarget, vUv).xyz;
+        gl_FragColor = vec4(base + splat, 1.0);
+    }
+`);
+
+const advectionShader = compileShader(gl.FRAGMENT_SHADER, `
+    precision highp float;
+    precision highp sampler2D;
+
+    varying vec2 vUv;
+    uniform sampler2D uVelocity;
+    uniform sampler2D uSource;
+    uniform vec2 texelSize;
+    uniform vec2 dyeTexelSize;
+    uniform float dt;
+    uniform float dissipation;
+
+    vec4 bilerp (sampler2D sam, vec2 uv, vec2 tsize) {
+        vec2 st = uv / tsize - 0.5;
+
+        vec2 iuv = floor(st);
+        vec2 fuv = fract(st);
+
+        vec4 a = texture2D(sam, (iuv + vec2(0.5, 0.5)) * tsize);
+        vec4 b = texture2D(sam, (iuv + vec2(1.5, 0.5)) * tsize);
+        vec4 c = texture2D(sam, (iuv + vec2(0.5, 1.5)) * tsize);
+        vec4 d = texture2D(sam, (iuv + vec2(1.5, 1.5)) * tsize);
+
+        return mix(mix(a, b, fuv.x), mix(c, d, fuv.x), fuv.y);
+    }
+
+    void main () {
+    #ifdef MANUAL_FILTERING
+        vec2 coord = vUv - dt * bilerp(uVelocity, vUv, texelSize).xy * texelSize;
+        vec4 result = bilerp(uSource, coord, dyeTexelSize);
+    #else
+        vec2 coord = vUv - dt * texture2D(uVelocity, vUv).xy * texelSize;
+        vec4 result = texture2D(uSource, coord);
+    #endif
+        float decay = 1.0 + dissipation * dt;
+        gl_FragColor = result / decay;
+    }`,
+    ext.supportLinearFiltering ? null : ['MANUAL_FILTERING']
+);
+
+const divergenceShader = compileShader(gl.FRAGMENT_SHADER, `
+    precision mediump float;
+    precision mediump sampler2D;
+
+    varying highp vec2 vUv;
+    varying highp vec2 vL;
+    varying highp vec2 vR;
+    varying highp vec2 vT;
+    varying highp vec2 vB;
+    uniform sampler2D uVelocity;
+
+    void main () {
+        float L = texture2D(uVelocity, vL).x;
+        float R = texture2D(uVelocity, vR).x;
+        float T = texture2D(uVelocity, vT).y;
+        float B = texture2D(uVelocity, vB).y;
+
+        vec2 C = texture2D(uVelocity, vUv).xy;
+        if (vL.x < 0.0) { L = -C.x; }
+        if (vR.x > 1.0) { R = -C.x; }
+        if (vT.y > 1.0) { T = -C.y; }
+        if (vB.y < 0.0) { B = -C.y; }
+
+        float div = 0.5 * (R - L + T - B);
+        gl_FragColor = vec4(div, 0.0, 0.0, 1.0);
+    }
+`);
+
+const curlShader = compileShader(gl.FRAGMENT_SHADER, `
+    precision mediump float;
+    precision mediump sampler2D;
+
+    varying highp vec2 vUv;
+    varying highp vec2 vL;
+    varying highp vec2 vR;
+    varying highp vec2 vT;
+    varying highp vec2 vB;
+    uniform sampler2D uVelocity;
+
+    void main () {
+        float L = texture2D(uVelocity, vL).y;
+        float R = texture2D(uVelocity, vR).y;
+        float T = texture2D(uVelocity, vT).x;
+        float B = texture2D(uVelocity, vB).x;
+        float vorticity = R - L - T + B;
+        gl_FragColor = vec4(0.5 * vorticity, 0.0, 0.0, 1.0);
+    }
+`);
+
+const vorticityShader = compileShader(gl.FRAGMENT_SHADER, `
+    precision highp float;
+    precision highp sampler2D;
+
+    varying vec2 vUv;
+    varying vec2 vL;
+    varying vec2 vR;
+    varying vec2 vT;
+    varying vec2 vB;
+    uniform sampler2D uVelocity;
+    uniform sampler2D uCurl;
+    uniform float curl;
+    uniform float dt;
+
+    void main () {
+        float L = texture2D(uCurl, vL).x;
+        float R = texture2D(uCurl, vR).x;
+        float T = texture2D(uCurl, vT).x;
+        float B = texture2D(uCurl, vB).x;
+        float C = texture2D(uCurl, vUv).x;
+
+        vec2 force = 0.5 * vec2(abs(T) - abs(B), abs(R) - abs(L));
+        force /= length(force) + 0.0001;
+        force *= curl * C;
+        force.y *= -1.0;
+
+        vec2 velocity = texture2D(uVelocity, vUv).xy;
+        velocity += force * dt;
+        velocity = min(max(velocity, -1000.0), 1000.0);
+        gl_FragColor = vec4(velocity, 0.0, 1.0);
+    }
+`);
+
+const pressureShader = compileShader(gl.FRAGMENT_SHADER, `
+    precision mediump float;
+    precision mediump sampler2D;
+
+    varying highp vec2 vUv;
+    varying highp vec2 vL;
+    varying highp vec2 vR;
+    varying highp vec2 vT;
+    varying highp vec2 vB;
+    uniform sampler2D uPressure;
+    uniform sampler2D uDivergence;
+
+    void main () {
+        float L = texture2D(uPressure, vL).x;
+        float R = texture2D(uPressure, vR).x;
+        float T = texture2D(uPressure, vT).x;
+        float B = texture2D(uPressure, vB).x;
+        float C = texture2D(uPressure, vUv).x;
+        float divergence = texture2D(uDivergence, vUv).x;
+        float pressure = (L + R + B + T - divergence) * 0.25;
+        gl_FragColor = vec4(pressure, 0.0, 0.0, 1.0);
+    }
+`);
+
+const gradientSubtractShader = compileShader(gl.FRAGMENT_SHADER, `
+    precision mediump float;
+    precision mediump sampler2D;
+
+    varying highp vec2 vUv;
+    varying highp vec2 vL;
+    varying highp vec2 vR;
+    varying highp vec2 vT;
+    varying highp vec2 vB;
+    uniform sampler2D uPressure;
+    uniform sampler2D uVelocity;
+
+    void main () {
+        float L = texture2D(uPressure, vL).x;
+        float R = texture2D(uPressure, vR).x;
+        float T = texture2D(uPressure, vT).x;
+        float B = texture2D(uPressure, vB).x;
+        vec2 velocity = texture2D(uVelocity, vUv).xy;
+        velocity.xy -= vec2(R - L, T - B);
+        gl_FragColor = vec4(velocity, 0.0, 1.0);
+    }
+`);
+
+const blit = (() => {
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, -1, 1, 1, 1, 1, -1]), gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array([0, 1, 2, 0, 2, 3]), gl.STATIC_DRAW);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.enableVertexAttribArray(0);
+
+    return (target, clear = false) => {
+        if (target == null)
+        {
+            gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+            gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        }
+        else
+        {
+            gl.viewport(0, 0, target.width, target.height);
+            gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo);
+        }
+        if (clear)
+        {
+            gl.clearColor(0.0, 0.0, 0.0, 1.0);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+        }
+        // CHECK_FRAMEBUFFER_STATUS();
+        gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
+    }
+})();
+
+function CHECK_FRAMEBUFFER_STATUS () {
+    let status = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+    if (status != gl.FRAMEBUFFER_COMPLETE)
+        console.trace("Framebuffer error: " + status);
+}
+
+let dye;
+let velocity;
+let divergence;
+let curl;
+let pressure;
+let bloom;
+let bloomFramebuffers = [];
+let sunrays;
+let sunraysTemp;
+
+let ditheringTexture = createNoiseTexture(64);
+
+const blurProgram            = new Program(blurVertexShader, blurShader);
+const copyProgram            = new Program(baseVertexShader, copyShader);
+const clearProgram           = new Program(baseVertexShader, clearShader);
+const colorProgram           = new Program(baseVertexShader, colorShader);
+const checkerboardProgram    = new Program(baseVertexShader, checkerboardShader);
+const bloomPrefilterProgram  = new Program(baseVertexShader, bloomPrefilterShader);
+const bloomBlurProgram       = new Program(baseVertexShader, bloomBlurShader);
+const bloomFinalProgram      = new Program(baseVertexShader, bloomFinalShader);
+const sunraysMaskProgram     = new Program(baseVertexShader, sunraysMaskShader);
+const sunraysProgram         = new Program(baseVertexShader, sunraysShader);
+const splatProgram           = new Program(baseVertexShader, splatShader);
+const advectionProgram       = new Program(baseVertexShader, advectionShader);
+const divergenceProgram      = new Program(baseVertexShader, divergenceShader);
+const curlProgram            = new Program(baseVertexShader, curlShader);
+const vorticityProgram       = new Program(baseVertexShader, vorticityShader);
+const pressureProgram        = new Program(baseVertexShader, pressureShader);
+const gradienSubtractProgram = new Program(baseVertexShader, gradientSubtractShader);
+
+const displayMaterial = new Material(baseVertexShader, displayShaderSource);
+
+function initFramebuffers () {
+    let simRes = getResolution(config.SIM_RESOLUTION);
+    let dyeRes = getResolution(config.DYE_RESOLUTION);
+
+    const texType = ext.halfFloatTexType;
+    const rgba    = ext.formatRGBA;
+    const rg      = ext.formatRG;
+    const r       = ext.formatR;
+    const filtering = ext.supportLinearFiltering ? gl.LINEAR : gl.NEAREST;
+
+    gl.disable(gl.BLEND);
+
+    if (dye == null)
+        dye = createDoubleFBO(dyeRes.width, dyeRes.height, rgba.internalFormat, rgba.format, texType, filtering);
+    else
+        dye = resizeDoubleFBO(dye, dyeRes.width, dyeRes.height, rgba.internalFormat, rgba.format, texType, filtering);
+
+    if (velocity == null)
+        velocity = createDoubleFBO(simRes.width, simRes.height, rg.internalFormat, rg.format, texType, filtering);
+    else
+        velocity = resizeDoubleFBO(velocity, simRes.width, simRes.height, rg.internalFormat, rg.format, texType, filtering);
+
+    divergence = createFBO      (simRes.width, simRes.height, r.internalFormat, r.format, texType, gl.NEAREST);
+    curl       = createFBO      (simRes.width, simRes.height, r.internalFormat, r.format, texType, gl.NEAREST);
+    pressure   = createDoubleFBO(simRes.width, simRes.height, r.internalFormat, r.format, texType, gl.NEAREST);
+
+    initBloomFramebuffers();
+    initSunraysFramebuffers();
+}
+
+function initBloomFramebuffers () {
+    let res = getResolution(config.BLOOM_RESOLUTION);
+
+    const texType = ext.halfFloatTexType;
+    const rgba = ext.formatRGBA;
+    const filtering = ext.supportLinearFiltering ? gl.LINEAR : gl.NEAREST;
+
+    bloom = createFBO(res.width, res.height, rgba.internalFormat, rgba.format, texType, filtering);
+
+    bloomFramebuffers.length = 0;
+    for (let i = 0; i < config.BLOOM_ITERATIONS; i++)
+    {
+        let width = res.width >> (i + 1);
+        let height = res.height >> (i + 1);
+
+        if (width < 2 || height < 2) break;
+
+        let fbo = createFBO(width, height, rgba.internalFormat, rgba.format, texType, filtering);
+        bloomFramebuffers.push(fbo);
+    }
+}
+
+function initSunraysFramebuffers () {
+    let res = getResolution(config.SUNRAYS_RESOLUTION);
+
+    const texType = ext.halfFloatTexType;
+    const r = ext.formatR;
+    const filtering = ext.supportLinearFiltering ? gl.LINEAR : gl.NEAREST;
+
+    sunrays     = createFBO(res.width, res.height, r.internalFormat, r.format, texType, filtering);
+    sunraysTemp = createFBO(res.width, res.height, r.internalFormat, r.format, texType, filtering);
+}
+
+function createFBO (w, h, internalFormat, format, type, param) {
+    gl.activeTexture(gl.TEXTURE0);
+    let texture = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, param);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, param);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, internalFormat, w, h, 0, format, type, null);
+
+    let fbo = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+    gl.viewport(0, 0, w, h);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+
+    let texelSizeX = 1.0 / w;
+    let texelSizeY = 1.0 / h;
+
+    return {
+        texture,
+        fbo,
+        width: w,
+        height: h,
+        texelSizeX,
+        texelSizeY,
+        attach (id) {
+            gl.activeTexture(gl.TEXTURE0 + id);
+            gl.bindTexture(gl.TEXTURE_2D, texture);
+            return id;
+        }
+    };
+}
+
+function createDoubleFBO (w, h, internalFormat, format, type, param) {
+    let fbo1 = createFBO(w, h, internalFormat, format, type, param);
+    let fbo2 = createFBO(w, h, internalFormat, format, type, param);
+
+    return {
+        width: w,
+        height: h,
+        texelSizeX: fbo1.texelSizeX,
+        texelSizeY: fbo1.texelSizeY,
+        get read () {
+            return fbo1;
+        },
+        set read (value) {
+            fbo1 = value;
+        },
+        get write () {
+            return fbo2;
+        },
+        set write (value) {
+            fbo2 = value;
+        },
+        swap () {
+            let temp = fbo1;
+            fbo1 = fbo2;
+            fbo2 = temp;
+        }
+    }
+}
+
+function resizeFBO (target, w, h, internalFormat, format, type, param) {
+    let newFBO = createFBO(w, h, internalFormat, format, type, param);
+    copyProgram.bind();
+    gl.uniform1i(copyProgram.uniforms.uTexture, target.attach(0));
+    blit(newFBO);
+    return newFBO;
+}
+
+function resizeDoubleFBO (target, w, h, internalFormat, format, type, param) {
+    if (target.width == w && target.height == h)
+        return target;
+    target.read = resizeFBO(target.read, w, h, internalFormat, format, type, param);
+    target.write = createFBO(w, h, internalFormat, format, type, param);
+    target.width = w;
+    target.height = h;
+    target.texelSizeX = 1.0 / w;
+    target.texelSizeY = 1.0 / h;
+    return target;
+}
+
+function createNoiseTexture (n) {
+    let texture = gl.createTexture();
+    const px = new Uint8Array(n * n * 3);
+    for (let i = 0; i < px.length; i++) px[i] = (Math.random() * 256) | 0;
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, n, n, 0, gl.RGB, gl.UNSIGNED_BYTE, px);
+    return { texture, width: n, height: n, attach (id) { gl.activeTexture(gl.TEXTURE0 + id); gl.bindTexture(gl.TEXTURE_2D, texture); return id; } };
+}
+
+function createTextureAsync (url) {
+    let texture = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255]));
+
+    let obj = {
+        texture,
+        width: 1,
+        height: 1,
+        attach (id) {
+            gl.activeTexture(gl.TEXTURE0 + id);
+            gl.bindTexture(gl.TEXTURE_2D, texture);
+            return id;
+        }
+    };
+
+    let image = new Image();
+    image.onload = () => {
+        obj.width = image.width;
+        obj.height = image.height;
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
+    };
+    image.src = url;
+
+    return obj;
+}
+
+function updateKeywords () {
+    let displayKeywords = [];
+    if (config.SHADING) displayKeywords.push("SHADING");
+    if (config.BLOOM) displayKeywords.push("BLOOM");
+    if (config.SUNRAYS) displayKeywords.push("SUNRAYS");
+    displayMaterial.setKeywords(displayKeywords);
+}
+
+updateKeywords();
+initFramebuffers();
+multipleSplats(parseInt(Math.random() * 20) + 5);
+
+let lastUpdateTime = Date.now();
+let colorUpdateTimer = 0.0;
+let rafId = 0, running = false, autoT = 0;
+
+function update () {
+    const dt = calcDeltaTime();
+    if (resizeCanvas())
+        initFramebuffers();
+    updateColors(dt);
+    applyInputs();
+    if (!config.PAUSED)
+        step(dt);
+    render(null);
+    /* Ajout Flamm : quelques éclaboussures automatiques pour garder le fond vivant */
+    autoT += dt;
+    if (opts.ambient && autoT > opts.ambient) { autoT = 0; multipleSplats(1 + (Math.random() * 2 | 0)); }
+    if (running) rafId = requestAnimationFrame(update);
+}
+
+function calcDeltaTime () {
+    let now = Date.now();
+    let dt = (now - lastUpdateTime) / 1000;
+    dt = Math.min(dt, 0.016666);
+    lastUpdateTime = now;
+    return dt;
+}
+
+function resizeCanvas () {
+    let width = scaleByPixelRatio(canvas.clientWidth);
+    let height = scaleByPixelRatio(canvas.clientHeight);
+    if (canvas.width != width || canvas.height != height) {
+        canvas.width = width;
+        canvas.height = height;
+        return true;
+    }
+    return false;
+}
+
+function updateColors (dt) {
+    if (!config.COLORFUL) return;
+
+    colorUpdateTimer += dt * config.COLOR_UPDATE_SPEED;
+    if (colorUpdateTimer >= 1) {
+        colorUpdateTimer = wrap(colorUpdateTimer, 0, 1);
+        pointers.forEach(p => {
+            p.color = generateColor();
+        });
+    }
+}
+
+function applyInputs () {
+    if (splatStack.length > 0)
+        multipleSplats(splatStack.pop());
+
+    pointers.forEach(p => {
+        if (p.moved) {
+            p.moved = false;
+            splatPointer(p);
+        }
+    });
+}
+
+function step (dt) {
+    gl.disable(gl.BLEND);
+
+    curlProgram.bind();
+    gl.uniform2f(curlProgram.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+    gl.uniform1i(curlProgram.uniforms.uVelocity, velocity.read.attach(0));
+    blit(curl);
+
+    vorticityProgram.bind();
+    gl.uniform2f(vorticityProgram.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+    gl.uniform1i(vorticityProgram.uniforms.uVelocity, velocity.read.attach(0));
+    gl.uniform1i(vorticityProgram.uniforms.uCurl, curl.attach(1));
+    gl.uniform1f(vorticityProgram.uniforms.curl, config.CURL);
+    gl.uniform1f(vorticityProgram.uniforms.dt, dt);
+    blit(velocity.write);
+    velocity.swap();
+
+    divergenceProgram.bind();
+    gl.uniform2f(divergenceProgram.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+    gl.uniform1i(divergenceProgram.uniforms.uVelocity, velocity.read.attach(0));
+    blit(divergence);
+
+    clearProgram.bind();
+    gl.uniform1i(clearProgram.uniforms.uTexture, pressure.read.attach(0));
+    gl.uniform1f(clearProgram.uniforms.value, config.PRESSURE);
+    blit(pressure.write);
+    pressure.swap();
+
+    pressureProgram.bind();
+    gl.uniform2f(pressureProgram.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+    gl.uniform1i(pressureProgram.uniforms.uDivergence, divergence.attach(0));
+    for (let i = 0; i < config.PRESSURE_ITERATIONS; i++) {
+        gl.uniform1i(pressureProgram.uniforms.uPressure, pressure.read.attach(1));
+        blit(pressure.write);
+        pressure.swap();
+    }
+
+    gradienSubtractProgram.bind();
+    gl.uniform2f(gradienSubtractProgram.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+    gl.uniform1i(gradienSubtractProgram.uniforms.uPressure, pressure.read.attach(0));
+    gl.uniform1i(gradienSubtractProgram.uniforms.uVelocity, velocity.read.attach(1));
+    blit(velocity.write);
+    velocity.swap();
+
+    advectionProgram.bind();
+    gl.uniform2f(advectionProgram.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+    if (!ext.supportLinearFiltering)
+        gl.uniform2f(advectionProgram.uniforms.dyeTexelSize, velocity.texelSizeX, velocity.texelSizeY);
+    let velocityId = velocity.read.attach(0);
+    gl.uniform1i(advectionProgram.uniforms.uVelocity, velocityId);
+    gl.uniform1i(advectionProgram.uniforms.uSource, velocityId);
+    gl.uniform1f(advectionProgram.uniforms.dt, dt);
+    gl.uniform1f(advectionProgram.uniforms.dissipation, config.VELOCITY_DISSIPATION);
+    blit(velocity.write);
+    velocity.swap();
+
+    if (!ext.supportLinearFiltering)
+        gl.uniform2f(advectionProgram.uniforms.dyeTexelSize, dye.texelSizeX, dye.texelSizeY);
+    gl.uniform1i(advectionProgram.uniforms.uVelocity, velocity.read.attach(0));
+    gl.uniform1i(advectionProgram.uniforms.uSource, dye.read.attach(1));
+    gl.uniform1f(advectionProgram.uniforms.dissipation, config.DENSITY_DISSIPATION);
+    blit(dye.write);
+    dye.swap();
+}
+
+function render (target) {
+    if (config.BLOOM)
+        applyBloom(dye.read, bloom);
+    if (config.SUNRAYS) {
+        applySunrays(dye.read, dye.write, sunrays);
+        blur(sunrays, sunraysTemp, 1);
+    }
+
+    if (target == null || !config.TRANSPARENT) {
+        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        gl.enable(gl.BLEND);
+    }
+    else {
+        gl.disable(gl.BLEND);
+    }
+
+    if (!config.TRANSPARENT)
+        drawColor(target, normalizeColor(config.BACK_COLOR));
+    if (target == null && config.TRANSPARENT)
+        drawCheckerboard(target);
+    drawDisplay(target);
+}
+
+function drawColor (target, color) {
+    colorProgram.bind();
+    gl.uniform4f(colorProgram.uniforms.color, color.r, color.g, color.b, 1);
+    blit(target);
+}
+
+function drawCheckerboard (target) {
+    checkerboardProgram.bind();
+    gl.uniform1f(checkerboardProgram.uniforms.aspectRatio, canvas.width / canvas.height);
+    blit(target);
+}
+
+function drawDisplay (target) {
+    let width = target == null ? gl.drawingBufferWidth : target.width;
+    let height = target == null ? gl.drawingBufferHeight : target.height;
+
+    displayMaterial.bind();
+    if (config.SHADING)
+        gl.uniform2f(displayMaterial.uniforms.texelSize, 1.0 / width, 1.0 / height);
+    gl.uniform1i(displayMaterial.uniforms.uTexture, dye.read.attach(0));
+    if (config.BLOOM) {
+        gl.uniform1i(displayMaterial.uniforms.uBloom, bloom.attach(1));
+        gl.uniform1i(displayMaterial.uniforms.uDithering, ditheringTexture.attach(2));
+        let scale = getTextureScale(ditheringTexture, width, height);
+        gl.uniform2f(displayMaterial.uniforms.ditherScale, scale.x, scale.y);
+    }
+    if (config.SUNRAYS)
+        gl.uniform1i(displayMaterial.uniforms.uSunrays, sunrays.attach(3));
+    blit(target);
+}
+
+function applyBloom (source, destination) {
+    if (bloomFramebuffers.length < 2)
+        return;
+
+    let last = destination;
+
+    gl.disable(gl.BLEND);
+    bloomPrefilterProgram.bind();
+    let knee = config.BLOOM_THRESHOLD * config.BLOOM_SOFT_KNEE + 0.0001;
+    let curve0 = config.BLOOM_THRESHOLD - knee;
+    let curve1 = knee * 2;
+    let curve2 = 0.25 / knee;
+    gl.uniform3f(bloomPrefilterProgram.uniforms.curve, curve0, curve1, curve2);
+    gl.uniform1f(bloomPrefilterProgram.uniforms.threshold, config.BLOOM_THRESHOLD);
+    gl.uniform1i(bloomPrefilterProgram.uniforms.uTexture, source.attach(0));
+    blit(last);
+
+    bloomBlurProgram.bind();
+    for (let i = 0; i < bloomFramebuffers.length; i++) {
+        let dest = bloomFramebuffers[i];
+        gl.uniform2f(bloomBlurProgram.uniforms.texelSize, last.texelSizeX, last.texelSizeY);
+        gl.uniform1i(bloomBlurProgram.uniforms.uTexture, last.attach(0));
+        blit(dest);
+        last = dest;
+    }
+
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.enable(gl.BLEND);
+
+    for (let i = bloomFramebuffers.length - 2; i >= 0; i--) {
+        let baseTex = bloomFramebuffers[i];
+        gl.uniform2f(bloomBlurProgram.uniforms.texelSize, last.texelSizeX, last.texelSizeY);
+        gl.uniform1i(bloomBlurProgram.uniforms.uTexture, last.attach(0));
+        gl.viewport(0, 0, baseTex.width, baseTex.height);
+        blit(baseTex);
+        last = baseTex;
+    }
+
+    gl.disable(gl.BLEND);
+    bloomFinalProgram.bind();
+    gl.uniform2f(bloomFinalProgram.uniforms.texelSize, last.texelSizeX, last.texelSizeY);
+    gl.uniform1i(bloomFinalProgram.uniforms.uTexture, last.attach(0));
+    gl.uniform1f(bloomFinalProgram.uniforms.intensity, config.BLOOM_INTENSITY);
+    blit(destination);
+}
+
+function applySunrays (source, mask, destination) {
+    gl.disable(gl.BLEND);
+    sunraysMaskProgram.bind();
+    gl.uniform1i(sunraysMaskProgram.uniforms.uTexture, source.attach(0));
+    blit(mask);
+
+    sunraysProgram.bind();
+    gl.uniform1f(sunraysProgram.uniforms.weight, config.SUNRAYS_WEIGHT);
+    gl.uniform1i(sunraysProgram.uniforms.uTexture, mask.attach(0));
+    blit(destination);
+}
+
+function blur (target, temp, iterations) {
+    blurProgram.bind();
+    for (let i = 0; i < iterations; i++) {
+        gl.uniform2f(blurProgram.uniforms.texelSize, target.texelSizeX, 0.0);
+        gl.uniform1i(blurProgram.uniforms.uTexture, target.attach(0));
+        blit(temp);
+
+        gl.uniform2f(blurProgram.uniforms.texelSize, 0.0, target.texelSizeY);
+        gl.uniform1i(blurProgram.uniforms.uTexture, temp.attach(0));
+        blit(target);
+    }
+}
+
+function splatPointer (pointer) {
+    let dx = pointer.deltaX * config.SPLAT_FORCE;
+    let dy = pointer.deltaY * config.SPLAT_FORCE;
+    splat(pointer.texcoordX, pointer.texcoordY, dx, dy, pointer.color);
+}
+
+function multipleSplats (amount) {
+    for (let i = 0; i < amount; i++) {
+        const color = generateColor();
+        color.r *= 10.0;
+        color.g *= 10.0;
+        color.b *= 10.0;
+        const x = Math.random();
+        const y = Math.random();
+        const dx = 1000 * (Math.random() - 0.5);
+        const dy = 1000 * (Math.random() - 0.5);
+        splat(x, y, dx, dy, color);
+    }
+}
+
+function splat (x, y, dx, dy, color) {
+    splatProgram.bind();
+    gl.uniform1i(splatProgram.uniforms.uTarget, velocity.read.attach(0));
+    gl.uniform1f(splatProgram.uniforms.aspectRatio, canvas.width / canvas.height);
+    gl.uniform2f(splatProgram.uniforms.point, x, y);
+    gl.uniform3f(splatProgram.uniforms.color, dx, dy, 0.0);
+    gl.uniform1f(splatProgram.uniforms.radius, correctRadius(config.SPLAT_RADIUS / 100.0));
+    blit(velocity.write);
+    velocity.swap();
+
+    gl.uniform1i(splatProgram.uniforms.uTarget, dye.read.attach(0));
+    gl.uniform3f(splatProgram.uniforms.color, color.r, color.g, color.b);
+    blit(dye.write);
+    dye.swap();
+}
+
+function correctRadius (radius) {
+    let aspectRatio = canvas.width / canvas.height;
+    if (aspectRatio > 1)
+        radius *= aspectRatio;
+    return radius;
+}
+
+/* Ajout Flamm : le contenu de la page passe au-dessus du canevas, on écoute donc
+   la zone hôte. Souris : le survol suffit. Tactile : écoute passive, sans bloquer
+   le défilement de la page. */
+const host = opts.host || canvas;
+const rel = (x, y) => { const r = canvas.getBoundingClientRect(); return [scaleByPixelRatio(x - r.left), scaleByPixelRatio(y - r.top)]; };
+const onMove = e => {
+    if (e.pointerType === 'touch') return;
+    const [x, y] = rel(e.clientX, e.clientY);
+    const p = pointers[0];
+    if (!p.down) { updatePointerDownData(p, -1, x, y); return; }
+    updatePointerMoveData(p, x, y);
+};
+const onLeave = () => updatePointerUpData(pointers[0]);
+const onTouchStart = e => {
+    const touches = e.targetTouches;
+    while (touches.length >= pointers.length) pointers.push(new pointerPrototype());
+    for (let i = 0; i < touches.length; i++) {
+        const [x, y] = rel(touches[i].clientX, touches[i].clientY);
+        updatePointerDownData(pointers[i + 1], touches[i].identifier, x, y);
+    }
+};
+const onTouchMove = e => {
+    const touches = e.targetTouches;
+    for (let i = 0; i < touches.length; i++) {
+        let pointer = pointers[i + 1];
+        if (!pointer || !pointer.down) continue;
+        const [x, y] = rel(touches[i].clientX, touches[i].clientY);
+        updatePointerMoveData(pointer, x, y);
+    }
+};
+const onTouchEnd = e => {
+    const touches = e.changedTouches;
+    for (let i = 0; i < touches.length; i++) {
+        let pointer = pointers.find(p => p.id == touches[i].identifier);
+        if (pointer == null) continue;
+        updatePointerUpData(pointer);
+    }
+};
+host.addEventListener('pointermove', onMove, { passive: true });
+host.addEventListener('pointerleave', onLeave);
+host.addEventListener('touchstart', onTouchStart, { passive: true });
+host.addEventListener('touchmove', onTouchMove, { passive: true });
+window.addEventListener('touchend', onTouchEnd);
+
+function updatePointerDownData (pointer, id, posX, posY) {
+    pointer.id = id;
+    pointer.down = true;
+    pointer.moved = false;
+    pointer.texcoordX = posX / canvas.width;
+    pointer.texcoordY = 1.0 - posY / canvas.height;
+    pointer.prevTexcoordX = pointer.texcoordX;
+    pointer.prevTexcoordY = pointer.texcoordY;
+    pointer.deltaX = 0;
+    pointer.deltaY = 0;
+    pointer.color = generateColor();
+}
+
+function updatePointerMoveData (pointer, posX, posY) {
+    pointer.prevTexcoordX = pointer.texcoordX;
+    pointer.prevTexcoordY = pointer.texcoordY;
+    pointer.texcoordX = posX / canvas.width;
+    pointer.texcoordY = 1.0 - posY / canvas.height;
+    pointer.deltaX = correctDeltaX(pointer.texcoordX - pointer.prevTexcoordX);
+    pointer.deltaY = correctDeltaY(pointer.texcoordY - pointer.prevTexcoordY);
+    pointer.moved = Math.abs(pointer.deltaX) > 0 || Math.abs(pointer.deltaY) > 0;
+}
+
+function updatePointerUpData (pointer) {
+    pointer.down = false;
+}
+
+function correctDeltaX (delta) {
+    let aspectRatio = canvas.width / canvas.height;
+    if (aspectRatio < 1) delta *= aspectRatio;
+    return delta;
+}
+
+function correctDeltaY (delta) {
+    let aspectRatio = canvas.width / canvas.height;
+    if (aspectRatio > 1) delta /= aspectRatio;
+    return delta;
+}
+
+function generateColor () {
+    let c = HSVtoRGB(Math.random(), 1.0, 1.0);
+    c.r *= 0.15;
+    c.g *= 0.15;
+    c.b *= 0.15;
+    return c;
+}
+
+function HSVtoRGB (h, s, v) {
+    let r, g, b, i, f, p, q, t;
+    i = Math.floor(h * 6);
+    f = h * 6 - i;
+    p = v * (1 - s);
+    q = v * (1 - f * s);
+    t = v * (1 - (1 - f) * s);
+
+    switch (i % 6) {
+        case 0: r = v, g = t, b = p; break;
+        case 1: r = q, g = v, b = p; break;
+        case 2: r = p, g = v, b = t; break;
+        case 3: r = p, g = q, b = v; break;
+        case 4: r = t, g = p, b = v; break;
+        case 5: r = v, g = p, b = q; break;
+    }
+
+    return {
+        r,
+        g,
+        b
+    };
+}
+
+function normalizeColor (input) {
+    let output = {
+        r: input.r / 255,
+        g: input.g / 255,
+        b: input.b / 255
+    };
+    return output;
+}
+
+function wrap (value, min, max) {
+    let range = max - min;
+    if (range == 0) return min;
+    return (value - min) % range + min;
+}
+
+function getResolution (resolution) {
+    let aspectRatio = gl.drawingBufferWidth / gl.drawingBufferHeight;
+    if (aspectRatio < 1)
+        aspectRatio = 1.0 / aspectRatio;
+
+    let min = Math.round(resolution);
+    let max = Math.round(resolution * aspectRatio);
+
+    if (gl.drawingBufferWidth > gl.drawingBufferHeight)
+        return { width: max, height: min };
+    else
+        return { width: min, height: max };
+}
+
+function getTextureScale (texture, width, height) {
+    return {
+        x: width / texture.width,
+        y: height / texture.height
+    };
+}
+
+function scaleByPixelRatio (input) {
+    let pixelRatio = window.devicePixelRatio || 1;
+    return Math.floor(input * pixelRatio);
+}
+
+function hashCode (s) {
+    if (s.length == 0) return 0;
+    let hash = 0;
+    for (let i = 0; i < s.length; i++) {
+        hash = (hash << 5) - hash + s.charCodeAt(i);
+        hash |= 0; // Convert to 32bit integer
+    }
+    return hash;
+};
+
+return {
+    start () { if (running) return; running = true; lastUpdateTime = Date.now(); rafId = requestAnimationFrame(update); },
+    stop () { running = false; cancelAnimationFrame(rafId); },
+    burst (n) { splatStack.push(n || (parseInt(Math.random() * 20) + 5)); },
+    destroy () {
+        running = false; cancelAnimationFrame(rafId);
+        host.removeEventListener('pointermove', onMove); host.removeEventListener('pointerleave', onLeave);
+        host.removeEventListener('touchstart', onTouchStart); host.removeEventListener('touchmove', onTouchMove);
+        window.removeEventListener('touchend', onTouchEnd);
+        const lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
+    }
+};
+}
+
+const FluidBG = (() => {
+    let inst = null, io = null, vis = null;
+    return {
+        mount (canvas, host) {
+            this.unmount();
+            if (!canvas || reduceMotion() || (navigator.connection && navigator.connection.saveData)) return false;
+            try { inst = FluidRun(canvas, { host, ambient: 2.6 }); } catch (e) { inst = null; return false; }
+            inst.start();
+            if ('IntersectionObserver' in window) { io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && !document.hidden ? inst.start() : inst.stop())); io.observe(canvas); }
+            vis = () => document.hidden ? inst.stop() : inst.start();
+            document.addEventListener('visibilitychange', vis);
+            return true;
+        },
+        unmount () {
+            if (io) io.disconnect(); io = null;
+            if (vis) document.removeEventListener('visibilitychange', vis); vis = null;
+            if (inst) inst.destroy(); inst = null;
+        }
+    };
 })();
 
 /* ========================= App ========================= */
