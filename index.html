@@ -1322,6 +1322,27 @@ html.lite .hd-aur{display:none}
 .ph-img{animation:ph-in .6s var(--ease) both}@keyframes ph-in{from{opacity:0;filter:blur(0.5rem);transform:scale(1.03)}to{opacity:1;filter:none;transform:none}}
 @media (prefers-reduced-motion:reduce){.tb-btn[aria-current=page] svg,.ph-img{animation:none}}
 .site .acc,.site .s-f,.site .s-st,.site .s-proof>*,.site .s-pr,.site .s-fgrid>*{background:linear-gradient(160deg,rgba(18,14,26,.82),rgba(8,6,12,.78))!important;-webkit-backdrop-filter:blur(1.125rem) saturate(140%);backdrop-filter:blur(1.125rem) saturate(140%)}
+
+/* ===== Mode clair : lisibilité de tous les composants ===== */
+[data-theme=light]{--gl-bg:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,255,255,.7));--gl-edge:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(30,15,40,.07);--gl-shadow:0 1rem 2.25rem -22px rgba(40,20,60,.35),0 0 2.5rem -30px var(--c2)}
+[data-theme=light] .ff-in,[data-theme=light] .search input,[data-theme=light] .composer textarea{background:#fff!important;border:1px solid rgba(30,15,40,.12)!important;color:var(--text)}
+[data-theme=light] .chip{background:rgba(30,15,40,.04)!important;border:1px solid rgba(30,15,40,.1)!important;color:var(--text)}
+[data-theme=light] .chip.on,[data-theme=light] .chip[aria-pressed=true]{background:color-mix(in srgb,var(--c2) 14%,#fff)!important;border-color:color-mix(in srgb,var(--c2) 45%,transparent)!important}
+[data-theme=light] .bub-w.me .bub{background:linear-gradient(135deg,var(--c1),var(--c2))!important;color:#fff!important;border:0!important}
+[data-theme=light] .bub-w.them .bub{background:#fff!important;border:1px solid rgba(30,15,40,.08)!important;color:var(--text)}
+[data-theme=light] .ibtn.glass,[data-theme=light] .hdr .ibtn{background:rgba(255,255,255,.85)!important;color:var(--text);box-shadow:0 0.25rem 0.875rem -8px rgba(40,20,60,.4),inset 0 0 0 1px rgba(30,15,40,.08)!important}
+[data-theme=light] .pd-float .ibtn,[data-theme=light] .pd-hero .ibtn{background:rgba(0,0,0,.35)!important;color:#fff}
+[data-theme=light] .toast{background:#fff!important;color:var(--text);box-shadow:0 1.125rem 2.5rem -18px rgba(40,20,60,.45)}
+[data-theme=light] .holo .tag,[data-theme=light] .holo h3,[data-theme=light] .holo p,[data-theme=light] .lk-hero *,[data-theme=light] .pcard .tag,[data-theme=light] .pd-float .tag{color:#fff!important}
+[data-theme=light] .pcard-top .tag,[data-theme=light] .pd-float .tag{background:rgba(0,0,0,.45)!important;border-color:rgba(255,255,255,.2)!important}
+[data-theme=light] .tag{color:var(--text)}
+[data-theme=light] .pcard .chip,[data-theme=light] .pd-hero .chip{color:#fff!important;background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.22)!important}
+[data-theme=light] .tag.brand,[data-theme=light] .ltile .tag,[data-theme=light] .mcard .tag,[data-theme=light] .lk-tile .tag,[data-theme=light] .hc-top .tag,[data-theme=light] .tile .tag{color:#fff!important}
+[data-theme=light] .hm-chip{color:var(--muted);background:#fff;border-color:rgba(30,15,40,.1)}
+[data-theme=light] .hm-chip.on{color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2))}
+[data-theme=light] .tb{background:rgba(255,255,255,.78)!important;box-shadow:0 0.875rem 2.125rem -16px rgba(40,20,60,.45),inset 0 0 0 1px rgba(30,15,40,.08)!important}
+[data-theme=light] .tb-btn{color:rgba(30,20,40,.55)}[data-theme=light] .tb-btn[aria-current=page]{color:var(--text)}
+[data-theme=light] .tb-btn[aria-current=page] svg{color:var(--c2)}
 </style>
 </head>
 <body>
