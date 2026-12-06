@@ -1355,6 +1355,21 @@ html.lite .hd-aur{display:none}
 [data-theme=light] .hdr.stuck{background:color-mix(in srgb,var(--bg) 82%,transparent)!important;box-shadow:inset 0 -.5px 0 rgba(30,15,40,.1)!important}
 [data-theme=light] .disc-top .ibtn,[data-theme=light] .hm-top .ibtn,[data-theme=light] #pwa-x{background:rgba(255,255,255,.88)!important;color:var(--text);border-color:rgba(30,15,40,.08)!important;box-shadow:0 0.25rem 0.875rem -8px rgba(40,20,60,.35)}
 </style>
+<style>
+/* Passe 12 : écran de match — halo aux couleurs du thème, onde sur le cœur */
+.match::before{content:"";position:absolute;left:50%;top:22%;width:32.5rem;height:32.5rem;margin:-260px 0 0 -260px;border-radius:50%;background:conic-gradient(from 0deg,color-mix(in srgb,var(--c1) 55%,transparent),color-mix(in srgb,var(--c2) 55%,transparent),color-mix(in srgb,var(--c3) 45%,transparent),color-mix(in srgb,var(--c1) 55%,transparent));filter:blur(3.75rem);opacity:.85;animation:mt-spin 14s linear infinite,mt-in 1.2s var(--ease) backwards;pointer-events:none;z-index:0}
+.match>*{position:relative;z-index:1}
+.match canvas.confetti{position:absolute;z-index:3}
+.pair .heart{box-shadow:0 0 0 0.3125rem var(--bg),0 0.75rem 1.875rem color-mix(in srgb,var(--c2) 55%,transparent)!important}
+.pair .heart::before,.pair .heart::after{content:"";position:absolute;inset:0;border-radius:50%;border:0.125rem solid color-mix(in srgb,var(--c2) 70%,#fff);animation:mt-ring 2.2s var(--ease) 1s infinite;pointer-events:none}
+.pair .heart::after{animation-delay:2.1s}
+.match h2 .grad-text{background-size:200% 100%;animation:mt-sheen 4s ease-in-out infinite}
+@keyframes mt-spin{to{transform:rotate(1turn)}}
+@keyframes mt-in{from{opacity:0;transform:scale(.6)}}
+@keyframes mt-ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.3);opacity:0}}
+@keyframes mt-sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){.match::before,.pair .heart::before,.pair .heart::after,.match h2 .grad-text{animation:none}}
+</style>
 <body>
 <noscript><div class="noscript"><div><p class="serif" style="font-size:40px;margin:0">Flamm</p><p>Flamm a besoin de JavaScript pour fonctionner. Activez-le dans votre navigateur puis rechargez la page.</p></div></div></noscript>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -2130,7 +2145,7 @@ const confirmSheet = (title, text, label, cls = "danger") => new Promise((res) =
 
 /** Confettis (moteur canvas, gravité .32, 3 salves). */
 function Confetti(canvas) {
-  const COLORS = ["#b266ff", "#ff2e97", "#ff5cc8", "#fbbf24", "#8b7cff", "#34d399", "#5ec8ff"];
+  const COLORS = typeof themeC === "function" ? [themeC("c1"), themeC("c2"), themeC("c3"), themeC("c1l"), themeC("c2l"), "#fbbf24", "#ffffff"] : ["#b266ff", "#ff2e97", "#ff5cc8", "#fbbf24", "#8b7cff", "#34d399", "#5ec8ff"];
   const ctx = canvas.getContext("2d"); let parts = [], raf = 0; const dpr = Math.min(window.devicePixelRatio || 1, 2);
   function resize() { const r = canvas.getBoundingClientRect(); canvas.width = Math.max(1, r.width * dpr); canvas.height = Math.max(1, r.height * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   resize();
