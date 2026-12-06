@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<script>try{var z={compact:.74,normal:.84,large:1}[localStorage.getItem("flamm:ui")||"compact"]||.74;document.documentElement.style.setProperty("--ui-scale",z);document.documentElement.style.setProperty("--ui-scale-d",Math.max(z,.82))}catch(e){}if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)){var v=document.querySelector("meta[name=viewport]");v&&v.setAttribute("content",v.content+", maximum-scale=1")}</script>
+<script>try{var z={compact:.82,normal:.9,large:1}[localStorage.getItem("flamm:ui")||"normal"]||.9;document.documentElement.style.setProperty("--ui-scale",z);document.documentElement.style.setProperty("--ui-scale-d",Math.max(z,.9))}catch(e){}if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)){var v=document.querySelector("meta[name=viewport]");v&&v.setAttribute("content",v.content+", maximum-scale=1")}</script>
 <title>Flamm · Rencontres à Strasbourg</title>
 <meta name="description" content="Flamm, l'application de rencontre premium pensée à Strasbourg : profils vérifiés, matchs réciproques, conversations sereines. Réservée aux personnes majeures.">
 <meta name="theme-color" content="#040406">
@@ -56,7 +56,7 @@
   --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);
   --font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --serif:"Instrument Serif",ui-serif,Georgia,"Times New Roman",serif;
-  --tabbar-h:3.75rem;--header-h:3.625rem;--app-w:30rem;
+  --tabbar-h:3.75rem;--header-h:3.625rem;--app-w:480PX;
 }
 [data-theme=light]{
   --bg:#f6f4f2;--bg-2:#efece9;--card:#ffffff;--card-2:#fbfaf9;--elev:#ffffff;
@@ -106,7 +106,7 @@ svg.i.sm{width:1.125rem;height:1.125rem}svg.i.xs{width:0.9375rem;height:0.9375re
 @keyframes scr-fade{from{opacity:0;transform:scale(.985) translateY(0.375rem)}to{opacity:1;transform:none}}
 @keyframes scr-fade-out{to{opacity:0}}
 @media (min-width:960px){
-  :root{--app-w:27.5rem}
+  :root{--app-w:440PX}
   body{background:radial-gradient(75rem 43.75rem at 30% 20%,rgba(178,102,255,.08),transparent 60%),radial-gradient(56.25rem 37.5rem at 80% 90%,rgba(139,124,255,.08),transparent 60%),var(--bg)}
   .shell{gap:3.5rem;align-items:center;padding:1.5rem}
   .aside{display:flex;flex-direction:column;justify-content:center;gap:1.625rem;max-width:27.5rem;flex:1 1 22.5rem}
@@ -1060,8 +1060,8 @@ html.lite .card,html.lite .list,html.lite .pcd,html.lite .acc,html.lite .tabs,ht
 /* ================= Échelle d'interface (dézoom réel) =================
    Toutes les tailles sont en rem : html{font-size} règle l'échelle globale.
    Compact par défaut (≈ zoom navigateur 82 %), réglable dans Paramètres. */
-html{font-size:calc(16PX * var(--ui-scale,.74))}
-@media (min-width:960px){html{font-size:calc(16PX * var(--ui-scale-d,.82))}}
+html{font-size:calc(16PX * var(--ui-scale,.9))}
+@media (min-width:960px){html{font-size:calc(16PX * var(--ui-scale-d,.9))}}
 /* iOS : le zoom automatique au focus est neutralisé par maximum-scale=1 (iOS uniquement, le pinch reste possible) */
 img{-webkit-user-drag:none;-webkit-touch-callout:none}
 .tb,.hm-sc,.hc-act,.btn{-webkit-user-select:none;user-select:none}
@@ -3494,7 +3494,7 @@ Views.preferences = () => {
   return {
     title: "Préférences",
     html: hdr("Préférences") + '<div class="scroll"><div class="sec" style="margin-top:0.375rem"><h2>Apparence</h2></div><div class="tabs" role="tablist" aria-label="Thème"><span class="tabs-ind"></span>' + [["dark", "Sombre"], ["light", "Clair"], ["system", "Système"]].map(([k, l]) => '<button class="tab" role="tab" data-tab="' + k + '" aria-selected="' + (s.settings.theme === k) + '">' + l + '</button>').join("") + '</div>' +
-      '<div class="sec"><h2>Taille d\'affichage</h2></div><div class="seg" role="radiogroup" aria-label="Taille d\'affichage">' + UIScale.steps.map(([k, l, z]) => '<button type="button" role="radio" data-ui="' + k + '" aria-checked="' + (UIScale.get() === k) + '"><span style="font-size:' + Math.round(12 * z / .74) + 'px">Aa</span>' + l + '</button>').join("") + '</div><p class="dim" style="font-size:0.75rem;margin:0.375rem 0.25rem 0.875rem">Compacte correspond à un zoom navigateur d\'environ 75 %.</p>' +
+      '<div class="sec"><h2>Taille d\'affichage</h2></div><div class="seg" role="radiogroup" aria-label="Taille d\'affichage">' + UIScale.steps.map(([k, l, z]) => '<button type="button" role="radio" data-ui="' + k + '" aria-checked="' + (UIScale.get() === k) + '"><span style="font-size:' + Math.round(13 * z / .9) + 'px">Aa</span>' + l + '</button>').join("") + '</div><p class="dim" style="font-size:0.75rem;margin:0.375rem 0.25rem 0.875rem">Normale correspond à un zoom navigateur de 90 %.</p>' +
       (PWA.offer() ? '<div class="list" style="margin-bottom:0.75rem"><button class="row" type="button" id="inst" style="width:100%;text-align:left;background:none;border:0"><span class="ic v">' + ic("Install", "sm") + '</span><span class="tx"><b>Installer l\'application</b><small>' + (PWA.ios() ? "Safari › Partager › Sur l\'écran d\'accueil" : "Écran d\'accueil, plein écran") + '</small></span>' + ic("ChevronRight", "sm") + '</button></div>' : "") +
       '<div class="list">' + rowSwitch("settings.haptics", "ActivitySpark", "Retour haptique", "Vibrations légères (Android)", s.settings.haptics, "v") + '</div>' +
       '<div class="sec"><h2>Langue</h2></div><div class="list"><div class="row"><span class="ic">' + ic("LanguageSquare", "sm") + '</span><span class="tx"><b>Français</b><small>Deutsch, English : bientôt</small></span><span class="tag mint">Active</span></div></div>' +
@@ -3981,10 +3981,10 @@ Views.accueil = (_, q) => {
 
 /* ========================= Taille d'affichage ========================= */
 const UIScale = {
-  steps: [["compact", "Compacte", .74], ["normal", "Normale", .84], ["large", "Grande", 1]],
-  get() { try { return localStorage.getItem("flamm:ui") || "compact"; } catch (_) { return "compact"; } },
+  steps: [["compact", "Compacte", .82], ["normal", "Normale", .9], ["large", "Grande", 1]],
+  get() { try { return localStorage.getItem("flamm:ui") || "normal"; } catch (_) { return "normal"; } },
   set(k) { try { localStorage.setItem("flamm:ui", k); } catch (_) {} this.apply(); },
-  apply() { const st = this.steps.find((x) => x[0] === this.get()) || this.steps[0]; document.documentElement.style.setProperty("--ui-scale", st[2]); document.documentElement.style.setProperty("--ui-scale-d", Math.max(st[2], .82)); }
+  apply() { const st = this.steps.find((x) => x[0] === this.get()) || this.steps[0]; document.documentElement.style.setProperty("--ui-scale", st[2]); document.documentElement.style.setProperty("--ui-scale-d", Math.max(st[2], .9)); }
 };
 
 /* ========================= PWA : installation ========================= */
