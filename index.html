@@ -1305,9 +1305,23 @@ html.lite .hd-aur{display:none}
 @keyframes fx-up{from{opacity:0;transform:translateY(0.75rem)}to{opacity:1;transform:none}}
 .list .row{transition:background .2s,transform .25s var(--spring)}.list .row:active{transform:scale(.985)}
 .btn{transition:transform .3s var(--spring),box-shadow .3s,filter .2s}.btn:active{transform:scale(.96)}
-.btn.primary{background-size:180% 100%;background-position:0 0;transition:background-position .6s var(--ease),transform .3s var(--spring),box-shadow .3s}
+.btn.primary{background-image:linear-gradient(120deg,var(--c1) 0%,var(--c2) 50%,var(--c3) 100%);background-size:200% 100%;background-position:0 0;transition:background-position .6s var(--ease),transform .3s var(--spring),box-shadow .3s}
 @media (hover:hover){.btn.primary:hover{background-position:100% 0;box-shadow:0 0.875rem 2.125rem -12px var(--c2)}}
 @media (prefers-reduced-motion:reduce){.screen .scroll>*{animation:none!important}}
+
+/* ===== Passe 8 : finitions ===== */
+.search{display:block;margin:0.375rem 0 1.125rem!important}
+.search svg{pointer-events:none}
+.sec{margin-top:1.375rem}
+.sec h2{letter-spacing:.09em}
+.convo{transition:transform .25s var(--spring),background .2s}.convo:active{transform:scale(.985)}
+.ltile,.mcard,.lk-tile{transition:transform .35s var(--spring)}.ltile:active,.mcard:active,.lk-tile:active{transform:scale(.97)}
+.chip{transition:transform .25s var(--spring),background .2s,border-color .2s,color .2s}.chip:active{transform:scale(.94)}
+.tb-btn[aria-current=page] svg{animation:tb-pop .5s var(--spring)}
+@keyframes tb-pop{0%{transform:scale(.7)}60%{transform:translateY(-2px) scale(1.15)}100%{transform:translateY(-1px) scale(1.06)}}
+.ph-img{animation:ph-in .6s var(--ease) both}@keyframes ph-in{from{opacity:0;filter:blur(0.5rem);transform:scale(1.03)}to{opacity:1;filter:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.tb-btn[aria-current=page] svg,.ph-img{animation:none}}
+.site .acc,.site .s-f,.site .s-st,.site .s-proof>*,.site .s-pr,.site .s-fgrid>*{background:linear-gradient(160deg,rgba(18,14,26,.82),rgba(8,6,12,.78))!important;-webkit-backdrop-filter:blur(1.125rem) saturate(140%);backdrop-filter:blur(1.125rem) saturate(140%)}
 </style>
 </head>
 <body>
@@ -1554,31 +1568,37 @@ const HAIR = [
 ];
 const SKIN = ["#f1c7a7", "#d9a07a", "#b97a55", "#8d5a3b", "#f6d5bd", "#c98f6b", "#6e4630"];
 function portrait(seed, idx = 0) {
+  /* Portrait éditorial en contre-jour : silhouette anonyme, lumières de ville floues,
+     liseré lumineux et grain. Aucune personne réelle n'est représentée. */
   const r = rng(seed * 97 + idx * 13 + 7);
   const sc = SCENES[Math.floor(r() * SCENES.length)];
-  const skin = SKIN[Math.floor(r() * SKIN.length)];
   const hair = HAIR[Math.floor(r() * HAIR.length)];
-  const hairCol = ["#1f140f", "#3b2618", "#6b4423", "#a26b3b", "#d8b47a", "#2b2b33", "#7a2e1f"][Math.floor(r() * 7)];
-  const cloth = [sc[0], sc[1], "#111827", "#f5f5f4", "#7f1d1d", "#134e4a"][Math.floor(r() * 6)];
   const gid = "p" + seed + "_" + idx;
-  const cx = 150 + (r() - .5) * 30, tilt = (r() - .5) * 8;
-  const eyeOff = Math.round((r() - .5) * 6), smile = Math.round(r() * 3);
+  const cx = 150 + (r() - .5) * 34, tilt = (r() - .5) * 7, lx = r() > .5 ? .78 : .22;
   let bokeh = "";
-  for (let i = 0; i < 9; i++) bokeh += '<circle cx="' + Math.round(r() * 300) + '" cy="' + Math.round(r() * 260) + '" r="' + Math.round(8 + r() * 46) + '" fill="' + (i % 2 ? sc[2] : sc[0]) + '" opacity="' + (0.08 + r() * 0.22).toFixed(2) + '"/>';
-  return '<svg class="art" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration de démonstration">' +
-    '<defs><linearGradient id="bg' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + sc[0] + '"/><stop offset="1" stop-color="' + sc[1] + '"/></linearGradient>' +
-    '<radialGradient id="lt' + gid + '" cx=".3" cy=".2" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
-    '<filter id="bl' + gid + '"><feGaussianBlur stdDeviation="6"/></filter>' +
-    '<linearGradient id="sk' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + skin + '"/><stop offset="1" stop-color="' + skin + '" stop-opacity=".82"/></linearGradient></defs>' +
+  for (let i = 0; i < 14; i++) {
+    const big = i < 5, c = i % 3 === 0 ? sc[2] : i % 3 === 1 ? sc[0] : "#ffd9a8";
+    bokeh += '<circle cx="' + Math.round(r() * 300) + '" cy="' + Math.round(20 + r() * (big ? 220 : 300)) + '" r="' + Math.round(big ? 26 + r() * 40 : 5 + r() * 14) + '" fill="' + c + '" opacity="' + (big ? .18 + r() * .2 : .35 + r() * .4).toFixed(2) + '"/>';
+  }
+  return '<svg class="art" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Portrait de démonstration">' +
+    '<defs><linearGradient id="bg' + gid + '" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="' + sc[0] + '"/><stop offset=".55" stop-color="' + sc[1] + '"/><stop offset="1" stop-color="#0a0710"/></linearGradient>' +
+    '<radialGradient id="lt' + gid + '" cx="' + lx + '" cy=".28" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="' + sc[2] + '" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>' +
+    '<linearGradient id="sl' + gid + '" gradientUnits="userSpaceOnUse" x1="' + lx * 300 + '" y1="60" x2="' + (1 - lx) * 300 + '" y2="400"><stop offset="0" stop-color="#2a1d33"/><stop offset=".5" stop-color="#120c18"/><stop offset="1" stop-color="#07050a"/></linearGradient>' +
+    '<linearGradient id="rm' + gid + '" gradientUnits="userSpaceOnUse" x1="' + lx * 300 + '" y1="70" x2="' + (1 - lx) * 300 + '" y2="330"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="' + sc[2] + '" stop-opacity=".7"/><stop offset="1" stop-color="' + sc[2] + '" stop-opacity="0"/></linearGradient>' +
+    '<filter id="bl' + gid + '"><feGaussianBlur stdDeviation="5"/></filter><filter id="gl' + gid + '" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.2"/></filter>' +
+    '<filter id="gr' + gid + '"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="' + (seed % 97) + '"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0"/></filter></defs>' +
     '<rect width="300" height="400" fill="url(#bg' + gid + ')"/><g filter="url(#bl' + gid + ')">' + bokeh + '</g><rect width="300" height="400" fill="url(#lt' + gid + ')"/>' +
     '<g transform="rotate(' + tilt.toFixed(1) + ' ' + cx.toFixed(0) + ' 300)">' +
-    '<path d="M' + (cx - 120) + ' 400c6-78 52-122 120-122s114 44 120 122z" fill="' + cloth + '"/>' +
-    '<path d="M' + (cx - 22) + ' 236h44v46c0 10-10 18-22 18s-22-8-22-18z" fill="url(#sk' + gid + ')"/>' +
-    '<g transform="translate(' + (cx - 150).toFixed(0) + ' 0)"><ellipse cx="150" cy="168" rx="60" ry="72" fill="url(#sk' + gid + ')"/>' +
-    '<g fill="none" stroke="' + hairCol + '" stroke-width="3.4" stroke-linecap="round" opacity=".85"><path d="M' + (124 + eyeOff) + ' 176q8 -7 16 0M' + (160 + eyeOff) + ' 176q8 -7 16 0"/><path d="M' + (138 + eyeOff) + ' ' + (204 + smile) + 'q12 ' + (9 + smile) + ' 24 0" stroke="#7a3b2e" stroke-width="3"/></g>' +
-    '<circle cx="' + (122 + eyeOff) + '" cy="196" r="9" fill="#f87171" opacity=".18"/><circle cx="' + (178 + eyeOff) + '" cy="196" r="9" fill="#f87171" opacity=".18"/>' +
-    '<path d="' + hair + '" fill="' + hairCol + '"/></g></g>' +
-    '<rect width="300" height="400" fill="#000" opacity=".06"/></svg>';
+    (function () {
+      const body = '<path d="M' + (cx - 130) + ' 400c2-70 40-112 98-122 10-2 18-10 18-24v-30h28v30c0 14 8 22 18 24 58 10 96 52 98 122z"/>' +
+        '<g transform="translate(' + (cx - 150).toFixed(0) + ' 0)"><path d="M150 95c34 0 58 28 58 70 0 30-12 56-30 70-9 7-19 10-28 10s-19-3-28-10c-18-14-30-40-30-70 0-42 24-70 58-70z"/><ellipse cx="150" cy="134" rx="62" ry="44"/><path transform="translate(150 132) scale(1.07) translate(-150 -124)" d="' + hair + '"/></g>';
+      const dx = lx > .5 ? -3.2 : 3.2;
+      return '<g fill="url(#rm' + gid + ')" filter="url(#gl' + gid + ')" opacity=".85">' + body + '</g>' +
+        '<g fill="url(#rm' + gid + ')">' + body + '</g>' +
+        '<g fill="url(#sl' + gid + ')" transform="translate(' + dx + ' 2.4)">' + body + '</g>';
+    })() + '</g>' +
+    '<rect width="300" height="400" filter="url(#gr' + gid + ')" opacity=".09"/>' +
+    '<rect width="300" height="400" fill="url(#lt' + gid + ')" opacity=".35"/></svg>';
 }
 /** Photo affichable : image réelle (blob/data importée par l'utilisateur) ou illustration. */
 function photoHTML(p, i = 0) {
@@ -3424,9 +3444,10 @@ Views.stats = () => {
   const seen = Object.keys(s.swipes).length, likes = s.stats.likesSent, ms = Data.matches().length;
   return {
     title: "Mes statistiques",
-    html: hdr("Mes statistiques") + '<div class="scroll"><div class="grid2"><div class="card"><small class="muted">Profils vus</small><b style="display:block;font-size:1.875rem;font-weight:800">' + seen + '</b></div><div class="card"><small class="muted">Likes envoyés</small><b style="display:block;font-size:1.875rem;font-weight:800">' + likes + '</b></div><div class="card"><small class="muted">Matchs</small><b style="display:block;font-size:1.875rem;font-weight:800">' + ms + '</b></div><div class="card"><small class="muted">Taux de match</small><b style="display:block;font-size:1.875rem;font-weight:800">' + (likes ? Math.min(100, Math.round((ms / likes) * 100)) + ' %' : '—') + '</b></div></div>' +
-      '<div class="card mt12"><b>Activité de la semaine</b><p class="dim" style="margin:0.125rem 0 0;font-size:0.7812rem">Illustration de démonstration : l\'historique réel sera calculé côté serveur.</p><div class="bar-chart">' + days.map((d, i) => '<div><i style="height:' + (20 + Math.round(r() * 80)) + '%;animation-delay:' + i * 60 + 'ms"></i><small>' + d + '</small></div>').join("") + '</div></div>' +
-      '<div class="notice info mt12">' + ic("InformationCircle", "sm") + '<span>Ces chiffres proviennent uniquement de votre activité sur cet appareil. Aucun compteur n\'est inventé.</span></div></div>'
+    html: hdr("Mes statistiques") + '<div class="scroll"><div class="grid2"><div class="card"><small class="muted">Profils vus</small><b style="display:block;font-size:1.875rem;font-weight:800" data-count="' + seen + '">' + seen + '</b></div><div class="card"><small class="muted">Likes envoyés</small><b style="display:block;font-size:1.875rem;font-weight:800" data-count="' + likes + '">' + likes + '</b></div><div class="card"><small class="muted">Matchs</small><b style="display:block;font-size:1.875rem;font-weight:800">' + ms + '</b></div><div class="card"><small class="muted">Taux de match</small><b style="display:block;font-size:1.875rem;font-weight:800">' + (likes ? Math.min(100, Math.round((ms / likes) * 100)) + ' %' : '—') + '</b></div></div>' +
+      '<div class="card mt12 st-act"><div class="hd-ph"><div><small>Activité réelle sur cet appareil</small><b>Likes envoyés et messages</b></div><div class="hd-seg" role="tablist" aria-label="Période"><button type="button" role="tab" data-d="7" aria-selected="true">7 j</button><button type="button" role="tab" data-d="30" aria-selected="false">30 j</button></div></div><div class="hd-chw" id="hdch">' + dashChart(7).svg + '</div></div>' +
+      '<div class="notice info mt12">' + ic("InformationCircle", "sm") + '<span>Ces chiffres proviennent uniquement de votre activité sur cet appareil. Aucun compteur n\'est inventé.</span></div></div>',
+    mount(el) { countUp(el); $$(".hd-seg button", el).forEach((b) => b.addEventListener("click", () => { $$(".hd-seg button", el).forEach((x) => x.setAttribute("aria-selected", x === b)); $("#hdch", el).innerHTML = dashChart(+b.dataset.d).svg; haptic(6); })); }
   };
 };
 
@@ -3451,7 +3472,7 @@ Views.settings = () => {
     title: "Paramètres",
     html: hdr("Paramètres") + '<div class="scroll">' +
       '<div class="sec"><h2>Compte</h2></div><div class="list">' + rowLink("/settings/account", "User", "Mon compte", esc((s.session || {}).email || "")) + rowLink("/settings/security", "Lock", "Sécurité", "Mot de passe, sessions, vérification", "", "m") + rowLink("/settings/promo", "GiftCard", "Code promo", s.promo ? "Actif · " + esc(s.promo.mask) : "Débloquer l'accès Pro", "", "g") + '</div>' +
-      '<div class="sec"><h2>Expérience</h2></div><div class="list">' + rowLink("/settings/privacy", "EyeOff", "Confidentialité", "Visibilité, localisation, blocages", "", "v") + rowLink("/settings/notifications", "Bell", "Notifications", s.settings.notif.enabled ? "Activées" : "Désactivées", "", "g") + rowLink("/settings/preferences", "Sun", "Préférences", "Thème, langue, découverte") + '</div>' +
+      '<div class="sec"><h2>Expérience</h2></div><div class="list">' + rowLink("/settings/privacy", "EyeOff", "Confidentialité", "Visibilité, localisation, blocages", "", "v") + rowLink("/settings/theme", "AiSparkles", "Couleurs de l\'app", Theme.pal().name + " · 10 dégradés", "", "") + rowLink("/settings/notifications", "Bell", "Notifications", s.settings.notif.enabled ? "Activées" : "Désactivées", "", "g") + rowLink("/settings/preferences", "Sun", "Préférences", "Thème, langue, découverte") + '</div>' +
       '<div class="sec"><h2>Aide & informations</h2></div><div class="list">' + rowLink("/settings/help", "HelpCircle", "Assistance", "FAQ, contact, signaler un problème", "", "m") + rowLink("/settings/legal", "Book01", "Informations légales", "CGU, confidentialité, cookies", "", "v") + rowLink("/settings/demo", "AiSparkles", "Mode démonstration", "Réinitialiser, tester les états", "", "g") + '</div>' +
       '<div class="list mt24"><button class="row danger" type="button" id="out"><span class="ic r">' + ic("Logout", "sm") + '</span><span class="tx"><b>Se déconnecter</b></span></button></div>' +
       '<p class="center dim mt24" style="font-size:0.75rem;line-height:1.6">Flamm ' + Config.version + '<br>Fait par Brice Jacotet · Alpha Korner<br>via la bibliothèque AK Design éditée par Brice Jacotet</p></div>',
