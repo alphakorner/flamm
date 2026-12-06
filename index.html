@@ -1947,6 +1947,35 @@ em,.x-h1 em,.x-h2 em,.w-title em,.grad-text{font-style:normal}
 .site.cp a{text-decoration:none}
 .site.cp .cp-btn2{text-decoration:underline}
 </style>
+<style>
+/* Page d'authentification au style de la vitrine */
+.welcome.wcp{font-family:var(--font)}
+.wcp .w-veil{background:linear-gradient(180deg,rgba(6,5,10,.35),rgba(6,5,10,.1) 30%,rgba(6,5,10,.55) 62%,rgba(6,5,10,.9))!important}
+.wcp-in{position:relative;z-index:2;flex:1;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:1.875rem 1rem 1.75rem}
+.wcp-nav{flex-shrink:0;height:4.5rem!important;max-width:50rem;gap:0.75rem;justify-content:flex-start!important;padding:0.625rem 0.875rem 0.625rem 0.625rem!important}
+.wcp-back{width:3.125rem;height:3.125rem;border-radius:62.4375rem;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;flex-shrink:0}
+.wcp-back .i{width:1.25rem;height:1.25rem}
+.wcp-18{margin-left:auto;padding:0.75rem 1.125rem;border-radius:62.4375rem;font-weight:700;font-size:0.9375rem;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0.5rem 1.5rem color-mix(in srgb,var(--c1) 40%,transparent)}
+.wcp-main{flex:1;width:100%;max-width:35rem;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1.125rem;padding-top:clamp(3rem,12vh,8.75rem)}
+.wcp .cp-copy{padding:0}
+.wcp-title{font-size:clamp(2.375rem,10vw,3.625rem)!important;line-height:1.08!important}
+.wcp .cp-title em{font-style:normal!important;color:transparent!important}
+.wcp-card{width:100%;display:flex;flex-direction:column;gap:0.75rem;padding:1.125rem;border-radius:1.75rem;background:rgba(14,12,20,.62);-webkit-backdrop-filter:blur(1.375rem) saturate(160%);backdrop-filter:blur(1.375rem) saturate(160%);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 1.5rem 3.75rem rgba(0,0,0,.5)}
+.wcp-card .gbtn{border-radius:62.4375rem!important;min-height:3.5rem;background:#fff!important;color:#111!important;font-weight:600}
+.wcp-card .or{margin:0}
+.wcp-b{justify-content:center;width:100%}
+.wcp-ghost{display:flex;align-items:center;justify-content:center;min-height:3.5rem;border-radius:62.4375rem;font-size:1.0625rem;font-weight:600;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);transition:background .2s ease,transform .2s ease}
+.wcp-ghost:hover{background:rgba(255,255,255,.1);transform:scale(1.02)}
+.wcp-demo{background:none;border:0;cursor:pointer;font-family:inherit;padding:0.375rem;align-self:center}
+.wcp-legal{text-align:center;font-size:0.7812rem;color:rgba(245,245,247,.5);margin:0;max-width:28.75rem}
+.wcp-legal a{color:rgba(245,245,247,.8)}
+.wcp a{text-decoration:none}.wcp .wcp-legal a,.wcp .wcp-demo{text-decoration:underline}
+</style>
+<style>
+/* Téléphones latéraux jusqu'au bord de l'écran (pas de coupure nette) */
+.cp-showwrap{max-width:none;width:auto;align-self:stretch;margin-left:-16px;margin-right:-16px}
+@media(min-width:1024px){.cp-showwrap{margin-left:-40px;margin-right:-40px}}
+</style>
 <body>
 <noscript><div class="noscript"><div><p class="serif" style="font-size:40px;margin:0">Flamm</p><p>Flamm a besoin de JavaScript pour fonctionner. Activez-le dans votre navigateur puis rechargez la page.</p></div></div></noscript>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -3148,22 +3177,24 @@ function bindGoogle(el) {
 Views.welcome = () => ({
   title: "Connexion",
   html:
-    '<div class="welcome w-x">' +
+    '<div class="welcome w-x wcp">' +
       '<div class="w-sky" aria-hidden="true">' + strasSkyline({ seed: 67, h: 160, cls: "x-sky" }) + '</div>' +
       '<canvas class="gl" id="gl" aria-hidden="true"></canvas><div class="w-veil" aria-hidden="true"></div>' +
-      '<div class="w-top"><button class="ibtn w-back" type="button" data-back="/home" aria-label="Retour au site">' + ic("ChevronLeft") + '</button><div class="logo">' + LOGO + 'Flamm</div><span class="tag" style="margin-left:auto;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#fff">18+</span></div>' +
-      '<div class="w-body">' +
-        '<p class="w-mono reveal">Bienvenue · Strasbourg, 48°34′N</p>' +
-        '<h1 class="w-title reveal d1">Avez-vous déjà<br><em>un compte&nbsp;?</em></h1>' +
-        '<p class="w-lead reveal d2">Connectez-vous pour retrouver vos matchs, ou créez votre compte en moins d\'une minute. Votre profil n\'est visible qu\'une fois terminé.</p>' +
-      '</div>' +
-      '<div class="w-cta reveal d3">' +
-        googleBtn() +
-        '<div class="or"><span>ou</span></div>' +
-        '<a class="btn primary block" href="#/signup">Créer mon compte</a>' +
-        '<a class="btn ghost block" href="#/login">J\'ai déjà un compte</a>' +
-        (Cloud.enabled() ? "" : '<button class="btn link" type="button" id="demo-go" style="color:rgba(245,245,247,.75)">Explorer la démo avec un profil prérempli</button>') +
-        '<p class="w-legal">En continuant, vous acceptez nos <a href="#/legal/cgu">Conditions</a> et notre <a href="#/legal/privacy">Politique de confidentialité</a>. Réservé aux personnes majeures.</p>' +
+      '<div class="wcp-in">' +
+        '<nav class="cp-nav wcp-nav cp-reveal" aria-label="Navigation"><button class="wcp-back" type="button" data-back="/home" aria-label="Retour au site">' + ic("ChevronLeft") + '</button><a href="#/home" class="cp-brand" data-replace aria-label="Flamm, accueil">' + LOGO + '<span>Flamm</span></a><span class="wcp-18">18+</span></nav>' +
+        '<div class="wcp-main">' +
+          '<div class="cp-reveal" style="animation-delay:80ms"><span class="cp-badge"><span class="cp-badge-in"><span class="cp-badge-new">Bienvenue</span><span class="cp-badge-text">Strasbourg, 48°34′N</span></span></span></div>' +
+          '<div class="cp-copy cp-reveal" style="animation-delay:140ms"><h1 class="cp-title wcp-title">Avez-vous déjà <em>un compte&nbsp;?</em></h1>' +
+          '<p class="cp-sub">Connectez-vous pour retrouver vos matchs, ou créez votre compte en moins d\'une minute. Votre profil n\'est visible qu\'une fois terminé.</p></div>' +
+          '<div class="wcp-card cp-cardanim" style="animation-delay:220ms">' +
+            googleBtn() +
+            '<div class="or"><span>ou</span></div>' +
+            '<a class="cp-btn wcp-b" href="#/signup">Créer mon compte</a>' +
+            '<a class="wcp-ghost" href="#/login">J\'ai déjà un compte</a>' +
+            (Cloud.enabled() ? "" : '<button class="cp-btn2 wcp-demo" type="button" id="demo-go">Explorer la démo avec un profil prérempli</button>') +
+          '</div>' +
+          '<p class="w-legal wcp-legal">En continuant, vous acceptez nos <a href="#/legal/cgu">Conditions</a> et notre <a href="#/legal/privacy">Politique de confidentialité</a>. Réservé aux personnes majeures.</p>' +
+        '</div>' +
       '</div>' +
     '</div>',
   mount(el) {
